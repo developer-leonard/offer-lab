@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tales By Leonard — Stories That Stay With You</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,serif}
+  body{background:#0f0e0c;color:#f5f0e6}
+  header{padding:22px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2a2722;position:sticky;top:0;background:#0f0e0c;z-index:10}
+  .logo{font-family:Inter,system-ui,sans-serif;font-weight:900;font-size:20px;letter-spacing:-0.5px}
+  .logo span{color:#e8b44a}
+  nav a{color:#c9c2b4;text-decoration:none;margin-left:22px;font-size:14px;font-family:Inter,system-ui,sans-serif}
+  nav a:hover{color:#fff}
+  .hero{padding:80px 5% 40px;text-align:center;max-width:800px;margin:0 auto}
+  .hero small{font-family:Inter,system-ui,sans-serif;letter-spacing:3px;color:#e8b44a;font-size:12px}
+  .hero h1{font-size:52px;line-height:1.05;margin:16px 0;font-weight:400}
+  .hero h1 i{color:#e8b44a}
+  .hero p{font-family:Inter,system-ui,sans-serif;color:#b8b0a0;line-height:1.7;margin:18px auto}
+  .btn{background:#e8b44a;color:#111;padding:14px 28px;border-radius:999px;border:0;font-weight:800;cursor:pointer;font-family:Inter,system-ui,sans-serif}
+  .btn2{background:transparent;color:#fff;padding:14px 28px;border-radius:999px;border:1px solid #444;cursor:pointer;font-family:Inter,system-ui,sans-serif;margin-left:10px}
+  .filters{padding:10px 5%;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .filters button{background:#1c1a16;color:#ddd;border:1px solid #333;padding:8px 16px;border-radius:999px;cursor:pointer;font-family:Inter,system-ui,sans-serif}
+  .filters button.active{background:#e8b44a;color:#111;border-color:#e8b44a}
+  .grid{padding:30px 5% 60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:1200px;margin:0 auto}
+  .card{background:#1c1a16;border:1px solid #2a2722;border-radius:18px;overflow:hidden;cursor:pointer}
+  .card:hover{border-color:#e8b44a}
+  .cover{height:170px;display:flex;align-items:center;justify-content:center;font-size:56px;background:#24211b}
+  .card-body{padding:18px}
+  .tag{font-size:11px;background:#e8b44a22;color:#e8b44a;padding:5px 10px;border-radius:999px;font-family:Inter,system-ui,sans-serif;letter-spacing:1px}
+  .card h3{margin:12px 0 8px;font-size:22px;line-height:1.3;font-weight:400}
+  .card p{color:#b8b0a0;font-size:14px;line-height:1.6;font-family:Inter,system-ui,sans-serif}
+  .meta{margin-top:14px;font-size:12px;color:#888;display:flex;justify-content:space-between;font-family:Inter,system-ui,sans-serif}
+  #reader{display:none;max-width:720px;margin:0 auto;padding:30px 5% 80px}
+  #reader h2{font-size:36px;line-height:1.2;margin:20px 0 8px}
+  #reader .byline{color:#888;font-family:Inter,system-ui,sans-serif;font-size:13px;margin-bottom:28px}
+  #reader p{line-height:1.95;color:#e8e0d0;margin-bottom:18px;font-size:18px}
+  .about{max-width:700px;margin:0 auto;padding:50px 5%;text-align:center;border-top:1px solid #2a2722}
+  .about p{color:#b8b0a0;line-height:1.7;margin-top:14px;font-family:Inter,system-ui,sans-serif}
+  footer{text-align:center;padding:30px;color:#777;font-size:13px;font-family:Inter,system-ui,sans-serif;border-top:1px solid #2a2722}
+  @media(max-width:600px){.hero h1{font-size:36px} nav{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">TALES <span>BY LEONARD</span></div>
+  <nav><a href="#" onclick="goHome()">Home</a><a href="#stories">Stories</a><a href="#about">About</a></nav>
+</header>
+
+<div id="home">
+  <div class="hero">
+    <small>✦ A STORYTELLER'S CORNER ✦</small>
+    <h1>Stories that <i>stay</i> with you long after you finish.</h1>
+    <p>Real tales. Raw emotions. From my world to yours — one story at a time.</p>
+    <button class="btn" onclick="document.getElementById('stories').scrollIntoView({behavior:'smooth'})">Start Reading →</button>
+    <button class="btn2" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">About Me</button>
+  </div>
+
+  <div class="filters">
+    <button class="active" onclick="filterStories('All',this)">All</button>
+    <button onclick="filterStories('Thriller',this)">Thriller</button>
+    <button onclick="filterStories('Love',this)">Love</button>
+    <button onclick="filterStories('Life',this)">Life</button>
+  </div>
+
+  <div class="grid" id="stories"></div>
+
+  <div class="about" id="about">
+    <h2 style="font-size:28px">About Leonard</h2>
+    <p>I write stories from real life, real pain, real love. Tales By Leonard is my corner of the internet — where my stories live. No noise. Just stories.</p>
+    <p style="margin-top:20px">📩 Want a story written for you? Message me on WhatsApp / Instagram.</p>
+  </div>
+</div>
+
+<div id="reader">
+  <button onclick="goHome()" style="background:none;border:1px solid #444;color:#fff;padding:9px 16px;border-radius:999px;cursor:pointer;font-family:Inter,sans-serif">← Back to Stories</button>
+  <h2 id="storyTitle"></h2>
+  <div class="byline" id="storyMeta"></div>
+  <div id="storyBody"></div>
+  <button onclick="goHome()" style="margin-top:30px;background:#e8b44a;color:#111;padding:12px 24px;border-radius:999px;border:0;font-weight:800;cursor:pointer">Read Another Story →</button>
+</div>
+
+<footer>Tales By Leonard © 2026 • Built for story lovers</footer>
+
+<script>
+const stories=[
+ {title:"The Night She Never Came Home",genre:"Thriller",emoji:"🌙",time:"8 min read",rating:"★ 4.9",excerpt:"She said she would be back by 9pm. By 11pm, her phone was off...",body:["She said she would be back by 9pm. By 11pm, her phone was off.","Her mother was calling everybody. And I was sitting in my room, staring at the door, praying it would open...","This is where your full story goes. Paste your complete story here, paragraph by paragraph."]},
+ {title:"Letters From Benin",genre:"Love",emoji:"❤️",time:"6 min read",rating:"★ 4.8",excerpt:"He wrote her every week, even when she stopped replying...",body:["He wrote her every week, even when she stopped replying.","One letter, two letters, fifty letters. Because some love does not need a reply to survive...","Paste your full story here."]},
+ {title:"The Boy Who Refused To Give Up",genre:"Life",emoji:"👑",time:"5 min read",rating:"★ 5.0",excerpt:"At 18, everybody laughed at his dream. Nobody is laughing now...",body:["At 18, everybody laughed at his dream. They said 'you are too young'.","But he kept building, kept writing, kept believing...","Paste your full story here."]}
+];
+let currentFilter='All';
+function render(){
+  const grid=document.getElementById('stories');
+  grid.innerHTML='';
+  stories.filter(s=>currentFilter==='All'||s.genre===currentFilter).forEach((s,i)=>{
+    const realIndex=stories.indexOf(s);
+    grid.innerHTML+=`<div class="card" onclick="openStory(${realIndex})"><div class="cover">${s.emoji}</div><div class="card-body"><span class="tag">${s.genre.toUpperCase()}</span><h3>${s.title}</h3><p>${s.excerpt}</p><div class="meta"><span>${s.time}</span><span>${s.rating}</span></div></div></div>`;
+  });
+}
+function filterStories(g,btn){
+  currentFilter=g;
+  document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); render();
+}
+function openStory(i){
+  document.getElementById('home').style.display='none';
+  document.getElementById('reader').style.display='block';
+  document.getElementById('storyTitle').innerText=stories[i].title;
+  document.getElementById('storyMeta').innerText=stories[i].genre+' • '+stories[i].time+' • By Leonard';
+  document.getElementById('storyBody').innerHTML=stories[i].body.map(p=>`<p>${p}</p>`).join('');
+  window.scrollTo(0,0);
+}
+function goHome(){
+  document.getElementById('reader').style.display='none';
+  document.getElementById('home').style.display='block';
+  window.scrollTo(0,0);
+}
+render();
+</script>
+</body>
+</html>
