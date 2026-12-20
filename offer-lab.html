@@ -3,120 +3,583 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tales By Leonard — Stories That Stay With You</title>
+<title>Offer Lab</title>
+
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,serif}
-  body{background:#0f0e0c;color:#f5f0e6}
-  header{padding:22px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2a2722;position:sticky;top:0;background:#0f0e0c;z-index:10}
-  .logo{font-family:Inter,system-ui,sans-serif;font-weight:900;font-size:20px;letter-spacing:-0.5px}
-  .logo span{color:#e8b44a}
-  nav a{color:#c9c2b4;text-decoration:none;margin-left:22px;font-size:14px;font-family:Inter,system-ui,sans-serif}
-  nav a:hover{color:#fff}
-  .hero{padding:80px 5% 40px;text-align:center;max-width:800px;margin:0 auto}
-  .hero small{font-family:Inter,system-ui,sans-serif;letter-spacing:3px;color:#e8b44a;font-size:12px}
-  .hero h1{font-size:52px;line-height:1.05;margin:16px 0;font-weight:400}
-  .hero h1 i{color:#e8b44a}
-  .hero p{font-family:Inter,system-ui,sans-serif;color:#b8b0a0;line-height:1.7;margin:18px auto}
-  .btn{background:#e8b44a;color:#111;padding:14px 28px;border-radius:999px;border:0;font-weight:800;cursor:pointer;font-family:Inter,system-ui,sans-serif}
-  .btn2{background:transparent;color:#fff;padding:14px 28px;border-radius:999px;border:1px solid #444;cursor:pointer;font-family:Inter,system-ui,sans-serif;margin-left:10px}
-  .filters{padding:10px 5%;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-  .filters button{background:#1c1a16;color:#ddd;border:1px solid #333;padding:8px 16px;border-radius:999px;cursor:pointer;font-family:Inter,system-ui,sans-serif}
-  .filters button.active{background:#e8b44a;color:#111;border-color:#e8b44a}
-  .grid{padding:30px 5% 60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:1200px;margin:0 auto}
-  .card{background:#1c1a16;border:1px solid #2a2722;border-radius:18px;overflow:hidden;cursor:pointer}
-  .card:hover{border-color:#e8b44a}
-  .cover{height:170px;display:flex;align-items:center;justify-content:center;font-size:56px;background:#24211b}
-  .card-body{padding:18px}
-  .tag{font-size:11px;background:#e8b44a22;color:#e8b44a;padding:5px 10px;border-radius:999px;font-family:Inter,system-ui,sans-serif;letter-spacing:1px}
-  .card h3{margin:12px 0 8px;font-size:22px;line-height:1.3;font-weight:400}
-  .card p{color:#b8b0a0;font-size:14px;line-height:1.6;font-family:Inter,system-ui,sans-serif}
-  .meta{margin-top:14px;font-size:12px;color:#888;display:flex;justify-content:space-between;font-family:Inter,system-ui,sans-serif}
-  #reader{display:none;max-width:720px;margin:0 auto;padding:30px 5% 80px}
-  #reader h2{font-size:36px;line-height:1.2;margin:20px 0 8px}
-  #reader .byline{color:#888;font-family:Inter,system-ui,sans-serif;font-size:13px;margin-bottom:28px}
-  #reader p{line-height:1.95;color:#e8e0d0;margin-bottom:18px;font-size:18px}
-  .about{max-width:700px;margin:0 auto;padding:50px 5%;text-align:center;border-top:1px solid #2a2722}
-  .about p{color:#b8b0a0;line-height:1.7;margin-top:14px;font-family:Inter,system-ui,sans-serif}
-  footer{text-align:center;padding:30px;color:#777;font-size:13px;font-family:Inter,system-ui,sans-serif;border-top:1px solid #2a2722}
-  @media(max-width:600px){.hero h1{font-size:36px} nav{display:none}}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #000;
+    color: #008cff;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: #008cff;
+    text-decoration: none;
+}
+
+/* LOADING SCREEN */
+#loading-screen {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    text-align: center;
+    transition: opacity .4s ease;
+}
+
+.loading-image {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    margin-bottom: 25px;
+}
+
+.loading-tagline {
+    color: #008cff;
+    font-size: 19px;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+.loading-dots {
+    display: flex;
+    gap: 9px;
+    margin-top: 20px;
+}
+
+.loading-dots span {
+    width: 10px;
+    height: 10px;
+    background: #008cff;
+    border-radius: 50%;
+    animation: loading 1.2s infinite ease-in-out;
+}
+
+.loading-dots span:nth-child(2) { animation-delay: .2s; }
+.loading-dots span:nth-child(3) { animation-delay: .4s; }
+
+@keyframes loading {
+    0%, 80%, 100% { opacity: .3; transform: scale(.7); }
+    40% { opacity: 1; transform: scale(1); }
+}
+
+/* HEADER */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 65px;
+    background: #000;
+    border-bottom: 1px solid #003b70;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    gap: 15px;
+    z-index: 2000;
+}
+
+.menu-button {
+    width: 28px;
+    height: 28px;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+}
+
+.menu-button span {
+    width: 26px;
+    height: 2px;
+    background: #008cff;
+    display: block;
+    transition: transform .3s ease, opacity .3s ease;
+}
+
+.menu-button.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.menu-button.active span:nth-child(2) { opacity: 0; }
+.menu-button.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+.header-logo {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+.header-title {
+    font-size: 21px;
+    font-weight: bold;
+    color: #008cff;
+    letter-spacing: .5px;
+    flex: 1;
+}
+
+/* TOP BAR RIGHT ICONS */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-left: auto;
+}
+
+.header-icon-btn {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #003b70;
+    border-radius: 50%;
+    color: #008cff;
+    background: transparent;
+    transition: background .2s ease;
+}
+
+.header-icon-btn:hover {
+    background: #001a33;
+}
+
+.header-icon-btn svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* DARK OVERLAY */
+.menu-overlay {
+    position: fixed;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 65px);
+    background: rgba(0, 0, 0, .72);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease, visibility .3s ease;
+    z-index: 1500;
+}
+
+.menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* LEFT SIDE MENU */
+.nav-menu {
+    position: fixed;
+    top: 65px;
+    left: 0;
+    width: 70%;
+    max-width: 420px;
+    height: calc(100vh - 65px);
+    background: #193650;
+    border-right: 1px solid #244b6d;
+    z-index: 1600;
+    overflow-y: auto;
+    overflow-x: hidden;
+    transform: translateX(-100%);
+    transition: transform .3s ease, visibility .3s ease;
+    visibility: hidden;
+}
+
+.nav-menu.active {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+.menu-brand {
+    height: 105px;
+    background: #193650;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid #294b69;
+}
+
+.menu-brand img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+}
+
+.nav-menu a {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-height: 65px;
+    padding: 15px 25px;
+    color: #a8bfd3;
+    font-size: 16px;
+    font-weight: 500;
+    border-bottom: 1px solid rgba(255,255,255,.035);
+    transition: background .2s ease, color .2s ease;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active-link {
+    background: #294b69;
+    color: #fff;
+}
+
+.nav-icon {
+    width: 27px;
+    height: 27px;
+    flex-shrink: 0;
+    color: #a8bfd3;
+}
+
+.nav-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* MAIN PAGE */
+#home-page {
+    display: none;
+    padding-top: 65px;
+}
+
+section {
+    padding: 30px 15px;
+    scroll-margin-top: 75px;
+}
+
+.section-box {
+    width: 100%;
+    border: 1px solid #008cff;
+    border-radius: 0;
+    background: #000;
+    padding: 30px 22px;
+    text-align: center;
+}
+
+.section-box h2 {
+    font-size: 25px;
+    margin-bottom: 18px;
+    color: #008cff;
+}
+
+.section-box p {
+    color: #4daaff;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.hero {
+    min-height: 330px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero h1 {
+    font-size: 34px;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    max-width: 750px;
+    margin: 0 auto 25px;
+}
+
+.hero-button {
+    display: inline-block;
+    border: 1px solid #008cff;
+    padding: 12px 25px;
+    color: #008cff;
+    margin-top: 5px;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.service-card {
+    border: 1px solid #008cff;
+    padding: 22px 15px;
+    background: #000;
+}
+
+.service-card h3 {
+    color: #008cff;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    font-size: 14px;
+}
+
+.reason-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.reason-card {
+    border: 1px solid #008cff;
+    padding: 22px 15px;
+}
+
+.reason-card h3 {
+    margin-bottom: 10px;
+    font-size: 17px;
+}
+
+.founder-image {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border: 2px solid #008cff;
+    margin-bottom: 20px;
+}
+
+.founder-name {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.founder-role {
+    color: #4daaff;
+    margin-bottom: 15px;
+}
+
+.contact-link {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 13px 25px;
+    border: 1px solid #008cff;
+    color: #008cff;
+}
+
+.contact-link:hover,
+.hero-button:hover {
+    background: #001a33;
+}
+
+footer {
+    background: #000;
+    border-top: 1px solid #003b70;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+.copyright {
+    color: #4daaff;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+    .hero h1 { font-size: 28px; }
+    .section-box { padding: 25px 15px; }
+    .section-box h2 { font-size: 22px; }
+    .service-grid, .reason-grid { grid-template-columns: 1fr; }
+    .header-title { font-size: 19px; }
+    .header-actions { gap: 10px; }
+}
 </style>
 </head>
+
 <body>
 
+<!-- LOADING SCREEN -->
+<div id="loading-screen">
+    <img src="https://i.postimg.cc/5yr8jtmD/IMG-20261219-214547-228.jpg" class="loading-image" alt="Offer Lab Logo">
+    <div class="loading-tagline">Meeting Your Expectations<br>At Your Fingertips</div>
+    <div class="loading-dots"><span></span><span></span><span></span></div>
+</div>
+
+<!-- HEADER -->
 <header>
-  <div class="logo">TALES <span>BY LEONARD</span></div>
-  <nav><a href="#" onclick="goHome()">Home</a><a href="#stories">Stories</a><a href="#about">About</a></nav>
+    <button class="menu-button" id="menu-button" onclick="toggleMenu()" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span><span></span><span></span>
+    </button>
+    <img src="https://i.postimg.cc/5yr8jtmD/IMG-20261219-214547-228.jpg" class="header-logo" alt="Offer Lab Logo">
+    <div class="header-title">Offer Lab</div>
+
+    <!-- TOP BAR ICONS -->
+    <div class="header-actions">
+        <!-- SUPPORT ICON -->
+        <a href="https://wa.me/2349012799868" target="_blank" rel="noopener noreferrer" class="header-icon-btn" aria-label="Support on WhatsApp" title="Support">
+            <svg viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><rect x="2" y="14" width="4" height="6" rx="1"/><rect x="18" y="14" width="4" height="6" rx="1"/><path d="M20 20a3 3 0 0 1-3 3h-3"/></svg>
+        </a>
+
+        <!-- CHAT BUBBLE ICON -->
+        <a href="https://whatsapp.com/channel/0029VbEW7oRD8SE4syAoVL1r" target="_blank" rel="noopener noreferrer" class="header-icon-btn" aria-label="Join WhatsApp Channel" title="Channel">
+            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </a>
+    </div>
 </header>
 
-<div id="home">
-  <div class="hero">
-    <small>✦ A STORYTELLER'S CORNER ✦</small>
-    <h1>Stories that <i>stay</i> with you long after you finish.</h1>
-    <p>Real tales. Raw emotions. From my world to yours — one story at a time.</p>
-    <button class="btn" onclick="document.getElementById('stories').scrollIntoView({behavior:'smooth'})">Start Reading →</button>
-    <button class="btn2" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">About Me</button>
-  </div>
+<!-- DARK OVERLAY -->
+<div class="menu-overlay" id="menu-overlay" onclick="closeMenu()"></div>
 
-  <div class="filters">
-    <button class="active" onclick="filterStories('All',this)">All</button>
-    <button onclick="filterStories('Thriller',this)">Thriller</button>
-    <button onclick="filterStories('Love',this)">Love</button>
-    <button onclick="filterStories('Life',this)">Life</button>
-  </div>
+<!-- LEFT SIDE MENU: HOME ONLY -->
+<nav class="nav-menu" id="nav-menu">
+    <div class="menu-brand">
+        <img src="https://i.postimg.cc/5yr8jtmD/IMG-20261219-214547-228.jpg" alt="Offer Lab">
+    </div>
 
-  <div class="grid" id="stories"></div>
+    <a href="#home" onclick="closeMenu()">
+        <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-7h6v7"/></svg></span>
+        <span>Home</span>
+    </a>
+</nav>
 
-  <div class="about" id="about">
-    <h2 style="font-size:28px">About Leonard</h2>
-    <p>I write stories from real life, real pain, real love. Tales By Leonard is my corner of the internet — where my stories live. No noise. Just stories.</p>
-    <p style="margin-top:20px">📩 Want a story written for you? Message me on WhatsApp / Instagram.</p>
-  </div>
-</div>
+<!-- HOMEPAGE -->
+<main id="home-page">
 
-<div id="reader">
-  <button onclick="goHome()" style="background:none;border:1px solid #444;color:#fff;padding:9px 16px;border-radius:999px;cursor:pointer;font-family:Inter,sans-serif">← Back to Stories</button>
-  <h2 id="storyTitle"></h2>
-  <div class="byline" id="storyMeta"></div>
-  <div id="storyBody"></div>
-  <button onclick="goHome()" style="margin-top:30px;background:#e8b44a;color:#111;padding:12px 24px;border-radius:999px;border:0;font-weight:800;cursor:pointer">Read Another Story →</button>
-</div>
+    <section id="home">
+        <div class="section-box hero">
+            <div>
+                <h1>Welcome to Offer Lab</h1>
+                <p>Your digital destination for digital products, professional services, innovative tools and exciting online solutions. Discover a world of possibilities designed to meet your expectations.</p>
+                <a href="#about" class="hero-button">Discover Offer Lab</a>
+                <br><br>
+                <a href="#services" class="hero-button">Explore Services</a>
+            </div>
+        </div>
+    </section>
 
-<footer>Tales By Leonard © 2026 • Built for story lovers</footer>
+    <section id="about">
+        <div class="section-box">
+            <h2>Who We Are</h2>
+            <p>Offer Lab is an all-in-one digital platform created to bring useful digital products, services, tools and online opportunities together in one place. Our goal is to make digital solutions more accessible, convenient and valuable.</p>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="section-box">
+            <h2>What We Do</h2>
+            <p>Explore the different digital experiences available through Offer Lab.</p>
+            <div class="service-grid">
+                <div class="service-card"><h3>Digital Products</h3><p>Discover ebooks, templates, guides and other useful digital downloads.</p></div>
+                <div class="service-card"><h3>Digital Services</h3><p>Access website development, graphic design, branding and other digital solutions.</p></div>
+                <div class="service-card"><h3>Digital Tools</h3><p>Explore useful online tools designed to make everyday tasks easier.</p></div>
+                <div class="service-card"><h3>AI Tools</h3><p>Discover innovative artificial intelligence tools and digital experiences.</p></div>
+                <div class="service-card"><h3>Learning Centre</h3><p>Access tutorials, educational resources and learning materials.</p></div>
+                <div class="service-card"><h3>Entertainment</h3><p>Enjoy stories, digital publications and other entertainment content.</p></div>
+                <div class="service-card"><h3>Community</h3><p>Connect, interact and participate in digital community experiences.</p></div>
+                <div class="service-card"><h3>Business Solutions</h3><p>Explore digital solutions that support business activities and growth.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="why-us">
+        <div class="section-box">
+            <h2>Why Offer Lab?</h2>
+            <div class="reason-grid">
+                <div class="reason-card"><h3>One Digital Destination</h3><p>Different digital solutions brought together on one platform.</p></div>
+                <div class="reason-card"><h3>Convenience</h3><p>Find useful digital resources and services in one accessible place.</p></div>
+                <div class="reason-card"><h3>Innovation</h3><p>Discover modern tools and new digital possibilities.</p></div>
+                <div class="reason-card"><h3>Accessibility</h3><p>Explore digital opportunities from wherever you are.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="founder">
+        <div class="section-box">
+            <h2>Founder &amp; Developer</h2>
+            <img src="https://i.postimg.cc/85JChF7y/IMG-20260912-113243-091.jpg" class="founder-image" alt="Leonard Obukohwo - Founder and Developer of Offer Lab">
+            <h3 class="founder-name">Leonard Obukohwo</h3>
+            <div class="founder-role">Founder &amp; Developer, Offer Lab</div>
+            <p>Leonard Obukohwo is the founder and developer of Offer Lab, an all-in-one digital platform created to bring digital products, services, tools and online experiences together.</p>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-box">
+            <h2>Contact Offer Lab</h2>
+            <p>Have a question, need assistance or want to make an enquiry? Get in touch with Offer Lab through WhatsApp.</p>
+            <a href="https://wa.me/2349012799868?text=Hello%20Offer%20Lab%2C%20I%20have%20an%20enquiry" class="contact-link" target="_blank" rel="noopener noreferrer">Contact Us on WhatsApp</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="copyright">© 2026 Offer Lab. All rights reserved.</div>
+    </footer>
+
+</main>
 
 <script>
-const stories=[
- {title:"The Night She Never Came Home",genre:"Thriller",emoji:"🌙",time:"8 min read",rating:"★ 4.9",excerpt:"She said she would be back by 9pm. By 11pm, her phone was off...",body:["She said she would be back by 9pm. By 11pm, her phone was off.","Her mother was calling everybody. And I was sitting in my room, staring at the door, praying it would open...","This is where your full story goes. Paste your complete story here, paragraph by paragraph."]},
- {title:"Letters From Benin",genre:"Love",emoji:"❤️",time:"6 min read",rating:"★ 4.8",excerpt:"He wrote her every week, even when she stopped replying...",body:["He wrote her every week, even when she stopped replying.","One letter, two letters, fifty letters. Because some love does not need a reply to survive...","Paste your full story here."]},
- {title:"The Boy Who Refused To Give Up",genre:"Life",emoji:"👑",time:"5 min read",rating:"★ 5.0",excerpt:"At 18, everybody laughed at his dream. Nobody is laughing now...",body:["At 18, everybody laughed at his dream. They said 'you are too young'.","But he kept building, kept writing, kept believing...","Paste your full story here."]}
-];
-let currentFilter='All';
-function render(){
-  const grid=document.getElementById('stories');
-  grid.innerHTML='';
-  stories.filter(s=>currentFilter==='All'||s.genre===currentFilter).forEach((s,i)=>{
-    const realIndex=stories.indexOf(s);
-    grid.innerHTML+=`<div class="card" onclick="openStory(${realIndex})"><div class="cover">${s.emoji}</div><div class="card-body"><span class="tag">${s.genre.toUpperCase()}</span><h3>${s.title}</h3><p>${s.excerpt}</p><div class="meta"><span>${s.time}</span><span>${s.rating}</span></div></div></div>`;
-  });
+function toggleMenu() {
+    const menu = document.getElementById("nav-menu");
+    const button = document.getElementById("menu-button");
+    const overlay = document.getElementById("menu-overlay");
+    const isOpen = menu.classList.toggle("active");
+    button.classList.toggle("active", isOpen);
+    overlay.classList.toggle("active", isOpen);
+    button.setAttribute("aria-expanded", isOpen);
+    button.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+    document.body.style.overflow = isOpen ? "hidden" : "";
 }
-function filterStories(g,btn){
-  currentFilter=g;
-  document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active'); render();
+
+function closeMenu() {
+    const menu = document.getElementById("nav-menu");
+    const button = document.getElementById("menu-button");
+    const overlay = document.getElementById("menu-overlay");
+    menu.classList.remove("active");
+    button.classList.remove("active");
+    overlay.classList.remove("active");
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-label", "Open navigation menu");
+    document.body.style.overflow = "";
 }
-function openStory(i){
-  document.getElementById('home').style.display='none';
-  document.getElementById('reader').style.display='block';
-  document.getElementById('storyTitle').innerText=stories[i].title;
-  document.getElementById('storyMeta').innerText=stories[i].genre+' • '+stories[i].time+' • By Leonard';
-  document.getElementById('storyBody').innerHTML=stories[i].body.map(p=>`<p>${p}</p>`).join('');
-  window.scrollTo(0,0);
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") closeMenu();
+});
+
+function hideLoader() {
+    const loader = document.getElementById("loading-screen");
+    const home = document.getElementById("home-page");
+    if (!loader || loader.style.display === "none") return;
+    loader.style.opacity = "0";
+    setTimeout(function() {
+        loader.style.display = "none";
+        home.style.display = "block";
+    }, 400);
 }
-function goHome(){
-  document.getElementById('reader').style.display='none';
-  document.getElementById('home').style.display='block';
-  window.scrollTo(0,0);
-}
-render();
+
+window.addEventListener("load", function() {
+    setTimeout(hideLoader, 1800);
+});
+setTimeout(hideLoader, 3500);
 </script>
+
 </body>
 </html>
