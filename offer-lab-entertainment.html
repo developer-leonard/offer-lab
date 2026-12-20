@@ -10,16 +10,16 @@
 body{background:#000;color:#fff;max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:70px}
 a{color:#3b9dff;text-decoration:none}
 button{cursor:pointer;border:none}
-header{position:sticky;top:0;background:#000;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1e3a5f;z-index:10}
-.logo{height:42px;width:42px;object-fit:contain;background:transparent;border-radius:10px;border:none}
+header{position:sticky;top:0;background:#000;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #0a6cff;z-index:10}
+.logo{height:42px;width:42px;object-fit:contain;background:transparent;border-radius:10px;border:1px solid #0a6cff}
 .logo-text{font-weight:800;font-size:15px;letter-spacing:.5px}
 .logo-text span{color:#3b9dff}
-.search-icon-btn{background:#111;border:1px solid #1e3a5f;width:38px;height:38px;border-radius:50%;font-size:18px;color:#fff;display:flex;align-items:center;justify-content:center}
+.search-icon-btn{background:#111;border:1px solid #0a6cff;width:38px;height:38px;border-radius:50%;font-size:18px;color:#fff;display:flex;align-items:center;justify-content:center}
 .search-bar{padding:0 16px 12px;background:#000;position:sticky;top:70px;z-index:9}
 .search-bar input{margin-bottom:0}
 .tabs{display:flex;gap:8px;padding:12px 16px;position:sticky;top:70px;background:#000;z-index:9}
 .tabs.with-search{top:124px}
-.tab{flex:1;padding:12px;border-radius:999px;background:#111;border:1px solid #1e3a5f;color:#aaa;font-weight:700}
+.tab{flex:1;padding:12px;border-radius:999px;background:#111;border:1px solid #0a6cff;color:#aaa;font-weight:700}
 .tab.active{background:#0a6cff;color:#fff;border-color:#0a6cff}
 .card{background:#0d0d0d;border:1px solid #0a6cff;border-radius:16px;overflow:hidden;margin:0 16px 16px;box-shadow:0 0 0 1px rgba(10,108,255,.15);cursor:pointer}
 .card-img-wrap{position:relative;width:100%;height:200px;overflow:hidden;background:#000}
@@ -31,46 +31,46 @@ header{position:sticky;top:0;background:#000;padding:14px 16px;display:flex;alig
 .meta{font-size:12px;color:#888;margin-bottom:8px}
 .meta b{color:#ccc}
 .readers{font-size:12px;color:#3b9dff;margin-bottom:12px}
-.btn{width:100%;padding:13px;border-radius:12px;background:#0a6cff;color:#fff;font-weight:800;font-size:15px}
-.btn-outline{background:transparent;border:1px solid #1e3a5f;color:#fff}
-input,textarea{width:100%;padding:13px 14px;border-radius:12px;background:#111;border:1px solid #1e3a5f;color:#fff;margin-bottom:12px;font-size:15px;outline:none}
+.btn{width:100%;padding:13px;border-radius:12px;background:#0a6cff;color:#fff;font-weight:800;font-size:15px;border:1px solid #0a6cff}
+.btn-outline{background:transparent;border:1px solid #0a6cff;color:#fff}
+input,textarea{width:100%;padding:13px 14px;border-radius:12px;background:#111;border:1px solid #0a6cff;color:#fff;margin-bottom:12px;font-size:15px;outline:none}
 textarea{min-height:180px;resize:vertical}
 label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 .page{padding:16px;display:none}
 .page.active{display:block}
 .center{text-align:center;padding:30px 16px}
-.big-logo{width:140px;height:140px;object-fit:contain;background:transparent;border-radius:20px;border:none;margin-bottom:16px}
+.big-logo{width:140px;height:140px;object-fit:contain;background:transparent;border-radius:20px;border:1px solid #0a6cff;margin-bottom:16px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
-.stat{background:#0d0d0d;border:1px solid #1e3a5f;border-radius:14px;padding:14px}
+.stat{background:#0d0d0d;border:1px solid #0a6cff;border-radius:14px;padding:14px}
 .stat small{color:#888;font-size:11px}
 .stat b{font-size:22px;display:block;margin-top:4px;color:#3b9dff}
 .profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
-.profile-box{background:#0d0d0d;border:1px solid #1e3a5f;border-radius:14px;padding:14px}
+.profile-box{background:#0d0d0d;border:1px solid #0a6cff;border-radius:14px;padding:14px}
 .profile-box small{color:#888;font-size:11px}
 .profile-box b{font-size:22px;display:block;margin-top:4px;color:#3b9dff}
 .profile-box span{font-size:14px;display:block;margin-top:4px;color:#fff;font-weight:700}
-.story-img-wrap{position:relative;width:100%;height:260px;overflow:hidden;background:#000;border-radius:16px;margin-bottom:14px;border:1px solid #1e3a5f}
+.story-img-wrap{position:relative;width:100%;height:260px;overflow:hidden;background:#000;border-radius:16px;margin-bottom:14px;border:1px solid #0a6cff}
 .story-blur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)}
 .story-img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
 .story-text{white-space:pre-wrap;line-height:1.8;color:#ddd;font-size:15px;margin:14px 0}
-.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#0a0a0a;border-top:1px solid #1e3a5f;display:flex;padding:6px 16px;z-index:20;height:60px;align-items:center;gap:8px}
-.bottom button{flex:1;background:transparent;color:#777;font-weight:600;font-size:12px;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1;border-radius:999px;border:1px solid transparent}
-.bottom button.active{color:#3b9dff;background:#0a1a2f;border-color:#1e3a5f}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#0a0a0a;border-top:1px solid #0a6cff;display:flex;padding:6px 16px;z-index:20;height:60px;align-items:center;gap:8px}
+.bottom button{flex:1;background:transparent;color:#777;font-weight:600;font-size:12px;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1;border-radius:999px;border:1px solid #0a6cff}
+.bottom button.active{color:#3b9dff;background:#0a1a2f;border-color:#0a6cff}
 .bottom button span{font-size:18px;line-height:1}
 .ad-box{background:#0d0d0d;border:2px solid #0a6cff;border-radius:16px;padding:16px;text-align:center;margin:16px 0}
 .timer{font-size:42px;font-weight:900;color:#3b9dff;margin:10px 0}
 .hidden{display:none!important}
-.admin-item{background:#0d0d0d;border:1px solid #1e3a5f;border-radius:12px;padding:12px;margin-bottom:10px;display:flex;gap:10px;align-items:center}
-.admin-item img{width:60px;height:60px;object-fit:contain;background:#000;border-radius:8px;border:1px solid #1e3a5f}
-.small-btn{padding:8px 10px;border-radius:8px;background:#222;color:#fff;font-size:12px;margin-right:6px;border:1px solid #1e3a5f}
-.small-btn.red{background:#3a0f0f;color:#ff8a8a;border-color:#1e3a5f}
+.admin-item{background:#0d0d0d;border:1px solid #0a6cff;border-radius:12px;padding:12px;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+.admin-item img{width:60px;height:60px;object-fit:contain;background:#000;border-radius:8px;border:1px solid #0a6cff}
+.small-btn{padding:8px 10px;border-radius:8px;background:#222;color:#fff;font-size:12px;margin-right:6px;border:1px solid #0a6cff}
+.small-btn.red{background:#3a0f0f;color:#ff8a8a;border-color:#0a6cff}
 .profile-row{display:flex;align-items:center;gap:12px;text-align:left;margin-bottom:18px}
-.profile-icon{width:52px;height:52px;border-radius:50%;background:#111;border:1px solid #1e3a5f;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.profile-icon{width:52px;height:52px;border-radius:50%;background:#111;border:1px solid #0a6cff;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
 .pass-wrap{position:relative}
 .pass-wrap input{padding-right:48px}
 .eye-btn{position:absolute;right:10px;top:13px;background:none;color:#888;font-size:18px;padding:0}
 .footer{text-align:center;color:#666;font-size:12px;padding:18px 0 8px;margin-top:10px}
-.footer a{color:#3b9dff;font-weight:700;display:block;margin-top:6px;font-size:12px}
+.footer span{color:#3b9dff;font-weight:700;display:block;margin-top:6px;font-size:12px}
 .popup{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-20px);width:calc(100% - 32px);max-width:448px;background:#0a6cff;color:#fff;padding:14px 16px;border-radius:14px;font-size:14px;font-weight:600;text-align:center;z-index:100;box-shadow:0 10px 30px rgba(10,108,255,.45);opacity:0;pointer-events:none;transition:.25s;border:1px solid #0a6cff}
 .popup.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .center-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
@@ -108,7 +108,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 </div>
 <button class="btn" onclick="handleLogin()">Log In</button>
 </div>
-<div class="footer">© 2026 Offer Lab Entertainment.<a href="https://developer-leonard.github.io/offer-lab/offer-lab.html" target="_blank">Made by Offer Lab.</a></div>
+<div class="footer">© 2026 Offer Lab Entertainment.<span>Made by Offer Lab.</span></div>
 </div>
 <div id="homePage" class="page">
 <div id="searchBar" class="search-bar hidden">
@@ -136,6 +136,25 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <p style="text-align:center;color:#888;font-size:12px;margin-top:10px">Re-opening will show ad again.</p>
 </div>
 </div>
+<div id="founderPage" class="page">
+<h2 style="margin-bottom:6px">Founder</h2>
+<p style="color:#888;font-size:13px;margin-bottom:16px">Connect with the founder of Offer Lab Entertainment.</p>
+<div class="card" onclick="window.open('https://wa.me/09012799868','_blank')">
+<div class="card-body">
+<h3>💬 Contact Founder on WhatsApp</h3>
+<p style="color:#888;font-size:13px;line-height:1.5;margin-bottom:12px">Chat directly with the founder on WhatsApp for questions, feedback or story ideas.</p>
+<button class="btn" onclick="event.stopPropagation();window.open('https://wa.me/09012799868','_blank')">Chat on WhatsApp</button>
+</div>
+</div>
+<div class="card" onclick="window.open('https://whatsapp.com/channel/0029VbDI6lf2P59fAeMvce0v','_blank')">
+<div class="card-body">
+<h3>📢 Follow Founder on WhatsApp</h3>
+<p style="color:#888;font-size:13px;line-height:1.5;margin-bottom:12px">Follow the founder's WhatsApp Channel for updates, new stories and announcements.</p>
+<button class="btn" onclick="event.stopPropagation();window.open('https://whatsapp.com/channel/0029VbDI6lf2P59fAeMvce0v','_blank')">Follow on WhatsApp</button>
+</div>
+</div>
+<div class="footer">© 2026 Offer Lab Entertainment.<span>Made by Offer Lab.</span></div>
+</div>
 <div id="profilePage" class="page">
 <div class="profile-row">
 <div class="profile-icon">👤</div>
@@ -144,10 +163,11 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <div class="profile-grid">
 <div class="profile-box"><small>Stories Read</small><b id="myReadCount">0</b></div>
 <div class="profile-box"><small>Member Since</small><span id="memberSince">—</span></div>
+<div class="profile-box" onclick="window.open('https://whatsapp.com/channel/0029VbDI6lf2P59fAeMvce0v','_blank')" style="cursor:pointer"><small>Founder</small><span>Follow Channel →</span></div>
 </div>
 <button class="btn hidden" id="adminBtn" onclick="showPage('adminPage');loadAdmin()">Open Admin Panel</button>
 <button class="btn btn-outline" style="margin-top:10px" onclick="logout()">Logout</button>
-<div class="footer">© 2026 Offer Lab Entertainment.<a href="https://developer-leonard.github.io/offer-lab/offer-lab.html" target="_blank">Made by Offer Lab.</a></div>
+<div class="footer">© 2026 Offer Lab Entertainment.<span>Made by Offer Lab.</span></div>
 </div>
 <div id="adminPage" class="page">
 <h2 style="margin-bottom:12px">Admin Panel</h2>
@@ -171,6 +191,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 </div>
 <div class="bottom hidden" id="bottomNav">
 <button id="navHome" class="active" onclick="showPage('homePage')"><span>🏠</span>Home</button>
+<button id="navFounder" onclick="showPage('founderPage')"><span>👑</span>Founder</button>
 <button id="navProfile" onclick="showPage('profilePage');loadProfile()"><span>👤</span>Profile</button>
 </div>
 <script>
@@ -235,6 +256,7 @@ function showPage(id){
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 document.getElementById(id).classList.add('active');
 document.getElementById('navHome').classList.toggle('active', id==='homePage');
+document.getElementById('navFounder').classList.toggle('active', id==='founderPage');
 document.getElementById('navProfile').classList.toggle('active', id==='profilePage'||id==='adminPage');
 updateSearchVisibility(id);
 window.scrollTo(0,0);
@@ -291,7 +313,7 @@ async function loadMyReads(){
 const {data}=await supabaseClient.from('story_reads').select('story_id').eq('user_id',currentUser.id);
 myReads=new Set((data||[]).map(r=>r.story_id));
 }
-async function loadFeed(){
+  async function loadFeed(){
 if(!currentUser) return;
 await loadMyReads();
 const {data:stories}=await supabaseClient.from('stories').select('*').eq('is_published',true).order('created_at',{ascending:false});
