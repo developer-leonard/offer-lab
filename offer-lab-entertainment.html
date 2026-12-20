@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Offer Lab Entertainment</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#000;color:#fff;max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:70px}
+a{color:#3b9dff;text-decoration:none}
+button{cursor:pointer;border:none}
+header{position:sticky;top:0;background:#000;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1e3a5f;z-index:10}
+.logo{height:42px;width:42px;object-fit:contain;background:transparent;border-radius:10px;border:none}
+.logo-text{font-weight:800;font-size:15px;letter-spacing:.5px}
+.logo-text span{color:#3b9dff}
+.search-icon-btn{background:#111;border:1px solid #1e3a5f;width:38px;height:38px;border-radius:50%;font-size:18px;color:#fff;display:flex;align-items:center;justify-content:center}
+.search-bar{padding:0 16px 12px;background:#000;position:sticky;top:70px;z-index:9}
+.search-bar input{margin-bottom:0}
+.tabs{display:flex;gap:8px;padding:12px 16px;position:sticky;top:70px;background:#000;z-index:9}
+.tabs.with-search{top:124px}
+.tab{flex:1;padding:12px;border-radius:999px;background:#111;border:1px solid #1e3a5f;color:#aaa;font-weight:700}
+.tab.active{background:#0a6cff;color:#fff;border-color:#0a6cff}
+.card{background:#0d0d0d;border:1px solid #0a6cff;border-radius:16px;overflow:hidden;margin:0 16px 16px;box-shadow:0 0 0 1px rgba(10,108,255,.15);cursor:pointer}
+.card-img-wrap{position:relative;width:100%;height:200px;overflow:hidden;background:#000}
+.card-blur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)}
+.card-main{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+.new-badge{position:absolute;top:10px;left:10px;z-index:2;background:#0a6cff;color:#fff;font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px;letter-spacing:.5px}
+.card-body{padding:14px}
+.card h3{font-size:17px;line-height:1.3;margin-bottom:6px}
+.meta{font-size:12px;color:#888;margin-bottom:8px}
+.meta b{color:#ccc}
+.readers{font-size:12px;color:#3b9dff;margin-bottom:12px}
+.btn{width:100%;padding:13px;border-radius:12px;background:#0a6cff;color:#fff;font-weight:800;font-size:15px}
+.btn-outline{background:transparent;border:1px solid #1e3a5f;color:#fff}
+input,textarea{width:100%;padding:13px 14px;border-radius:12px;background:#111;border:1px solid #1e3a5f;color:#fff;margin-bottom:12px;font-size:15px;outline:none}
+textarea{min-height:180px;resize:vertical}
+label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
+.page{padding:16px;display:none}
+.page.active{display:block}
+.center{text-align:center;padding:30px 16px}
+.big-logo{width:140px;height:140px;object-fit:contain;background:transparent;border-radius:20px;border:none;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.stat{background:#0d0d0d;border:1px solid #1e3a5f;border-radius:14px;padding:14px}
+.stat small{color:#888;font-size:11px}
+.stat b{font-size:22px;display:block;margin-top:4px;color:#3b9dff}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.profile-box{background:#0d0d0d;border:1px solid #1e3a5f;border-radius:14px;padding:14px}
+.profile-box small{color:#888;font-size:11px}
+.profile-box b{font-size:22px;display:block;margin-top:4px;color:#3b9dff}
+.profile-box span{font-size:14px;display:block;margin-top:4px;color:#fff;font-weight:700}
+.story-img-wrap{position:relative;width:100%;height:260px;overflow:hidden;background:#000;border-radius:16px;margin-bottom:14px;border:1px solid #1e3a5f}
+.story-blur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)}
+.story-img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+.story-text{white-space:pre-wrap;line-height:1.8;color:#ddd;font-size:15px;margin:14px 0}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#0a0a0a;border-top:1px solid #1e3a5f;display:flex;padding:6px 16px;z-index:20;height:60px;align-items:center;gap:8px}
+.bottom button{flex:1;background:transparent;color:#777;font-weight:600;font-size:12px;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1;border-radius:999px;border:1px solid transparent}
+.bottom button.active{color:#3b9dff;background:#0a1a2f;border-color:#1e3a5f}
+.bottom button span{font-size:18px;line-height:1}
+.ad-box{background:#0d0d0d;border:2px solid #0a6cff;border-radius:16px;padding:16px;text-align:center;margin:16px 0}
+.timer{font-size:42px;font-weight:900;color:#3b9dff;margin:10px 0}
+.hidden{display:none!important}
+.admin-item{background:#0d0d0d;border:1px solid #1e3a5f;border-radius:12px;padding:12px;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+.admin-item img{width:60px;height:60px;object-fit:contain;background:#000;border-radius:8px;border:1px solid #1e3a5f}
+.small-btn{padding:8px 10px;border-radius:8px;background:#222;color:#fff;font-size:12px;margin-right:6px;border:1px solid #1e3a5f}
+.small-btn.red{background:#3a0f0f;color:#ff8a8a;border-color:#1e3a5f}
+.profile-row{display:flex;align-items:center;gap:12px;text-align:left;margin-bottom:18px}
+.profile-icon{width:52px;height:52px;border-radius:50%;background:#111;border:1px solid #1e3a5f;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.pass-wrap{position:relative}
+.pass-wrap input{padding-right:48px}
+.eye-btn{position:absolute;right:10px;top:13px;background:none;color:#888;font-size:18px;padding:0}
+.footer{text-align:center;color:#666;font-size:12px;padding:18px 0 8px;margin-top:10px}
+.footer a{color:#3b9dff;font-weight:700;display:block;margin-top:6px;font-size:12px}
+.popup{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-20px);width:calc(100% - 32px);max-width:448px;background:#0a6cff;color:#fff;padding:14px 16px;border-radius:14px;font-size:14px;font-weight:600;text-align:center;z-index:100;box-shadow:0 10px 30px rgba(10,108,255,.45);opacity:0;pointer-events:none;transition:.25s;border:1px solid #0a6cff}
+.popup.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.center-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
+.center-box{background:#0d0d0d;border:2px solid #0a6cff;border-radius:18px;padding:22px;width:100%;max-width:380px;text-align:center}
+.center-box h3{font-size:18px;margin-bottom:12px}
+.center-box p{color:#ddd;font-size:14px;line-height:1.6;margin-bottom:18px}
+</style>
+</head>
+<body>
+<div id="popup" class="popup"></div>
+<div id="adConfirm" class="center-overlay hidden">
+<div class="center-box">
+<h3>Before You Continue</h3>
+<p>You will be redirected to a website, don't do anything, just watch it for 10 seconds before returning.<br><br>Returning before 10 seconds will not count. After 10 seconds, the story unlocks.</p>
+<button class="btn" onclick="confirmAdRedirect()">Continue to Ad</button>
+<button class="btn btn-outline" style="margin-top:10px" onclick="closeAdPopup()">Cancel</button>
+</div>
+</div>
+<header>
+<div style="display:flex;align-items:center;gap:10px">
+<img class="logo" src="https://i.postimg.cc/V6xpVqM8/IMG-20261220-WA1079.jpg">
+<div class="logo-text">OFFER LAB <span>ENTERTAINMENT</span></div>
+</div>
+<button class="search-icon-btn hidden" id="searchBtn" onclick="toggleSearch()">🔍</button>
+</header>
+<div id="authPage" class="page active">
+<div class="center">
+<img class="big-logo" src="https://i.postimg.cc/V6xpVqM8/IMG-20261220-WA1079.jpg">
+<h2 style="margin-bottom:6px">Welcome Back</h2>
+<p style="color:#888;font-size:13px;margin-bottom:18px">Read stories that were made for you.</p>
+<input id="email" type="email" placeholder="Email address">
+<div class="pass-wrap">
+<input id="password" type="password" placeholder="Password">
+<button type="button" class="eye-btn" onclick="togglePassword()" id="eyeBtn">👁️</button>
+</div>
+<button class="btn" onclick="handleLogin()">Log In</button>
+</div>
+<div class="footer">© 2026 Offer Lab Entertainment.<a href="https://developer-leonard.github.io/offer-lab/offer-lab.html" target="_blank">Made by Offer Lab.</a></div>
+</div>
+<div id="homePage" class="page">
+<div id="searchBar" class="search-bar hidden">
+<input id="searchInput" placeholder="Search stories..." oninput="onSearchInput()">
+</div>
+<div class="tabs" id="tabsBar">
+<button class="tab active" id="tabShort" onclick="setTab('short')">Short Stories</button>
+<button class="tab" id="tabRead" onclick="setTab('read')">Read Stories</button>
+</div>
+<div id="feed"></div>
+</div>
+<div id="storyPage" class="page">
+<button class="btn-outline" style="padding:10px 14px;border-radius:10px;margin-bottom:12px" onclick="showPage('homePage')">← Back</button>
+<div id="storyContent"></div>
+<div id="adGate" class="ad-box">
+<h3>🔓 Unlock Story</h3>
+<p style="color:#aaa;font-size:13px;margin-top:6px">Tap ad link, stay 10 seconds, then come back. Return early = timer restarts.</p>
+<div class="timer" id="timerText">10</div>
+<button class="btn" type="button" onclick="showAdPopup()">Click Ad Link to Unlock</button>
+<p style="font-size:12px;color:#888;margin-top:10px">Status: <span id="adStatus">Not started</span></p>
+</div>
+<div id="unlockedArea" class="hidden">
+<div id="storyBody"></div>
+<button class="btn" id="markBtn" onclick="toggleRead()">Mark as Read</button>
+<p style="text-align:center;color:#888;font-size:12px;margin-top:10px">Re-opening will show ad again.</p>
+</div>
+</div>
+<div id="profilePage" class="page">
+<div class="profile-row">
+<div class="profile-icon">👤</div>
+<p id="profileEmail" style="color:#fff;font-size:15px;word-break:break-all"></p>
+</div>
+<div class="profile-grid">
+<div class="profile-box"><small>Stories Read</small><b id="myReadCount">0</b></div>
+<div class="profile-box"><small>Member Since</small><span id="memberSince">—</span></div>
+</div>
+<button class="btn hidden" id="adminBtn" onclick="showPage('adminPage');loadAdmin()">Open Admin Panel</button>
+<button class="btn btn-outline" style="margin-top:10px" onclick="logout()">Logout</button>
+<div class="footer">© 2026 Offer Lab Entertainment.<a href="https://developer-leonard.github.io/offer-lab/offer-lab.html" target="_blank">Made by Offer Lab.</a></div>
+</div>
+<div id="adminPage" class="page">
+<h2 style="margin-bottom:12px">Admin Panel</h2>
+<p style="color:#888;font-size:13px;margin-bottom:14px">Add stories & view analytics</p>
+<div class="stats">
+<div class="stat"><small>Total Readers</small><b id="statUsers">0</b></div>
+<div class="stat"><small>Total Stories</small><b id="statStories">0</b></div>
+<div class="stat"><small>Total Ads Watched</small><b id="statAds">0</b></div>
+<div class="stat"><small>Total Story Reads</small><b id="statReads">0</b></div>
+</div>
+<h3 style="margin-bottom:10px">Publish New Story</h3>
+<label>Title</label><input id="fTitle" placeholder="Story title">
+<label>Author Name</label><input id="fAuthor" placeholder="Author name">
+<label>Cover Image Link (paste URL)</label><input id="fImage" placeholder="https://.../image.jpg">
+<label>Story Text</label><textarea id="fContent" placeholder="Write your story here..."></textarea>
+<button class="btn" id="publishBtn" onclick="publishStory()">Publish Story</button>
+<p id="publishMsg" style="font-size:13px;margin-top:10px;color:#3b9dff"></p>
+<h3 style="margin:22px 0 10px">Manage Stories</h3>
+<input id="adminSearch" placeholder="Search stories by title..." oninput="loadAdmin()">
+<div id="adminList"></div>
+</div>
+<div class="bottom hidden" id="bottomNav">
+<button id="navHome" class="active" onclick="showPage('homePage')"><span>🏠</span>Home</button>
+<button id="navProfile" onclick="showPage('profilePage');loadProfile()"><span>👤</span>Profile</button>
+</div>
+<script>
+const SUPABASE_URL = "https://fyabboznabtnsdntnztb.supabase.co";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ5YWJib3puYWJ0bnNkbnRuenRiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NjY2ODIsImV4cCI6MjExMzM0MjY4Mn0.u-wOiQdkAMQhnJLtjwUuMA_V-ogsg6Fl_6sw9vZsCDw";
+const ADMIN_EMAIL = "obukohwoleonard@gmail.com";
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let currentUser=null, currentTab='short', currentStory=null, myReads=new Set(), adTimer=null, adSecondsLeft=10, adStartedAt=0, adCompleted=false, editingId=null, popupTimer=null, searchQuery='';
+function showPopup(msg){
+const el=document.getElementById('popup');
+el.textContent=msg;
+el.classList.add('show');
+clearTimeout(popupTimer);
+popupTimer=setTimeout(()=>el.classList.remove('show'),3500);
+}
+function showAdPopup(){ document.getElementById('adConfirm').classList.remove('hidden'); }
+function closeAdPopup(){ document.getElementById('adConfirm').classList.add('hidden'); }
+function confirmAdRedirect(){
+closeAdPopup();
+startAdTimer();
+window.open("https://uplcm.com/4/12476308","_blank");
+}
+function toggleSearch(){
+const bar=document.getElementById('searchBar');
+const isHidden=bar.classList.contains('hidden');
+bar.classList.toggle('hidden', !isHidden);
+document.getElementById('tabsBar').classList.toggle('with-search', isHidden);
+if(isHidden){ document.getElementById('searchInput').focus(); }
+else { document.getElementById('searchInput').value=''; searchQuery=''; loadFeed(); }
+}
+function onSearchInput(){
+searchQuery=(document.getElementById('searchInput').value||'').toLowerCase().trim();
+loadFeed();
+}
+function formatDate(d){
+const dt=new Date(d);
+const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+let h=dt.getHours(); const ampm=h>=12?"PM":"AM"; h=h%12||12;
+const m=String(dt.getMinutes()).padStart(2,"0");
+return `${h}:${m} ${ampm} - ${dt.getDate()} ${months[dt.getMonth()]}, ${dt.getFullYear()}`;
+}
+function formatShortDate(d){
+const dt=new Date(d);
+const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+return `${dt.getDate()} ${months[dt.getMonth()]}, ${dt.getFullYear()}`;
+}
+function togglePassword(){
+const p=document.getElementById('password');
+const isHidden=p.type==="password";
+p.type=isHidden?"text":"password";
+document.getElementById('eyeBtn').textContent=isHidden?"🙈":"👁️";
+}
+function updateSearchVisibility(activePage){
+const showSearch = currentUser && activePage==='homePage';
+document.getElementById('searchBtn').classList.toggle('hidden', !showSearch);
+if(!showSearch){
+document.getElementById('searchBar').classList.add('hidden');
+document.getElementById('tabsBar').classList.remove('with-search');
+}
+}
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.getElementById('navHome').classList.toggle('active', id==='homePage');
+document.getElementById('navProfile').classList.toggle('active', id==='profilePage'||id==='adminPage');
+updateSearchVisibility(id);
+window.scrollTo(0,0);
+}
+function setTab(t){
+currentTab=t;
+document.getElementById('tabShort').classList.toggle('active', t==='short');
+document.getElementById('tabRead').classList.toggle('active', t==='read');
+loadFeed();
+}
+async function handleLogin(){
+const email=document.getElementById('email').value.trim();
+const password=document.getElementById('password').value;
+if(!email||!password) return showPopup("Enter your email and password to log in");
+const btn=document.querySelector('#authPage .btn');
+const oldText=btn.textContent; btn.textContent="Please wait..."; btn.disabled=true;
+try{
+let login=await supabaseClient.auth.signInWithPassword({email,password});
+if(login.data && login.data.user){
+currentUser=login.data.user;
+await supabaseClient.from('profiles').upsert({id:currentUser.id,email:currentUser.email});
+showPopup("Welcome back! Logged in successfully.");
+afterLogin(); return;
+}
+const errMsg=(login.error && login.error.message || "").toLowerCase();
+if(errMsg.includes("invalid login") || errMsg.includes("invalid email") || errMsg.includes("user not found") || errMsg.includes("credentials")){
+const signup=await supabaseClient.auth.signUp({email,password});
+if(signup.error && !String(signup.error.message).toLowerCase().includes("already")){
+showPopup(signup.error.message); return;
+}
+let retry=await supabaseClient.auth.signInWithPassword({email,password});
+if(retry.data && retry.data.user){
+currentUser=retry.data.user;
+await supabaseClient.from('profiles').upsert({id:currentUser.id,email:currentUser.email});
+showPopup("Welcome! Your account was created and you are logged in.");
+afterLogin(); return;
+}
+if(retry.error) { showPopup(retry.error.message); return; }
+showPopup("Account created! Please tap Log In again."); return;
+}
+if(login.error) { showPopup(login.error.message); return; }
+} finally { btn.textContent=oldText; btn.disabled=false; }
+}
+async function afterLogin(){
+document.getElementById('authPage').classList.remove('active');
+document.getElementById('bottomNav').classList.remove('hidden');
+document.getElementById('profileEmail').textContent=currentUser.email;
+if(currentUser.created_at) document.getElementById('memberSince').textContent=formatShortDate(currentUser.created_at);
+document.getElementById('adminBtn').classList.toggle('hidden', currentUser.email!==ADMIN_EMAIL);
+showPage('homePage'); loadFeed(); loadProfile();
+}
+async function logout(){ await supabaseClient.auth.signOut(); location.reload(); }
+async function loadMyReads(){
+const {data}=await supabaseClient.from('story_reads').select('story_id').eq('user_id',currentUser.id);
+myReads=new Set((data||[]).map(r=>r.story_id));
+}
+async function loadFeed(){
+if(!currentUser) return;
+await loadMyReads();
+const {data:stories}=await supabaseClient.from('stories').select('*').eq('is_published',true).order('created_at',{ascending:false});
+const {data:adViews}=await supabaseClient.from('ad_views').select('story_id');
+const counts={}; (adViews||[]).forEach(r=>{ if(r.story_id) counts[r.story_id]=(counts[r.story_id]||0)+1; });
+let filtered=(stories||[]).filter(s=> currentTab==='short' ? !myReads.has(s.id) : myReads.has(s.id));
+if(searchQuery){
+filtered=filtered.filter(s=> (s.title||'').toLowerCase().includes(searchQuery) || (s.author_name||'').toLowerCase().includes(searchQuery));
+}
+const feed=document.getElementById('feed');
+if(!filtered.length) feed.innerHTML=`<div class="center"><p style="color:#888">${searchQuery?'No stories found for "'+escapeHtml(searchQuery)+'"':currentTab==='short'?'No new stories. You have read everything!':'No read stories yet. Go to Short Stories.'}</p></div>`;
+else feed.innerHTML=filtered.map(s=>`
+<div class="card" onclick="openStory('${s.id}')">
+<div class="card-img-wrap">
+${myReads.has(s.id)?'':'<span class="new-badge">NEW</span>'}
+<img class="card-blur" src="${s.image_url}" onerror="this.style.display='none'">
+<img class="card-main" src="${s.image_url}" onerror="this.src='https://via.placeholder.com/800x400/0a0a0a/3b9dff?text=Offer+Lab'">
+</div>
+<div class="card-body"><h3>${escapeHtml(s.title)}</h3>
+<div class="meta">By <b>${escapeHtml(s.author_name)}</b> • ${formatDate(s.created_at)}</div>
+<div class="readers">👁️ ${counts[s.id]||0} reads • ${myReads.has(s.id)?'✅ Read':'New'}</div>
+<button class="btn" onclick="event.stopPropagation();openStory('${s.id}')">Read</button></div>
+</div>`).join('');
+}
+function escapeHtml(t){return (t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function openStory(id){
+const {data}=await supabaseClient.from('stories').select('*').eq('id',id).single();
+if(!data) return;
+currentStory=data; adCompleted=false; adSecondsLeft=10;
+clearInterval(adTimer);
+document.getElementById('timerText').textContent="10";
+document.getElementById('adStatus').textContent="Not started";
+document.getElementById('adGate').classList.remove('hidden');
+document.getElementById('unlockedArea').classList.add('hidden');
+const {data:adViews}=await supabaseClient.from('ad_views').select('id').eq('story_id',id);
+document.getElementById('storyContent').innerHTML=`<div class="story-img-wrap"><img class="story-blur" src="${data.image_url}"><img class="story-img" src="${data.image_url}"></div><h2>${escapeHtml(data.title)}</h2><div class="meta" style="margin:8px 0">By <b>${escapeHtml(data.author_name)}</b> • ${formatDate(data.created_at)}</div><div class="readers">👁️ ${adViews?.length||0} reads</div>`;
+document.getElementById('storyBody').innerHTML=`<div class="story-text">${escapeHtml(data.content)}</div>`;
+updateMarkBtn();
+showPage('storyPage');
+showPopup("Tap the ad link, stay 10 seconds, then come back to unlock this story.");
+}
+function startAdTimer(){
+adStartedAt=Date.now(); adSecondsLeft=10;
+document.getElementById('adStatus').textContent="Timer running — stay 10 secs. Return early = restart.";
+showPopup("Timer started! Stay 10 seconds on the ad page, then come back.");
+clearInterval(adTimer);
+adTimer=setInterval(()=>{
+adSecondsLeft--;
+document.getElementById('timerText').textContent=adSecondsLeft;
+if(adSecondsLeft<=0){ clearInterval(adTimer); unlockStory(); }
+},1000);
+document.addEventListener('visibilitychange', handleVisibility);
+}
+function handleVisibility(){
+if(!document.hidden && !adCompleted){
+const elapsed=(Date.now()-adStartedAt)/1000;
+if(elapsed<10){
+clearInterval(adTimer); adSecondsLeft=10;
+document.getElementById('timerText').textContent="10";
+document.getElementById('adStatus').textContent="You returned early — timer restarted. Stay 10 secs.";
+showPopup("You returned early — timer restarted. Stay 10 seconds.");
+}
+}
+}
+async function unlockStory(){
+adCompleted=true;
+document.removeEventListener('visibilitychange', handleVisibility);
+document.getElementById('adStatus').textContent="Unlocked ✅";
+document.getElementById('adGate').classList.add('hidden');
+document.getElementById('unlockedArea').classList.remove('hidden');
+await supabaseClient.from('ad_views').insert({user_id:currentUser.id, story_id:currentStory.id});
+showPopup("Story unlocked! You can now read the full story.");
+}
+function updateMarkBtn(){
+document.getElementById('markBtn').textContent = myReads.has(currentStory.id) ? "Unmark as Read (Back to Short Stories)" : "Mark as Read";
+}
+async function toggleRead(){
+if(myReads.has(currentStory.id)){
+await supabaseClient.from('story_reads').delete().eq('user_id',currentUser.id).eq('story_id',currentStory.id);
+myReads.delete(currentStory.id);
+showPopup("Unmarked — moved back to Short Stories.");
+} else {
+await supabaseClient.from('story_reads').insert({user_id:currentUser.id, story_id:currentStory.id});
+myReads.add(currentStory.id);
+showPopup("Marked as Read — moved to Read Stories.");
+}
+updateMarkBtn(); loadFeed(); loadProfile();
+}
+async function loadProfile(){
+if(!currentUser) return;
+await loadMyReads();
+document.getElementById('myReadCount').textContent=myReads.size;
+if(currentUser.created_at) document.getElementById('memberSince').textContent=formatShortDate(currentUser.created_at);
+}
+async function loadAdmin(){
+if(currentUser.email!==ADMIN_EMAIL) return;
+const {data:profiles}=await supabaseClient.from('profiles').select('*');
+const {data:stories}=await supabaseClient.from('stories').select('*').order('created_at',{ascending:false});
+const {data:ads}=await supabaseClient.from('ad_views').select('*');
+document.getElementById('statUsers').textContent=profiles?.length||0;
+document.getElementById('statStories').textContent=stories?.length||0;
+document.getElementById('statAds').textContent=ads?.length||0;
+document.getElementById('statReads').textContent=ads?.length||0;
+const counts={}; (ads||[]).forEach(r=>{ if(r.story_id) counts[r.story_id]=(counts[r.story_id]||0)+1; });
+const q=(document.getElementById('adminSearch').value||'').toLowerCase();
+const filtered=(stories||[]).filter(s=>s.title.toLowerCase().includes(q));
+document.getElementById('adminList').innerHTML=filtered.map(s=>`
+<div class="admin-item"><img src="${s.image_url}">
+<div style="flex:1"><b style="font-size:13px">${escapeHtml(s.title)}</b><div style="font-size:11px;color:#888">${escapeHtml(s.author_name)} • ${counts[s.id]||0} reads • ${s.is_published?'Published':'Unpublished'}</div></div>
+<button class="small-btn" onclick="editStory('${s.id}')">Edit</button>
+<button class="small-btn red" onclick="deleteStory('${s.id}')">Delete</button></div>`).join('')||'<p style="color:#888">No stories yet</p>';
+}
+async function publishStory(){
+const title=document.getElementById('fTitle').value.trim();
+const author=document.getElementById('fAuthor').value.trim();
+const image=document.getElementById('fImage').value.trim();
+const content=document.getElementById('fContent').value.trim();
+if(!title||!author||!image||!content) return showPopup("Fill all fields to publish a story.");
+if(editingId){
+const {error}=await supabaseClient.from('stories').update({title,author_name:author,image_url:image,content}).eq('id',editingId);
+if(error) return showPopup(error.message);
+showPopup("Story updated successfully!");
+editingId=null; document.getElementById('publishBtn').textContent="Publish Story";
+} else {
+const {error}=await supabaseClient.from('stories').insert({title,author_name:author,image_url:image,content,is_published:true});
+if(error) return showPopup(error.message);
+showPopup("Story published successfully!");
+}
+document.getElementById('fTitle').value=''; document.getElementById('fAuthor').value=''; document.getElementById('fImage').value=''; document.getElementById('fContent').value='';
+loadAdmin(); loadFeed();
+}
+async function editStory(id){
+const {data}=await supabaseClient.from('stories').select('*').eq('id',id).single();
+if(!data) return;
+editingId=id;
+document.getElementById('fTitle').value=data.title;
+document.getElementById('fAuthor').value=data.author_name;
+document.getElementById('fImage').value=data.image_url;
+document.getElementById('fContent').value=data.content;
+document.getElementById('publishBtn').textContent="Update Story";
+showPopup("Editing story — change it and tap Update Story.");
+window.scrollTo(0,0);
+}
+async function deleteStory(id){ if(!confirm("Delete this story?")) return; await supabaseClient.from('stories').delete().eq('id',id); showPopup("Story deleted."); loadAdmin(); loadFeed(); }
+(async()=>{
+const {data}=await supabaseClient.auth.getSession();
+if(data.session){ currentUser=data.session.user; afterLogin(); }
+})();
+</script>
+</body>
+</html>
