@@ -17,10 +17,13 @@ header{position:sticky;top:0;background:#000;padding:14px 16px;display:flex;alig
 .search-icon-btn{background:#111;border:1px solid #0a6cff;width:38px;height:38px;border-radius:50%;font-size:18px;color:#fff;display:flex;align-items:center;justify-content:center}
 .search-bar{padding:0 16px 12px;background:#000;position:sticky;top:70px;z-index:9}
 .search-bar input{margin-bottom:0}
-.tabs{display:flex;gap:8px;padding:12px 16px;position:sticky;top:70px;background:#000;z-index:9}
+.tabs{display:flex;gap:8px;padding:12px 16px;position:sticky;top:70px;background:#000;z-index:9;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
 .tabs.with-search{top:124px}
-.tab{flex:1;padding:12px;border-radius:999px;background:#111;border:1px solid #0a6cff;color:#aaa;font-weight:700}
+.tab{flex:0 0 auto;padding:10px 14px;border-radius:999px;background:#111;border:1px solid #0a6cff;color:#aaa;font-weight:700;font-size:12px;white-space:nowrap}
 .tab.active{background:#0a6cff;color:#fff;border-color:#0a6cff}
+.tab.gold-tab{border-color:#ffb800;color:#ffb800}
+.tab.gold-tab.active{background:#ffb800;color:#000;border-color:#ffb800}
 .sort-row{display:flex;align-items:center;gap:8px;padding:0 16px 12px}
 .sort-row label{font-size:12px;color:#888;white-space:nowrap}
 .sort-select{flex:1;padding:11px 12px;border-radius:12px;background:#111;border:1px solid #0a6cff;color:#fff;font-size:14px;font-weight:700;outline:none}
@@ -102,6 +105,9 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 .center-box{background:#0d0d0d;border:2px solid #0a6cff;border-radius:18px;padding:22px;width:100%;max-width:380px;text-align:center}
 .center-box h3{font-size:18px;margin-bottom:12px}
 .center-box p{color:#ddd;font-size:14px;line-height:1.6;margin-bottom:18px}
+.status-badge{display:inline-block;font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;margin-left:6px}
+.status-pending{background:#3a2f0f;color:#ffb800;border:1px solid #ffb800}
+.status-published{background:#0f3a1f;color:#7dff9a;border:1px solid #0f3a1f}
 </style>
 </head>
 <body>
@@ -148,8 +154,9 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <input id="searchInput" placeholder="Search stories..." oninput="onSearchInput()">
 </div>
 <div class="tabs" id="tabsBar">
-<button class="tab active" id="tabShort" onclick="setTab('short')">Short Stories</button>
-<button class="tab" id="tabRead" onclick="setTab('read')">Read Stories</button>
+<button class="tab active" id="tabShort" onclick="setTab('short')">Short Stories (0)</button>
+<button class="tab gold-tab" id="tabPremium" onclick="setTab('premium')">Premium Stories (0)</button>
+<button class="tab" id="tabRead" onclick="setTab('read')">Read Stories (0)</button>
 </div>
 <div class="sort-row">
 <label>Sort by:</label>
@@ -217,11 +224,23 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <div class="profile-grid">
 <div class="profile-box"><small>Stories Marked As Read</small><b id="myReadCount">0</b></div>
 <div class="profile-box"><small>Member Since</small><span id="memberSince">—</span></div>
+<div class="profile-box" onclick="showPage('myStoriesPage');loadMyStories()" style="cursor:pointer"><small>My Stories</small><b id="myStoriesCount">0</b><span style="font-size:12px;color:#3b9dff">Tap to view →</span></div>
 <div class="profile-box" onclick="window.open('https://whatsapp.com/channel/0029VbDI6lf2P59fAeMvce0v','_blank')" style="cursor:pointer"><small>Founder Channel</small><span>💬 Follow Channel</span></div>
 <div class="profile-box" onclick="window.open('https://wa.me/2349012799868','_blank')" style="cursor:pointer"><small>Founder Contact</small><span>☎️ Chat on WhatsApp</span></div>
 </div>
 <button class="btn hidden" id="adminBtn" onclick="showPage('adminPage');loadAdmin()">Open Admin Panel</button>
 <button class="btn btn-outline" style="margin-top:10px" onclick="logout()">Logout</button>
+<div class="footer">© 2026 Offer Lab Entertainment.<span>Made by Offer Lab.</span></div>
+</div>
+<div id="myStoriesPage" class="page">
+<button class="btn-outline" style="padding:10px 14px;border-radius:10px;margin-bottom:12px" onclick="showPage('profilePage')">← Back to Profile</button>
+<h2 style="margin-bottom:6px">📚 My Stories</h2>
+<p style="color:#888;font-size:13px;margin-bottom:16px">Your published and pending stories. You can delete only Published stories.</p>
+<h3 style="margin-bottom:10px">Published <span id="myPublishedCount" style="color:#3b9dff;font-size:14px"></span></h3>
+<div id="myPublishedList"></div>
+<h3 style="margin:22px 0 10px">Pending <span id="myPendingCount" style="color:#ffb800;font-size:14px"></span></h3>
+<p style="color:#888;font-size:12px;margin-bottom:10px">Waiting for admin approval. You cannot delete pending stories.</p>
+<div id="myPendingList"></div>
 <div class="footer">© 2026 Offer Lab Entertainment.<span>Made by Offer Lab.</span></div>
 </div>
 <div id="adminPage" class="page">
@@ -266,8 +285,8 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <button id="navHome" class="active" onclick="showPage('homePage')"><span>🏠</span>Home</button>
 <button id="navPost" onclick="showPage('postPage')"><span>➕</span>Post</button>
 <button id="navProfile" onclick="showPage('profilePage');loadProfile()"><span>👤</span>Profile</button>
-</div>
-<script>
+  </div>
+  <script>
 const SUPABASE_URL = "https://fyabboznabtnsdntnztb.supabase.co";
 const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ5YWJib3puYWJ0bnNkbnRuenRiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NjY2ODIsImV4cCI6MjExMzM0MjY4Mn0.u-wOiQdkAMQhnJLtjwUuMA_V-ogsg6Fl_6sw9vZsCDw";
 const ADMIN_EMAIL = "obukohwoleonard@gmail.com";
@@ -320,9 +339,7 @@ box.innerHTML=`<div class="premium-banner"><div class="premium-banner-left"><b>�
 }
 async function viewReceipt(path){
 if(!path) return showPopup("No receipt found.");
-if(String(path).startsWith('http')){
-window.open(path,'_blank'); return;
-}
+if(String(path).startsWith('http')){ window.open(path,'_blank'); return; }
 const {data,error}=await supabaseClient.storage.from('receipts').createSignedUrl(path, 3600);
 if(error || !data || !data.signedUrl) return showPopup("Could not open receipt: "+(error?error.message:''));
 window.open(data.signedUrl,'_blank');
@@ -343,8 +360,7 @@ try{
 const fileName=`${currentUser.id}/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
 const {error:upErr}=await supabaseClient.storage.from('receipts').upload(fileName, file);
 if(upErr) return showPopup("Receipt upload failed: "+upErr.message);
-const receiptPath=fileName;
-const {error}=await supabaseClient.from('subscriptions').insert({user_id:currentUser.id,email:currentUser.email,sender_name:senderName,sender_account_number:senderNumber,sender_bank:senderBank,transaction_ref:ref||null,receipt_url:receiptPath,status:'pending'});
+const {error}=await supabaseClient.from('subscriptions').insert({user_id:currentUser.id,email:currentUser.email,sender_name:senderName,sender_account_number:senderNumber,sender_bank:senderBank,transaction_ref:ref||null,receipt_url:fileName,status:'pending'});
 if(error) return showPopup(error.message);
 document.getElementById('subSenderName').value=''; document.getElementById('subSenderNumber').value=''; document.getElementById('subSenderBank').value=''; document.getElementById('subRef').value=''; document.getElementById('subReceipt').value='';
 hasPendingSub=true; renderPremiumBanner();
@@ -367,11 +383,7 @@ showPopup("Story submitted! Waiting for admin approval.");
 showPage('homePage');
 } finally { btn.textContent=old; btn.disabled=false; }
 }
-function confirmAdRedirect(){
-closeAdPopup();
-startAdTimer();
-window.open("https://uplcm.com/4/12476308","_blank");
-}
+function confirmAdRedirect(){ closeAdPopup(); startAdTimer(); window.open("https://uplcm.com/4/12476308","_blank"); }
 function toggleSearch(){
 const bar=document.getElementById('searchBar');
 const isHidden=bar.classList.contains('hidden');
@@ -380,10 +392,7 @@ document.getElementById('tabsBar').classList.toggle('with-search', isHidden);
 if(isHidden){ document.getElementById('searchInput').focus(); }
 else { document.getElementById('searchInput').value=''; searchQuery=''; loadFeed(); }
 }
-function onSearchInput(){
-searchQuery=(document.getElementById('searchInput').value||'').toLowerCase().trim();
-loadFeed();
-}
+function onSearchInput(){ searchQuery=(document.getElementById('searchInput').value||'').toLowerCase().trim(); loadFeed(); }
 function setSort(v){ currentSort=v; loadFeed(); }
 function formatDate(d){
 const dt=new Date(d);
@@ -416,15 +425,21 @@ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 document.getElementById(id).classList.add('active');
 document.getElementById('navHome').classList.toggle('active', id==='homePage');
 document.getElementById('navPost').classList.toggle('active', id==='postPage');
-document.getElementById('navProfile').classList.toggle('active', id==='profilePage'||id==='adminPage'||id==='subscribePage');
+document.getElementById('navProfile').classList.toggle('active', id==='profilePage'||id==='adminPage'||id==='subscribePage'||id==='myStoriesPage');
 updateSearchVisibility(id);
 window.scrollTo(0,0);
 }
 function setTab(t){
 currentTab=t;
 document.getElementById('tabShort').classList.toggle('active', t==='short');
+document.getElementById('tabPremium').classList.toggle('active', t==='premium');
 document.getElementById('tabRead').classList.toggle('active', t==='read');
 loadFeed();
+}
+function updateTabCounts(shortCount, premiumCount, readCount){
+document.getElementById('tabShort').textContent=`Short Stories (${fmt(shortCount)})`;
+document.getElementById('tabPremium').textContent=`Premium Stories (${fmt(premiumCount)})`;
+document.getElementById('tabRead').textContent=`Read Stories (${fmt(readCount)})`;
 }
 async function handleLogin(){
 const email=document.getElementById('email').value.trim();
@@ -443,9 +458,7 @@ afterLogin(); return;
 const errMsg=(login.error && login.error.message || "").toLowerCase();
 if(errMsg.includes("invalid login") || errMsg.includes("invalid email") || errMsg.includes("user not found") || errMsg.includes("credentials")){
 const signup=await supabaseClient.auth.signUp({email,password});
-if(signup.error && !String(signup.error.message).toLowerCase().includes("already")){
-showPopup(signup.error.message); return;
-}
+if(signup.error && !String(signup.error.message).toLowerCase().includes("already")){ showPopup(signup.error.message); return; }
 let retry=await supabaseClient.auth.signInWithPassword({email,password});
 if(retry.data && retry.data.user){
 currentUser=retry.data.user;
@@ -474,14 +487,57 @@ async function loadMyReads(){
 const {data}=await supabaseClient.from('story_reads').select('story_id').eq('user_id',currentUser.id);
 myReads=new Set((data||[]).map(r=>r.story_id));
 }
-  async function loadFeed(){
+    async function loadMyStories(){
+if(!currentUser) return;
+const {data:mine, error}=await supabaseClient.from('stories').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false});
+if(error) return showPopup(error.message);
+const all=mine||[];
+const published=all.filter(s=>s.is_published);
+const pending=all.filter(s=>!s.is_published);
+document.getElementById('myStoriesCount').textContent=fmt(all.length);
+document.getElementById('myPublishedCount').textContent=`(${fmt(published.length)})`;
+document.getElementById('myPendingCount').textContent=`(${fmt(pending.length)})`;
+const {data:adViews}=await supabaseClient.from('ad_views').select('story_id');
+const counts={}; (adViews||[]).forEach(r=>{ if(r.story_id) counts[r.story_id]=(counts[r.story_id]||0)+1; });
+let pubHtml=published.map(s=>`
+<div class="admin-item" onclick="openStory('${s.id}')" style="cursor:pointer"><img src="${s.image_url}">
+<div style="flex:1"><b style="font-size:13px">${escapeHtml(s.title)}</b><div style="font-size:11px;color:#888">${fmt(counts[s.id]||0)} reads • ${formatShortDate(s.created_at)}</div><span class="status-badge status-published">Published</span></div>
+<button class="small-btn red" onclick="event.stopPropagation();deleteMyStory('${s.id}')">Delete</button></div>`).join('');
+if(!published.length) pubHtml='<p style="color:#888">No published stories yet.</p>';
+document.getElementById('myPublishedList').innerHTML=pubHtml;
+let penHtml=pending.map(s=>`
+<div class="admin-item"><img src="${s.image_url}">
+<div style="flex:1"><b style="font-size:13px">${escapeHtml(s.title)}</b><div style="font-size:11px;color:#888">${formatShortDate(s.created_at)}</div><span class="status-badge status-pending">Pending Approval</span></div></div>`).join('');
+if(!pending.length) penHtml='<p style="color:#888">No pending stories.</p>';
+document.getElementById('myPendingList').innerHTML=penHtml;
+}
+async function deleteMyStory(id){
+if(!confirm("Delete your published story? This cannot be undone.")) return;
+const {data:story}=await supabaseClient.from('stories').select('is_published,user_id').eq('id',id).single();
+if(!story) return showPopup("Story not found.");
+if(story.user_id!==currentUser.id) return showPopup("You can only delete your own stories.");
+if(!story.is_published) return showPopup("You can only delete Published stories. Pending stories are managed by Admin.");
+const {error}=await supabaseClient.from('stories').delete().eq('id',id);
+if(error) return showPopup(error.message);
+showPopup("Your published story deleted.");
+loadMyStories(); loadFeed(); loadProfile();
+}
+async function loadFeed(){
 if(!currentUser) return;
 await loadMyReads();
 await refreshPremiumStatus();
 const {data:stories}=await supabaseClient.from('stories').select('*').eq('is_published',true).order('created_at',{ascending:false});
 const {data:adViews}=await supabaseClient.from('ad_views').select('story_id');
 const counts={}; (adViews||[]).forEach(r=>{ if(r.story_id) counts[r.story_id]=(counts[r.story_id]||0)+1; });
-let filtered=(stories||[]).filter(s=> currentTab==='short' ? !myReads.has(s.id) : myReads.has(s.id));
+const all=(stories||[]);
+const shortCount=all.filter(s=> !s.is_premium && !myReads.has(s.id)).length;
+const premiumCount=all.filter(s=> s.is_premium && !myReads.has(s.id)).length;
+const readCount=all.filter(s=> myReads.has(s.id)).length;
+updateTabCounts(shortCount, premiumCount, readCount);
+let filtered=[];
+if(currentTab==='short') filtered=all.filter(s=> !s.is_premium && !myReads.has(s.id));
+else if(currentTab==='premium') filtered=all.filter(s=> s.is_premium && !myReads.has(s.id));
+else filtered=all.filter(s=> myReads.has(s.id));
 if(searchQuery){
 filtered=filtered.filter(s=> (s.title||'').toLowerCase().includes(searchQuery) || (s.author_name||'').toLowerCase().includes(searchQuery));
 }
@@ -493,7 +549,7 @@ filtered.sort((a,b)=> new Date(a.created_at)-new Date(b.created_at));
 filtered.sort((a,b)=> new Date(b.created_at)-new Date(a.created_at));
 }
 const feed=document.getElementById('feed');
-if(!filtered.length) feed.innerHTML=`<div class="center"><p style="color:#888">${searchQuery?'No stories found for "'+escapeHtml(searchQuery)+'"':currentTab==='short'?'No new stories. You have read everything!':'No read stories yet. Go to Short Stories.'}</p></div>`;
+if(!filtered.length) feed.innerHTML=`<div class="center"><p style="color:#888">${searchQuery?'No stories found for "'+escapeHtml(searchQuery)+'"':currentTab==='short'?'No new free stories. You have read everything!':currentTab==='premium'?'No new Premium stories. Check Read Stories.':'No read stories yet. Go to Short or Premium Stories.'}</p></div>`;
 else feed.innerHTML=filtered.map(s=>{
 const locked = s.is_premium && !isPremiumUser;
 return `
@@ -522,7 +578,6 @@ if(isPremiumUser){
 adCompleted=true;
 document.getElementById('adGate').classList.add('hidden');
 document.getElementById('unlockedArea').classList.remove('hidden');
-// PREMIUM READ COUNT: every open = 1 read, open again = +1
 await supabaseClient.from('ad_views').insert({user_id:currentUser.id, story_id:currentStory.id});
 } else {
 adCompleted=false; adSecondsLeft=10;
@@ -579,7 +634,7 @@ async function toggleRead(){
 if(myReads.has(currentStory.id)){
 await supabaseClient.from('story_reads').delete().eq('user_id',currentUser.id).eq('story_id',currentStory.id);
 myReads.delete(currentStory.id);
-showPopup("Unmarked — moved back to Short Stories.");
+showPopup("Unmarked — moved back to Short / Premium Stories.");
 } else {
 await supabaseClient.from('story_reads').insert({user_id:currentUser.id, story_id:currentStory.id});
 myReads.add(currentStory.id);
@@ -594,6 +649,8 @@ await refreshPremiumStatus();
 renderPremiumBanner();
 document.getElementById('myReadCount').textContent=fmt(myReads.size);
 if(currentUser.created_at) document.getElementById('memberSince').textContent=formatShortDate(currentUser.created_at);
+const {data:mine}=await supabaseClient.from('stories').select('id').eq('user_id',currentUser.id);
+document.getElementById('myStoriesCount').textContent=fmt((mine||[]).length);
 }
 function seeMoreAdmin(){ adminVisibleCount+=5; loadAdmin(false); }
 function seeMoreActiveSubs(){ activeSubsVisibleCount+=5; loadAdmin(false); }
@@ -609,6 +666,7 @@ const isToday=(d)=> d && new Date(d).toDateString()===todayStr;
 const todayUsers=(profiles||[]).filter(r=> isToday(r.created_at)).length;
 const todayStories=(stories||[]).filter(r=> isToday(r.created_at) && r.is_published).length;
 const todayAds=(ads||[]).filter(r=> isToday(r.created_at)).length;
+const todayReads=todayAds;
 const now=new Date();
 let activeSubsAll=(subs||[]).filter(s=> s.status==='approved' && s.expires_at && new Date(s.expires_at) > now);
 document.getElementById('statUsers').textContent=fmt(profiles?.length||0);
@@ -619,7 +677,7 @@ document.getElementById('statPremiumUsers').textContent=fmt(activeSubsAll.length
 document.getElementById('statTodayUsers').textContent=fmt(todayUsers);
 document.getElementById('statTodayStories').textContent=fmt(todayStories);
 document.getElementById('statTodayAds').textContent=fmt(todayAds);
-document.getElementById('statTodayReads').textContent=fmt(todayAds);
+document.getElementById('statTodayReads').textContent=fmt(todayReads);
 const counts={}; (ads||[]).forEach(r=>{ if(r.story_id) counts[r.story_id]=(counts[r.story_id]||0)+1; });
 const q=(document.getElementById('adminSearch').value||'').toLowerCase();
 let published=(stories||[]).filter(s=>s.is_published && s.title.toLowerCase().includes(q));
@@ -667,9 +725,7 @@ const receiptPath = sub ? sub.receipt_url : null;
 const exp=new Date(); exp.setDate(exp.getDate()+30);
 const {error}=await supabaseClient.from('subscriptions').update({status:'approved',expires_at:exp.toISOString(),receipt_url:null}).eq('id',id);
 if(error) return showPopup(error.message);
-if(receiptPath && !String(receiptPath).startsWith('http')){
-await supabaseClient.storage.from('receipts').remove([receiptPath]);
-}
+if(receiptPath && !String(receiptPath).startsWith('http')){ await supabaseClient.storage.from('receipts').remove([receiptPath]); }
 showPopup("Approved! Premium for 30 days. Receipt deleted.");
 loadAdmin();
 }
@@ -677,9 +733,7 @@ async function rejectSubscription(id){
 if(!confirm("Reject this request? User can try again.")) return;
 const {data:sub} = await supabaseClient.from('subscriptions').select('receipt_url').eq('id',id).single();
 const receiptPath = sub ? sub.receipt_url : null;
-if(receiptPath && !String(receiptPath).startsWith('http')){
-await supabaseClient.storage.from('receipts').remove([receiptPath]);
-}
+if(receiptPath && !String(receiptPath).startsWith('http')){ await supabaseClient.storage.from('receipts').remove([receiptPath]); }
 const {error}=await supabaseClient.from('subscriptions').delete().eq('id',id);
 if(error) return showPopup(error.message);
 showPopup("Request rejected. Receipt deleted.");
