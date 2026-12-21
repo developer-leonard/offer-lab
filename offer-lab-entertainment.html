@@ -109,24 +109,35 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 .status-badge{display:inline-block;font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;margin-left:6px}
 .status-pending{background:#3a2f0f;color:#ffb800;border:1px solid #ffb800}
 .status-published{background:#0f3a1f;color:#7dff9a;border:1px solid #0f3a1f}
+/* AD POPUP - NEW */
+.ad-popup-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px}
+.ad-popup-box{background:#0d0d0d;border:2px solid #0a6cff;border-radius:18px;overflow:hidden;width:100%;max-width:380px;position:relative}
+.ad-popup-box img{width:100%;max-height:220px;object-fit:cover;display:block;background:#000}
+.ad-popup-close{position:absolute;top:10px;right:10px;background:#000;color:#fff;border:1px solid #fff;width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1;z-index:2}
+.ad-popup-timer{font-size:12px;color:#888;margin-top:10px}
 </style>
 </head>
 <body>
 <div id="popup" class="popup"></div>
-<div id="adConfirm" class="center-overlay hidden">
-<div class="center-box">
-<h3>Before You Continue</h3>
-<p>You will be redirected to a website, don't do anything, just watch it for 10 seconds before returning.<br><br>Returning before 10 seconds will not count. After 10 seconds, the story unlocks.</p>
-<button class="btn" onclick="confirmAdRedirect()">Continue to Ad</button>
-<button class="btn btn-outline" style="margin-top:10px" onclick="closeAdPopup()">Cancel</button>
-</div>
-</div>
 <div id="premiumLockPopup" class="center-overlay hidden">
 <div class="center-box">
 <h3>🔒 Premium Story</h3>
 <p>This is a Premium Story. Get Premium Subscription ₦200/month to unlock it and read without ads.</p>
 <button class="btn-gold" onclick="closePremiumLockPopup();showPage('profilePage');loadProfile()">Get Premium Subscription</button>
 <button class="btn btn-outline" style="margin-top:10px" onclick="closePremiumLockPopup()">Cancel</button>
+</div>
+</div>
+<!-- NEW AD POPUP - Image + Caption + Blue Button + X after 10 secs -->
+<div id="adPopupOverlay" class="ad-popup-overlay hidden">
+<div class="ad-popup-box">
+<button id="adPopupX" class="ad-popup-close hidden" onclick="closeAdPopup()">×</button>
+<img id="adPopupImg" src="" alt="Ad">
+<div style="padding:16px;text-align:center">
+<p id="adPopupCaption" style="color:#ddd;font-size:14px;line-height:1.6;margin-bottom:14px"></p>
+<a id="adPopupBtn" href="#" target="_blank" rel="noopener" style="display:block;background:#0a6cff;color:#fff;text-decoration:none;padding:13px;border-radius:12px;font-weight:800;font-size:15px">Learn More</a>
+<p class="ad-popup-timer">Ad • Please wait <span id="adPopupTimer">10</span>s</p>
+<button id="adPopupContinue" class="btn hidden" style="margin-top:12px" onclick="closeAdPopup()">Continue to Story →</button>
+</div>
 </div>
 </div>
 <header>
@@ -174,9 +185,9 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <div id="storyContent"></div>
 <div id="adGate" class="ad-box">
 <h3>🔓 Unlock Story</h3>
-<p style="color:#aaa;font-size:13px;margin-top:6px">Tap ad link, stay 10 seconds, then come back. Return early = timer restarts.</p>
+<p style="color:#aaa;font-size:13px;margin-top:6px">Tap Watch Ad, wait 10 seconds, then close with × or Continue.</p>
 <div class="timer" id="timerText">10</div>
-<button class="btn" type="button" onclick="showAdPopup()">Click Ad Link to Unlock</button>
+<button class="btn" type="button" onclick="showAdPopup()">Watch Ad to Read</button>
 <p style="font-size:12px;color:#888;margin-top:10px">Status: <span id="adStatus">Not started</span></p>
 </div>
 <div id="unlockedArea" class="hidden">
@@ -267,6 +278,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <button class="tab" id="adminTabPendingStories" onclick="setAdminTab('pendingStories')">Pending Stories (0)</button>
 <button class="tab gold-tab" id="adminTabActivePremium" onclick="setAdminTab('activePremium')">Active Premium Users (0)</button>
 <button class="tab gold-tab" id="adminTabPendingPremium" onclick="setAdminTab('pendingPremium')">Pending Premium Requests (0)</button>
+<button class="tab" id="adminTabAd" onclick="setAdminTab('ad')">📢 Ad Popup</button>
 </div>
 <div id="adminSectionManage">
 <h3 style="margin:10px 0">Manage Stories</h3>
@@ -287,6 +299,19 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <p style="color:#888;font-size:13px;margin-bottom:10px">Premium Subscription requests waiting for approval.</p>
 <div id="pendingSubsList"></div>
 </div>
+<div id="adminSectionAd" class="hidden">
+<h3 style="margin:10px 0">📢 Manage Ad Popup — 1 Active Ad</h3>
+<p style="color:#888;font-size:13px;margin-bottom:10px">Shows to Free Users on Short Stories. Premium users never see it. Admin sees it like normal users.</p>
+<label>Ad Image URL</label><input id="adImageUrl" placeholder="https://.../ad-image.jpg">
+<label>Caption Text</label><textarea id="adCaption" placeholder="E.g. Download our partner app..." style="min-height:90px"></textarea>
+<label>Button Text</label><input id="adButtonText" placeholder="e.g. Learn More">
+<label>Button Link (Redirect)</label><input id="adButtonLink" placeholder="https://...">
+<label class="check-row"><input type="checkbox" id="adActive" checked><span>Ad Active (if off, no popup shows)</span></label>
+<button class="btn" onclick="saveSiteAd()">Save Ad</button>
+<button class="btn btn-outline" style="margin-top:10px" onclick="clearSiteAd()">Delete / Clear Ad</button>
+<p style="font-size:13px;font-weight:700;margin-top:16px">Preview:</p>
+<div class="card" style="margin:10px 0 0"><div class="card-img-wrap" style="height:180px"><img id="previewImg" class="card-main" src="" style="display:none"></div><div class="card-body"><p id="previewCaption" style="font-size:14px;color:#ddd">No ad saved yet</p><button id="previewBtn" class="btn" style="margin-top:10px">Button</button></div></div>
+</div>
 </div>
 <div class="bottom hidden" id="bottomNav">
 <button id="navHome" class="active" onclick="showPage('homePage')"><span>🏠</span>Home</button>
@@ -301,6 +326,7 @@ const VERIFIED_BADGE_URL = "https://i.postimg.cc/qBz53xnP/IMG-20250615-144026-28
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let currentUser=null, currentTab='short', currentAdminTab='manage', currentStory=null, myReads=new Set(), adTimer=null, adSecondsLeft=10, adStartedAt=0, adCompleted=false, editingId=null, popupTimer=null, searchQuery='', currentSort='highest', adminVisibleCount=5, activeSubsVisibleCount=5;
 let isPremiumUser=false, premiumExpiresAt=null, hasPendingSub=false;
+let siteAdCache=null;
 function fmt(n){ return Number(n||0).toLocaleString('en-US'); }
 function isAdminStory(s){ return !s.user_id; }
 function verifiedBadge(s){ return isAdminStory(s) ? `<img class="verified-badge" src="${VERIFIED_BADGE_URL}" onerror="this.style.display='none'">` : ''; }
@@ -311,8 +337,6 @@ el.classList.add('show');
 clearTimeout(popupTimer);
 popupTimer=setTimeout(()=>el.classList.remove('show'),3500);
 }
-function showAdPopup(){ document.getElementById('adConfirm').classList.remove('hidden'); }
-function closeAdPopup(){ document.getElementById('adConfirm').classList.add('hidden'); }
 function showPremiumLockPopup(){ document.getElementById('premiumLockPopup').classList.remove('hidden'); }
 function closePremiumLockPopup(){ document.getElementById('premiumLockPopup').classList.add('hidden'); }
 function copyAccountNumber(){
@@ -390,7 +414,70 @@ showPopup("Story submitted! Waiting for admin approval.");
 showPage('homePage');
 } finally { btn.textContent=old; btn.disabled=false; }
 }
-function confirmAdRedirect(){ closeAdPopup(); startAdTimer(); window.open("https://uplcm.com/4/12476308","_blank"); }
+// ===== NEW AD POPUP LOGIC - NO MONETAG =====
+async function getSiteAd(){
+if(siteAdCache) return siteAdCache;
+try{
+const {data}=await supabaseClient.from('site_ads').select('*').eq('id',1).single();
+if(data){ siteAdCache=data; return data; }
+}catch(e){}
+try{ const local=JSON.parse(localStorage.getItem('siteAd')||'null'); if(local){ siteAdCache=local; return local; } }catch(e){}
+return null;
+}
+async function loadAdIntoAdmin(){
+const ad=await getSiteAd();
+if(!ad) return;
+if(document.getElementById('adImageUrl')) document.getElementById('adImageUrl').value=ad.image||'';
+if(document.getElementById('adCaption')) document.getElementById('adCaption').value=ad.caption||'';
+if(document.getElementById('adButtonText')) document.getElementById('adButtonText').value=ad.btn_text||ad.btnText||'';
+if(document.getElementById('adButtonLink')) document.getElementById('adButtonLink').value=ad.btn_link||ad.btnLink||'';
+if(document.getElementById('adActive')) document.getElementById('adActive').checked=ad.active!==false;
+const prevImg=document.getElementById('previewImg');
+if(prevImg && ad.image){ prevImg.src=ad.image; prevImg.style.display='block'; }
+if(document.getElementById('previewCaption')) document.getElementById('previewCaption').textContent=ad.caption||'No ad saved yet';
+if(document.getElementById('previewBtn')) document.getElementById('previewBtn').textContent=ad.btn_text||ad.btnText||'Button';
+}
+async function saveSiteAd(){
+const ad={id:1,image:document.getElementById('adImageUrl').value.trim(),caption:document.getElementById('adCaption').value.trim(),btn_text:document.getElementById('adButtonText').value.trim()||'Learn More',btn_link:document.getElementById('adButtonLink').value.trim(),active:document.getElementById('adActive').checked,updated_at:new Date().toISOString()};
+if(!ad.image||!ad.caption||!ad.btn_link) return showPopup("Fill Image, Caption and Button Link");
+const {error}=await supabaseClient.from('site_ads').upsert(ad);
+if(error){ localStorage.setItem('siteAd',JSON.stringify(ad)); }
+siteAdCache=ad; loadAdIntoAdmin(); showPopup("Ad saved! E go show for Short Stories now.");
+}
+async function clearSiteAd(){
+if(!confirm("Delete this ad?")) return;
+await supabaseClient.from('site_ads').update({image:'',caption:'',btn_text:'Learn More',btn_link:'',active:false}).eq('id',1);
+localStorage.removeItem('siteAd'); siteAdCache=null;
+document.getElementById('adImageUrl').value=''; document.getElementById('adCaption').value=''; document.getElementById('adButtonText').value=''; document.getElementById('adButtonLink').value='';
+showPopup("Ad deleted.");
+}
+async function showAdPopup(){
+if(isPremiumUser){ unlockStory(); return; }
+const ad=await getSiteAd();
+if(!ad || ad.active===false || !ad.image){ unlockStory(); return; }
+document.getElementById('adPopupImg').src=ad.image;
+document.getElementById('adPopupCaption').textContent=ad.caption||'';
+const btn=document.getElementById('adPopupBtn');
+btn.textContent=ad.btn_text||ad.btnText||'Learn More';
+btn.href=ad.btn_link||ad.btnLink||'#';
+document.getElementById('adPopupOverlay').classList.remove('hidden');
+document.getElementById('adPopupX').classList.add('hidden');
+document.getElementById('adPopupContinue').classList.add('hidden');
+let secs=10;
+document.getElementById('adPopupTimer').textContent=secs;
+document.getElementById('timerText').textContent=secs;
+document.getElementById('adStatus').textContent="Timer running — wait 10 secs";
+clearInterval(adTimer);
+adTimer=setInterval(()=>{
+secs--; document.getElementById('adPopupTimer').textContent=Math.max(secs,0); document.getElementById('timerText').textContent=Math.max(secs,0);
+if(secs<=0){ clearInterval(adTimer); document.getElementById('adPopupX').classList.remove('hidden'); document.getElementById('adPopupContinue').classList.remove('hidden'); document.getElementById('adStatus').textContent="You fit close now with ×"; }
+},1000);
+}
+function closeAdPopup(){
+clearInterval(adTimer);
+document.getElementById('adPopupOverlay').classList.add('hidden');
+unlockStory();
+}
 function toggleSearch(){
 const bar=document.getElementById('searchBar');
 const isHidden=bar.classList.contains('hidden');
@@ -454,10 +541,13 @@ document.getElementById('adminTabManage').classList.toggle('active', t==='manage
 document.getElementById('adminTabPendingStories').classList.toggle('active', t==='pendingStories');
 document.getElementById('adminTabActivePremium').classList.toggle('active', t==='activePremium');
 document.getElementById('adminTabPendingPremium').classList.toggle('active', t==='pendingPremium');
+document.getElementById('adminTabAd').classList.toggle('active', t==='ad');
 document.getElementById('adminSectionManage').classList.toggle('hidden', t!=='manage');
 document.getElementById('adminSectionPendingStories').classList.toggle('hidden', t!=='pendingStories');
 document.getElementById('adminSectionActivePremium').classList.toggle('hidden', t!=='activePremium');
 document.getElementById('adminSectionPendingPremium').classList.toggle('hidden', t!=='pendingPremium');
+document.getElementById('adminSectionAd').classList.toggle('hidden', t!=='ad');
+if(t==='ad') loadAdIntoAdmin();
 }
 function updateAdminTabCounts(manageCount, pendingStoriesCount, activePremiumCount, pendingPremiumCount){
 document.getElementById('adminTabManage').textContent=`Manage Stories (${fmt(manageCount)})`;
@@ -616,35 +706,12 @@ document.getElementById('storyContent').innerHTML=`<div class="story-img-wrap"><
 document.getElementById('storyBody').innerHTML=`<div class="story-text">${escapeHtml(data.content)}</div>`;
 updateMarkBtn();
 showPage('storyPage');
-if(!isPremiumUser) showPopup("Tap the ad link, stay 10 seconds, then come back to unlock this story.");
+if(!isPremiumUser) showPopup("Tap Watch Ad to Read, wait 10 seconds, then close with ×.");
 else showPopup("Premium User — no ads, enjoy!");
-}
-function startAdTimer(){
-adStartedAt=Date.now(); adSecondsLeft=10;
-document.getElementById('adStatus').textContent="Timer running — stay 10 secs. Return early = restart.";
-showPopup("Timer started! Stay 10 seconds on the ad page, then come back.");
-clearInterval(adTimer);
-adTimer=setInterval(()=>{
-adSecondsLeft--;
-document.getElementById('timerText').textContent=adSecondsLeft;
-if(adSecondsLeft<=0){ clearInterval(adTimer); unlockStory(); }
-},1000);
-document.addEventListener('visibilitychange', handleVisibility);
-}
-function handleVisibility(){
-if(!document.hidden && !adCompleted){
-const elapsed=(Date.now()-adStartedAt)/1000;
-if(elapsed<10){
-clearInterval(adTimer); adSecondsLeft=10;
-document.getElementById('timerText').textContent="10";
-document.getElementById('adStatus').textContent="You returned early — timer restarted. Stay 10 secs.";
-showPopup("You returned early — timer restarted. Stay 10 seconds.");
-}
-}
 }
 async function unlockStory(){
 adCompleted=true;
-document.removeEventListener('visibilitychange', handleVisibility);
+clearInterval(adTimer);
 document.getElementById('adStatus').textContent="Unlocked ✅";
 document.getElementById('adGate').classList.add('hidden');
 document.getElementById('unlockedArea').classList.remove('hidden');
@@ -732,6 +799,7 @@ else if(activeSubs.length>activeSubsVisibleCount) asHtml+=`<button class="btn bt
 document.getElementById('activeSubsList').innerHTML=asHtml;
 updateAdminTabCounts(published.length, pending.length, activeSubs.length, pendingSubs.length);
 setAdminTab(currentAdminTab);
+if(currentAdminTab==='ad') loadAdIntoAdmin();
 }
 async function approveSubscription(id){
 if(!confirm("Approve this Premium Subscription for 30 days?")) return;
