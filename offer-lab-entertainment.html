@@ -24,6 +24,7 @@ header{position:sticky;top:0;background:#000;padding:14px 16px;display:flex;alig
 .tab.active{background:#0a6cff;color:#fff;border-color:#0a6cff}
 .tab.gold-tab{border-color:#ffb800;color:#ffb800}
 .tab.gold-tab.active{background:#ffb800;color:#000;border-color:#ffb800}
+.admin-tabs{position:static;padding:12px 0}
 .sort-row{display:flex;align-items:center;gap:8px;padding:0 16px 12px}
 .sort-row label{font-size:12px;color:#888;white-space:nowrap}
 .sort-select{flex:1;padding:11px 12px;border-radius:12px;background:#111;border:1px solid #0a6cff;color:#fff;font-size:14px;font-weight:700;outline:none}
@@ -249,17 +250,9 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <h3 style="margin-bottom:10px">Statistics</h3>
 <div class="stats">
 <div class="stat"><small>Total Readers</small><b id="statUsers">0</b></div>
+<div class="stat"><small>Total Premium Readers</small><b id="statPremiumUsers">0</b></div>
 <div class="stat"><small>Total Stories</small><b id="statStories">0</b></div>
-<div class="stat"><small>Total Ads Watched</small><b id="statAds">0</b></div>
 <div class="stat"><small>Total Story Reads</small><b id="statReads">0</b></div>
-<div class="stat"><small>Total Premium Users</small><b id="statPremiumUsers">0</b></div>
-</div>
-<h3 style="margin-bottom:10px">Today's Statistics</h3>
-<div class="stats">
-<div class="stat"><small>Today Readers</small><b id="statTodayUsers">0</b></div>
-<div class="stat"><small>Today Stories</small><b id="statTodayStories">0</b></div>
-<div class="stat"><small>Today Ads Watched</small><b id="statTodayAds">0</b></div>
-<div class="stat"><small>Today Story Reads</small><b id="statTodayReads">0</b></div>
 </div>
 <h3 style="margin-bottom:10px">Publish New Story</h3>
 <label>Title</label><input id="fTitle" placeholder="Story title">
@@ -269,30 +262,44 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <label class="check-row"><input type="checkbox" id="fPremium"><span>⭐ Premium Story</span></label>
 <button class="btn" id="publishBtn" onclick="publishStory()">Publish Story</button>
 <p id="publishMsg" style="font-size:13px;margin-top:10px;color:#3b9dff"></p>
-<h3 style="margin:22px 0 10px">Pending Premium Requests</h3>
-<p style="color:#888;font-size:13px;margin-bottom:10px">Premium Subscription requests waiting for approval.</p>
-<div id="pendingSubsList"></div>
-<h3 style="margin:22px 0 10px">Active Premium Users</h3>
-<div id="activeSubsList"></div>
-<h3 style="margin:22px 0 10px">Pending Stories From Users</h3>
-<p style="color:#888;font-size:13px;margin-bottom:10px">Stories submitted by users waiting for approval.</p>
-<div id="pendingList"></div>
-<h3 style="margin:22px 0 10px">Manage Stories</h3>
+<div class="tabs admin-tabs" id="adminTabsBar">
+<button class="tab active" id="adminTabManage" onclick="setAdminTab('manage')">Manage Stories (0)</button>
+<button class="tab" id="adminTabPendingStories" onclick="setAdminTab('pendingStories')">Pending Stories (0)</button>
+<button class="tab gold-tab" id="adminTabActivePremium" onclick="setAdminTab('activePremium')">Active Premium Users (0)</button>
+<button class="tab gold-tab" id="adminTabPendingPremium" onclick="setAdminTab('pendingPremium')">Pending Premium Requests (0)</button>
+</div>
+<div id="adminSectionManage">
+<h3 style="margin:10px 0">Manage Stories</h3>
 <input id="adminSearch" placeholder="Search stories by title..." oninput="loadAdmin()">
 <div id="adminList"></div>
+</div>
+<div id="adminSectionPendingStories" class="hidden">
+<h3 style="margin:10px 0">Pending Stories From Users</h3>
+<p style="color:#888;font-size:13px;margin-bottom:10px">Stories submitted by users waiting for approval.</p>
+<div id="pendingList"></div>
+</div>
+<div id="adminSectionActivePremium" class="hidden">
+<h3 style="margin:10px 0">Active Premium Users</h3>
+<div id="activeSubsList"></div>
+</div>
+<div id="adminSectionPendingPremium" class="hidden">
+<h3 style="margin:10px 0">Pending Premium Requests</h3>
+<p style="color:#888;font-size:13px;margin-bottom:10px">Premium Subscription requests waiting for approval.</p>
+<div id="pendingSubsList"></div>
+</div>
 </div>
 <div class="bottom hidden" id="bottomNav">
 <button id="navHome" class="active" onclick="showPage('homePage')"><span>🏠</span>Home</button>
 <button id="navPost" onclick="showPage('postPage')"><span>➕</span>Post</button>
 <button id="navProfile" onclick="showPage('profilePage');loadProfile()"><span>👤</span>Profile</button>
-  </div>
-  <script>
+</div>
+<script>
 const SUPABASE_URL = "https://fyabboznabtnsdntnztb.supabase.co";
 const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ5YWJib3puYWJ0bnNkbnRuenRiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NjY2ODIsImV4cCI6MjExMzM0MjY4Mn0.u-wOiQdkAMQhnJLtjwUuMA_V-ogsg6Fl_6sw9vZsCDw";
 const ADMIN_EMAIL = "obukohwoleonard@gmail.com";
 const VERIFIED_BADGE_URL = "https://i.postimg.cc/qBz53xnP/IMG-20250615-144026-286.jpg";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let currentUser=null, currentTab='short', currentStory=null, myReads=new Set(), adTimer=null, adSecondsLeft=10, adStartedAt=0, adCompleted=false, editingId=null, popupTimer=null, searchQuery='', currentSort='highest', adminVisibleCount=5, activeSubsVisibleCount=5;
+let currentUser=null, currentTab='short', currentAdminTab='manage', currentStory=null, myReads=new Set(), adTimer=null, adSecondsLeft=10, adStartedAt=0, adCompleted=false, editingId=null, popupTimer=null, searchQuery='', currentSort='highest', adminVisibleCount=5, activeSubsVisibleCount=5;
 let isPremiumUser=false, premiumExpiresAt=null, hasPendingSub=false;
 function fmt(n){ return Number(n||0).toLocaleString('en-US'); }
 function isAdminStory(s){ return !s.user_id; }
@@ -441,6 +448,23 @@ document.getElementById('tabShort').textContent=`Short Stories (${fmt(shortCount
 document.getElementById('tabPremium').textContent=`Premium Stories (${fmt(premiumCount)})`;
 document.getElementById('tabRead').textContent=`Read Stories (${fmt(readCount)})`;
 }
+function setAdminTab(t){
+currentAdminTab=t;
+document.getElementById('adminTabManage').classList.toggle('active', t==='manage');
+document.getElementById('adminTabPendingStories').classList.toggle('active', t==='pendingStories');
+document.getElementById('adminTabActivePremium').classList.toggle('active', t==='activePremium');
+document.getElementById('adminTabPendingPremium').classList.toggle('active', t==='pendingPremium');
+document.getElementById('adminSectionManage').classList.toggle('hidden', t!=='manage');
+document.getElementById('adminSectionPendingStories').classList.toggle('hidden', t!=='pendingStories');
+document.getElementById('adminSectionActivePremium').classList.toggle('hidden', t!=='activePremium');
+document.getElementById('adminSectionPendingPremium').classList.toggle('hidden', t!=='pendingPremium');
+}
+function updateAdminTabCounts(manageCount, pendingStoriesCount, activePremiumCount, pendingPremiumCount){
+document.getElementById('adminTabManage').textContent=`Manage Stories (${fmt(manageCount)})`;
+document.getElementById('adminTabPendingStories').textContent=`Pending Stories (${fmt(pendingStoriesCount)})`;
+document.getElementById('adminTabActivePremium').textContent=`Active Premium Users (${fmt(activePremiumCount)})`;
+document.getElementById('adminTabPendingPremium').textContent=`Pending Premium Requests (${fmt(pendingPremiumCount)})`;
+}
 async function handleLogin(){
 const email=document.getElementById('email').value.trim();
 const password=document.getElementById('password').value;
@@ -487,7 +511,7 @@ async function loadMyReads(){
 const {data}=await supabaseClient.from('story_reads').select('story_id').eq('user_id',currentUser.id);
 myReads=new Set((data||[]).map(r=>r.story_id));
 }
-    async function loadMyStories(){
+  async function loadMyStories(){
 if(!currentUser) return;
 const {data:mine, error}=await supabaseClient.from('stories').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false});
 if(error) return showPopup(error.message);
@@ -661,23 +685,12 @@ const {data:profiles}=await supabaseClient.from('profiles').select('*');
 const {data:stories}=await supabaseClient.from('stories').select('*').order('created_at',{ascending:false});
 const {data:ads}=await supabaseClient.from('ad_views').select('*');
 const {data:subs}=await supabaseClient.from('subscriptions').select('*').order('created_at',{ascending:false});
-const todayStr=new Date().toDateString();
-const isToday=(d)=> d && new Date(d).toDateString()===todayStr;
-const todayUsers=(profiles||[]).filter(r=> isToday(r.created_at)).length;
-const todayStories=(stories||[]).filter(r=> isToday(r.created_at) && r.is_published).length;
-const todayAds=(ads||[]).filter(r=> isToday(r.created_at)).length;
-const todayReads=todayAds;
 const now=new Date();
 let activeSubsAll=(subs||[]).filter(s=> s.status==='approved' && s.expires_at && new Date(s.expires_at) > now);
 document.getElementById('statUsers').textContent=fmt(profiles?.length||0);
-document.getElementById('statStories').textContent=fmt((stories||[]).filter(s=>s.is_published).length);
-document.getElementById('statAds').textContent=fmt(ads?.length||0);
-document.getElementById('statReads').textContent=fmt(ads?.length||0);
 document.getElementById('statPremiumUsers').textContent=fmt(activeSubsAll.length);
-document.getElementById('statTodayUsers').textContent=fmt(todayUsers);
-document.getElementById('statTodayStories').textContent=fmt(todayStories);
-document.getElementById('statTodayAds').textContent=fmt(todayAds);
-document.getElementById('statTodayReads').textContent=fmt(todayReads);
+document.getElementById('statStories').textContent=fmt((stories||[]).filter(s=>s.is_published).length);
+document.getElementById('statReads').textContent=fmt(ads?.length||0);
 const counts={}; (ads||[]).forEach(r=>{ if(r.story_id) counts[r.story_id]=(counts[r.story_id]||0)+1; });
 const q=(document.getElementById('adminSearch').value||'').toLowerCase();
 let published=(stories||[]).filter(s=>s.is_published && s.title.toLowerCase().includes(q));
@@ -717,6 +730,8 @@ return `<div class="admin-item"><div style="flex:1"><b style="font-size:13px">�
 if(!activeSubs.length) asHtml='<p style="color:#888">No active Premium Users yet.</p>';
 else if(activeSubs.length>activeSubsVisibleCount) asHtml+=`<button class="btn btn-outline" onclick="seeMoreActiveSubs()">See More (${fmt(activeSubs.length-activeSubsVisibleCount)} more)</button>`;
 document.getElementById('activeSubsList').innerHTML=asHtml;
+updateAdminTabCounts(published.length, pending.length, activeSubs.length, pendingSubs.length);
+setAdminTab(currentAdminTab);
 }
 async function approveSubscription(id){
 if(!confirm("Approve this Premium Subscription for 30 days?")) return;
