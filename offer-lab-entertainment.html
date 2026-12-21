@@ -21,6 +21,9 @@ header{position:sticky;top:0;background:#000;padding:14px 16px;display:flex;alig
 .tabs.with-search{top:124px}
 .tab{flex:1;padding:12px;border-radius:999px;background:#111;border:1px solid #0a6cff;color:#aaa;font-weight:700}
 .tab.active{background:#0a6cff;color:#fff;border-color:#0a6cff}
+.sort-row{display:flex;align-items:center;gap:8px;padding:0 16px 12px}
+.sort-row label{font-size:12px;color:#888;white-space:nowrap}
+.sort-select{flex:1;padding:11px 12px;border-radius:12px;background:#111;border:1px solid #0a6cff;color:#fff;font-size:14px;font-weight:700;outline:none}
 .card{background:#0d0d0d;border:1px solid #0a6cff;border-radius:16px;overflow:hidden;margin:0 16px 16px;box-shadow:0 0 0 1px rgba(10,108,255,.15);cursor:pointer}
 .card-img-wrap{position:relative;width:100%;height:200px;overflow:hidden;background:#000}
 .card-blur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)}
@@ -30,6 +33,7 @@ header{position:sticky;top:0;background:#000;padding:14px 16px;display:flex;alig
 .card h3{font-size:17px;line-height:1.3;margin-bottom:6px}
 .meta{font-size:12px;color:#888;margin-bottom:8px}
 .meta b{color:#ccc}
+.author-name{color:#3b9dff;font-weight:700}
 .readers{font-size:12px;color:#3b9dff;margin-bottom:12px}
 .btn{width:100%;padding:13px;border-radius:12px;background:#0a6cff;color:#fff;font-weight:800;font-size:15px;border:1px solid #0a6cff}
 .btn-outline{background:transparent;border:1px solid #0a6cff;color:#fff}
@@ -118,6 +122,14 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <button class="tab active" id="tabShort" onclick="setTab('short')">Short Stories</button>
 <button class="tab" id="tabRead" onclick="setTab('read')">Read Stories</button>
 </div>
+<div class="sort-row">
+<label>Sort by:</label>
+<select class="sort-select" id="sortSelect" onchange="setSort(this.value)">
+<option value="highest" selected>Highest Reads</option>
+<option value="newest">Newest</option>
+<option value="oldest">Oldest</option>
+</select>
+</div>
 <div id="feed"></div>
 </div>
 <div id="storyPage" class="page">
@@ -172,11 +184,16 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <div id="adminPage" class="page">
 <h2 style="margin-bottom:12px">Admin Panel</h2>
 <p style="color:#888;font-size:13px;margin-bottom:14px">Add stories & view analytics</p>
+<h3 style="margin-bottom:10px">Statistics</h3>
 <div class="stats">
 <div class="stat"><small>Total Readers</small><b id="statUsers">0</b></div>
 <div class="stat"><small>Total Stories</small><b id="statStories">0</b></div>
 <div class="stat"><small>Total Ads Watched</small><b id="statAds">0</b></div>
 <div class="stat"><small>Total Story Reads</small><b id="statReads">0</b></div>
+</div>
+<h3 style="margin-bottom:10px">Today's Statistics</h3>
+<div class="stats">
+<div class="stat"><small>Today Ads Watched</small><b id="statTodayAds">0</b></div>
 </div>
 <h3 style="margin-bottom:10px">Publish New Story</h3>
 <label>Title</label><input id="fTitle" placeholder="Story title">
@@ -199,7 +216,7 @@ const SUPABASE_URL = "https://fyabboznabtnsdntnztb.supabase.co";
 const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ5YWJib3puYWJ0bnNkbnRuenRiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NjY2ODIsImV4cCI6MjExMzM0MjY4Mn0.u-wOiQdkAMQhnJLtjwUuMA_V-ogsg6Fl_6sw9vZsCDw";
 const ADMIN_EMAIL = "obukohwoleonard@gmail.com";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let currentUser=null, currentTab='short', currentStory=null, myReads=new Set(), adTimer=null, adSecondsLeft=10, adStartedAt=0, adCompleted=false, editingId=null, popupTimer=null, searchQuery='';
+let currentUser=null, currentTab='short', currentStory=null, myReads=new Set(), adTimer=null, adSecondsLeft=10, adStartedAt=0, adCompleted=false, editingId=null, popupTimer=null, searchQuery='', currentSort='highest', adminVisibleCount=5;
 function showPopup(msg){
 const el=document.getElementById('popup');
 el.textContent=msg;
@@ -226,6 +243,7 @@ function onSearchInput(){
 searchQuery=(document.getElementById('searchInput').value||'').toLowerCase().trim();
 loadFeed();
 }
+function setSort(v){ currentSort=v; loadFeed(); }
 function formatDate(d){
 const dt=new Date(d);
 const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -323,6 +341,13 @@ let filtered=(stories||[]).filter(s=> currentTab==='short' ? !myReads.has(s.id) 
 if(searchQuery){
 filtered=filtered.filter(s=> (s.title||'').toLowerCase().includes(searchQuery) || (s.author_name||'').toLowerCase().includes(searchQuery));
 }
+if(currentSort==='highest'){
+filtered.sort((a,b)=> (counts[b.id]||0)-(counts[a.id]||0) || new Date(b.created_at)-new Date(a.created_at));
+} else if(currentSort==='oldest'){
+filtered.sort((a,b)=> new Date(a.created_at)-new Date(b.created_at));
+} else {
+filtered.sort((a,b)=> new Date(b.created_at)-new Date(a.created_at));
+}
 const feed=document.getElementById('feed');
 if(!filtered.length) feed.innerHTML=`<div class="center"><p style="color:#888">${searchQuery?'No stories found for "'+escapeHtml(searchQuery)+'"':currentTab==='short'?'No new stories. You have read everything!':'No read stories yet. Go to Short Stories.'}</p></div>`;
 else feed.innerHTML=filtered.map(s=>`
@@ -333,7 +358,7 @@ ${myReads.has(s.id)?'':'<span class="new-badge">NEW</span>'}
 <img class="card-main" src="${s.image_url}" onerror="this.src='https://via.placeholder.com/800x400/0a0a0a/3b9dff?text=Offer+Lab'">
 </div>
 <div class="card-body"><h3>${escapeHtml(s.title)}</h3>
-<div class="meta">By <b>${escapeHtml(s.author_name)}</b> • ${formatDate(s.created_at)}</div>
+<div class="meta">By <span class="author-name">${escapeHtml(s.author_name)}</span> • ${formatDate(s.created_at)}</div>
 <div class="readers">👁️ ${counts[s.id]||0} reads • ${myReads.has(s.id)?'✅ Read':'New'}</div>
 <button class="btn" onclick="event.stopPropagation();openStory('${s.id}')">Read</button></div>
 </div>`).join('');
@@ -349,7 +374,7 @@ document.getElementById('adStatus').textContent="Not started";
 document.getElementById('adGate').classList.remove('hidden');
 document.getElementById('unlockedArea').classList.add('hidden');
 const {data:adViews}=await supabaseClient.from('ad_views').select('id').eq('story_id',id);
-document.getElementById('storyContent').innerHTML=`<div class="story-img-wrap"><img class="story-blur" src="${data.image_url}"><img class="story-img" src="${data.image_url}"></div><h2>${escapeHtml(data.title)}</h2><div class="meta" style="margin:8px 0">By <b>${escapeHtml(data.author_name)}</b> • ${formatDate(data.created_at)}</div><div class="readers">👁️ ${adViews?.length||0} reads</div>`;
+document.getElementById('storyContent').innerHTML=`<div class="story-img-wrap"><img class="story-blur" src="${data.image_url}"><img class="story-img" src="${data.image_url}"></div><h2>${escapeHtml(data.title)}</h2><div class="meta" style="margin:8px 0">By <span class="author-name">${escapeHtml(data.author_name)}</span> • ${formatDate(data.created_at)}</div><div class="readers">👁️ ${adViews?.length||0} reads</div>`;
 document.getElementById('storyBody').innerHTML=`<div class="story-text">${escapeHtml(data.content)}</div>`;
 updateMarkBtn();
 showPage('storyPage');
@@ -408,8 +433,10 @@ await loadMyReads();
 document.getElementById('myReadCount').textContent=myReads.size;
 if(currentUser.created_at) document.getElementById('memberSince').textContent=formatShortDate(currentUser.created_at);
 }
-async function loadAdmin(){
+function seeMoreAdmin(){ adminVisibleCount+=5; loadAdmin(false); }
+async function loadAdmin(reset=true){
 if(currentUser.email!==ADMIN_EMAIL) return;
+if(reset) adminVisibleCount=5;
 const {data:profiles}=await supabaseClient.from('profiles').select('*');
 const {data:stories}=await supabaseClient.from('stories').select('*').order('created_at',{ascending:false});
 const {data:ads}=await supabaseClient.from('ad_views').select('*');
@@ -417,14 +444,22 @@ document.getElementById('statUsers').textContent=profiles?.length||0;
 document.getElementById('statStories').textContent=stories?.length||0;
 document.getElementById('statAds').textContent=ads?.length||0;
 document.getElementById('statReads').textContent=ads?.length||0;
+const todayStr=new Date().toDateString();
+const todayCount=(ads||[]).filter(r=> r.created_at && new Date(r.created_at).toDateString()===todayStr).length;
+document.getElementById('statTodayAds').textContent=todayCount;
 const counts={}; (ads||[]).forEach(r=>{ if(r.story_id) counts[r.story_id]=(counts[r.story_id]||0)+1; });
 const q=(document.getElementById('adminSearch').value||'').toLowerCase();
-const filtered=(stories||[]).filter(s=>s.title.toLowerCase().includes(q));
-document.getElementById('adminList').innerHTML=filtered.map(s=>`
+let filtered=(stories||[]).filter(s=>s.title.toLowerCase().includes(q));
+filtered.sort((a,b)=> (counts[b.id]||0)-(counts[a.id]||0) || new Date(b.created_at)-new Date(a.created_at));
+const visible=filtered.slice(0, adminVisibleCount);
+let html=visible.map(s=>`
 <div class="admin-item"><img src="${s.image_url}">
 <div style="flex:1"><b style="font-size:13px">${escapeHtml(s.title)}</b><div style="font-size:11px;color:#888">${escapeHtml(s.author_name)} • ${counts[s.id]||0} reads • ${s.is_published?'Published':'Unpublished'}</div></div>
 <button class="small-btn" onclick="editStory('${s.id}')">Edit</button>
-<button class="small-btn red" onclick="deleteStory('${s.id}')">Delete</button></div>`).join('')||'<p style="color:#888">No stories yet</p>';
+<button class="small-btn red" onclick="deleteStory('${s.id}')">Delete</button></div>`).join('');
+if(!filtered.length) html='<p style="color:#888">No stories yet</p>';
+else if(filtered.length>adminVisibleCount) html+=`<button class="btn btn-outline" onclick="seeMoreAdmin()">See More (${filtered.length-adminVisibleCount} more)</button>`;
+document.getElementById('adminList').innerHTML=html;
 }
 async function publishStory(){
 const title=document.getElementById('fTitle').value.trim();
