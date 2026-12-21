@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="monetag" content="fef94123ca219ecb344558917d280b4e">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Offer Lab Entertainment</title>
@@ -35,6 +34,8 @@ header{position:sticky;top:0;background:#000;padding:14px 16px;display:flex;alig
 .meta{font-size:12px;color:#888;margin-bottom:8px}
 .meta b{color:#ccc}
 .author-name{color:#3b9dff;font-weight:700}
+.card-date{font-size:12px;color:#888;margin:2px 0 8px}
+.verified-badge{width:15px;height:15px;border-radius:50%;object-fit:cover;vertical-align:-2px;margin-left:4px;display:inline-block;border:1px solid #0a6cff}
 .readers{font-size:12px;color:#3b9dff;margin-bottom:12px}
 .btn{width:100%;padding:13px;border-radius:12px;background:#0a6cff;color:#fff;font-weight:800;font-size:15px;border:1px solid #0a6cff}
 .btn-outline{background:transparent;border:1px solid #0a6cff;color:#fff}
@@ -68,6 +69,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 .admin-item{background:#0d0d0d;border:1px solid #0a6cff;border-radius:12px;padding:12px;margin-bottom:10px;display:flex;gap:10px;align-items:center}
 .admin-item img{width:60px;height:60px;object-fit:contain;background:#000;border-radius:8px;border:1px solid #0a6cff}
 .small-btn{padding:8px 10px;border-radius:8px;background:#222;color:#fff;font-size:12px;margin-right:6px;border:1px solid #0a6cff}
+.small-btn.green{background:#0f3a1f;color:#7dff9a}
 .small-btn.red{background:#3a0f0f;color:#ff8a8a;border-color:#0a6cff}
 .profile-row{display:flex;align-items:center;gap:12px;text-align:left;margin-bottom:18px}
 .profile-icon{width:52px;height:52px;border-radius:50%;background:#111;border:1px solid #0a6cff;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
@@ -149,23 +151,14 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <p style="text-align:center;color:#888;font-size:12px;margin-top:10px">Re-opening will show ad again.</p>
 </div>
 </div>
-<div id="founderPage" class="page">
-<h2 style="margin-bottom:6px">Founder</h2>
-<p style="color:#888;font-size:13px;margin-bottom:16px">Connect with the founder of Offer Lab Entertainment.</p>
-<div class="card" onclick="window.open('https://wa.me/09012799868','_blank')">
-<div class="card-body">
-<h3>💬 Contact Founder on WhatsApp</h3>
-<p style="color:#888;font-size:13px;line-height:1.5;margin-bottom:12px">Chat directly with the founder on WhatsApp for questions, feedback or story ideas.</p>
-<button class="btn" onclick="event.stopPropagation();window.open('https://wa.me/09012799868','_blank')">Chat on WhatsApp</button>
-</div>
-</div>
-<div class="card" onclick="window.open('https://whatsapp.com/channel/0029VbDI6lf2P59fAeMvce0v','_blank')">
-<div class="card-body">
-<h3>📢 Follow Founder on WhatsApp</h3>
-<p style="color:#888;font-size:13px;line-height:1.5;margin-bottom:12px">Follow the founder's WhatsApp Channel for updates, new stories and announcements.</p>
-<button class="btn" onclick="event.stopPropagation();window.open('https://whatsapp.com/channel/0029VbDI6lf2P59fAeMvce0v','_blank')">Follow on WhatsApp</button>
-</div>
-</div>
+<div id="postPage" class="page">
+<h2 style="margin-bottom:6px">➕ Post a Story</h2>
+<p style="color:#888;font-size:13px;margin-bottom:16px">Your story goes to Admin for review. Once approved, it goes live.</p>
+<label>Story Title</label><input id="pTitle" placeholder="Story title">
+<label>Author Name</label><input id="pAuthor" placeholder="Author name">
+<label>Cover Image Link (paste URL)</label><input id="pImage" placeholder="https://.../image.jpg">
+<label>Story</label><textarea id="pContent" placeholder="Write your story here..." style="min-height:260px"></textarea>
+<button class="btn" id="postSubmitBtn" onclick="submitUserStory()">Submit Story</button>
 <div class="footer">© 2026 Offer Lab Entertainment.<span>Made by Offer Lab.</span></div>
 </div>
 <div id="profilePage" class="page">
@@ -174,9 +167,10 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <p id="profileEmail" style="color:#fff;font-size:15px;word-break:break-all"></p>
 </div>
 <div class="profile-grid">
-<div class="profile-box"><small>Stories Read</small><b id="myReadCount">0</b></div>
+<div class="profile-box"><small>Stories Marked As Read</small><b id="myReadCount">0</b></div>
 <div class="profile-box"><small>Member Since</small><span id="memberSince">—</span></div>
-<div class="profile-box" onclick="window.open('https://whatsapp.com/channel/0029VbDI6lf2P59fAeMvce0v','_blank')" style="cursor:pointer"><small>Founder</small><span>Follow Channel →</span></div>
+<div class="profile-box" onclick="window.open('https://whatsapp.com/channel/0029VbDI6lf2P59fAeMvce0v','_blank')" style="cursor:pointer"><small>Founder Channel</small><span>💬 Follow Channel</span></div>
+<div class="profile-box" onclick="window.open('https://wa.me/2349012799868','_blank')" style="cursor:pointer"><small>Founder Contact</small><span>☎️ Chat on WhatsApp</span></div>
 </div>
 <button class="btn hidden" id="adminBtn" onclick="showPage('adminPage');loadAdmin()">Open Admin Panel</button>
 <button class="btn btn-outline" style="margin-top:10px" onclick="logout()">Logout</button>
@@ -194,7 +188,10 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 </div>
 <h3 style="margin-bottom:10px">Today's Statistics</h3>
 <div class="stats">
+<div class="stat"><small>Today Readers</small><b id="statTodayUsers">0</b></div>
+<div class="stat"><small>Today Stories</small><b id="statTodayStories">0</b></div>
 <div class="stat"><small>Today Ads Watched</small><b id="statTodayAds">0</b></div>
+<div class="stat"><small>Today Story Reads</small><b id="statTodayReads">0</b></div>
 </div>
 <h3 style="margin-bottom:10px">Publish New Story</h3>
 <label>Title</label><input id="fTitle" placeholder="Story title">
@@ -203,21 +200,28 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <label>Story Text</label><textarea id="fContent" placeholder="Write your story here..."></textarea>
 <button class="btn" id="publishBtn" onclick="publishStory()">Publish Story</button>
 <p id="publishMsg" style="font-size:13px;margin-top:10px;color:#3b9dff"></p>
+<h3 style="margin:22px 0 10px">Pending Stories From Users</h3>
+<p style="color:#888;font-size:13px;margin-bottom:10px">Stories submitted by users waiting for approval.</p>
+<div id="pendingList"></div>
 <h3 style="margin:22px 0 10px">Manage Stories</h3>
 <input id="adminSearch" placeholder="Search stories by title..." oninput="loadAdmin()">
 <div id="adminList"></div>
 </div>
 <div class="bottom hidden" id="bottomNav">
 <button id="navHome" class="active" onclick="showPage('homePage')"><span>🏠</span>Home</button>
-<button id="navFounder" onclick="showPage('founderPage')"><span>👑</span>Founder</button>
+<button id="navPost" onclick="showPage('postPage')"><span>➕</span>Post</button>
 <button id="navProfile" onclick="showPage('profilePage');loadProfile()"><span>👤</span>Profile</button>
 </div>
 <script>
 const SUPABASE_URL = "https://fyabboznabtnsdntnztb.supabase.co";
 const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ5YWJib3puYWJ0bnNkbnRuenRiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NjY2ODIsImV4cCI6MjExMzM0MjY4Mn0.u-wOiQdkAMQhnJLtjwUuMA_V-ogsg6Fl_6sw9vZsCDw";
 const ADMIN_EMAIL = "obukohwoleonard@gmail.com";
+const VERIFIED_BADGE_URL = "https://i.postimg.cc/qBz53xnP/IMG-20250615-144026-286.jpg";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let currentUser=null, currentTab='short', currentStory=null, myReads=new Set(), adTimer=null, adSecondsLeft=10, adStartedAt=0, adCompleted=false, editingId=null, popupTimer=null, searchQuery='', currentSort='highest', adminVisibleCount=5;
+function fmt(n){ return Number(n||0).toLocaleString('en-US'); }
+function isAdminStory(s){ return !s.user_id; }
+function verifiedBadge(s){ return isAdminStory(s) ? `<img class="verified-badge" src="${VERIFIED_BADGE_URL}" onerror="this.style.display='none'">` : ''; }
 function showPopup(msg){
 const el=document.getElementById('popup');
 el.textContent=msg;
@@ -227,6 +231,21 @@ popupTimer=setTimeout(()=>el.classList.remove('show'),3500);
 }
 function showAdPopup(){ document.getElementById('adConfirm').classList.remove('hidden'); }
 function closeAdPopup(){ document.getElementById('adConfirm').classList.add('hidden'); }
+async function submitUserStory(){
+const title=document.getElementById('pTitle').value.trim();
+const author=document.getElementById('pAuthor').value.trim();
+const image=document.getElementById('pImage').value.trim();
+const content=document.getElementById('pContent').value.trim();
+if(!title||!author||!image||!content) return showPopup("Fill all fields to submit your story.");
+const btn=document.getElementById('postSubmitBtn'); const old=btn.textContent; btn.textContent="Submitting..."; btn.disabled=true;
+try{
+const {error}=await supabaseClient.from('stories').insert({title,author_name:author,image_url:image,content,is_published:false,user_id:currentUser.id});
+if(error) return showPopup(error.message);
+document.getElementById('pTitle').value=''; document.getElementById('pAuthor').value=''; document.getElementById('pImage').value=''; document.getElementById('pContent').value='';
+showPopup("Story submitted! Waiting for admin approval.");
+showPage('homePage');
+} finally { btn.textContent=old; btn.disabled=false; }
+}
 function confirmAdRedirect(){
 closeAdPopup();
 startAdTimer();
@@ -275,7 +294,7 @@ function showPage(id){
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 document.getElementById(id).classList.add('active');
 document.getElementById('navHome').classList.toggle('active', id==='homePage');
-document.getElementById('navFounder').classList.toggle('active', id==='founderPage');
+document.getElementById('navPost').classList.toggle('active', id==='postPage');
 document.getElementById('navProfile').classList.toggle('active', id==='profilePage'||id==='adminPage');
 updateSearchVisibility(id);
 window.scrollTo(0,0);
@@ -359,8 +378,9 @@ ${myReads.has(s.id)?'':'<span class="new-badge">NEW</span>'}
 <img class="card-main" src="${s.image_url}" onerror="this.src='https://via.placeholder.com/800x400/0a0a0a/3b9dff?text=Offer+Lab'">
 </div>
 <div class="card-body"><h3>${escapeHtml(s.title)}</h3>
-<div class="meta">By <span class="author-name">${escapeHtml(s.author_name)}</span> • ${formatDate(s.created_at)}</div>
-<div class="readers">👁️ ${counts[s.id]||0} reads • ${myReads.has(s.id)?'✅ Read':'New'}</div>
+<div class="meta" style="margin-bottom:2px">By <span class="author-name">${escapeHtml(s.author_name)}</span>${verifiedBadge(s)}</div>
+<div class="card-date">${formatDate(s.created_at)}</div>
+<div class="readers">👁️ ${fmt(counts[s.id]||0)} reads • ${myReads.has(s.id)?'✅ Read':'New'}</div>
 <button class="btn" onclick="event.stopPropagation();openStory('${s.id}')">Read</button></div>
 </div>`).join('');
 }
@@ -375,7 +395,7 @@ document.getElementById('adStatus').textContent="Not started";
 document.getElementById('adGate').classList.remove('hidden');
 document.getElementById('unlockedArea').classList.add('hidden');
 const {data:adViews}=await supabaseClient.from('ad_views').select('id').eq('story_id',id);
-document.getElementById('storyContent').innerHTML=`<div class="story-img-wrap"><img class="story-blur" src="${data.image_url}"><img class="story-img" src="${data.image_url}"></div><h2>${escapeHtml(data.title)}</h2><div class="meta" style="margin:8px 0">By <span class="author-name">${escapeHtml(data.author_name)}</span> • ${formatDate(data.created_at)}</div><div class="readers">👁️ ${adViews?.length||0} reads</div>`;
+document.getElementById('storyContent').innerHTML=`<div class="story-img-wrap"><img class="story-blur" src="${data.image_url}"><img class="story-img" src="${data.image_url}"></div><h2>${escapeHtml(data.title)}</h2><div class="meta" style="margin:8px 0">By <span class="author-name">${escapeHtml(data.author_name)}</span>${verifiedBadge(data)} • ${formatDate(data.created_at)}</div><div class="readers">👁️ ${fmt(adViews?.length||0)} reads</div>`;
 document.getElementById('storyBody').innerHTML=`<div class="story-text">${escapeHtml(data.content)}</div>`;
 updateMarkBtn();
 showPage('storyPage');
@@ -431,7 +451,7 @@ updateMarkBtn(); loadFeed(); loadProfile();
 async function loadProfile(){
 if(!currentUser) return;
 await loadMyReads();
-document.getElementById('myReadCount').textContent=myReads.size;
+document.getElementById('myReadCount').textContent=fmt(myReads.size);
 if(currentUser.created_at) document.getElementById('memberSince').textContent=formatShortDate(currentUser.created_at);
 }
 function seeMoreAdmin(){ adminVisibleCount+=5; loadAdmin(false); }
@@ -441,26 +461,47 @@ if(reset) adminVisibleCount=5;
 const {data:profiles}=await supabaseClient.from('profiles').select('*');
 const {data:stories}=await supabaseClient.from('stories').select('*').order('created_at',{ascending:false});
 const {data:ads}=await supabaseClient.from('ad_views').select('*');
-document.getElementById('statUsers').textContent=profiles?.length||0;
-document.getElementById('statStories').textContent=stories?.length||0;
-document.getElementById('statAds').textContent=ads?.length||0;
-document.getElementById('statReads').textContent=ads?.length||0;
 const todayStr=new Date().toDateString();
-const todayCount=(ads||[]).filter(r=> r.created_at && new Date(r.created_at).toDateString()===todayStr).length;
-document.getElementById('statTodayAds').textContent=todayCount;
+const isToday=(d)=> d && new Date(d).toDateString()===todayStr;
+const todayUsers=(profiles||[]).filter(r=> isToday(r.created_at)).length;
+const todayStories=(stories||[]).filter(r=> isToday(r.created_at) && r.is_published).length;
+const todayAds=(ads||[]).filter(r=> isToday(r.created_at)).length;
+document.getElementById('statUsers').textContent=fmt(profiles?.length||0);
+document.getElementById('statStories').textContent=fmt((stories||[]).filter(s=>s.is_published).length);
+document.getElementById('statAds').textContent=fmt(ads?.length||0);
+document.getElementById('statReads').textContent=fmt(ads?.length||0);
+document.getElementById('statTodayUsers').textContent=fmt(todayUsers);
+document.getElementById('statTodayStories').textContent=fmt(todayStories);
+document.getElementById('statTodayAds').textContent=fmt(todayAds);
+document.getElementById('statTodayReads').textContent=fmt(todayAds);
 const counts={}; (ads||[]).forEach(r=>{ if(r.story_id) counts[r.story_id]=(counts[r.story_id]||0)+1; });
 const q=(document.getElementById('adminSearch').value||'').toLowerCase();
-let filtered=(stories||[]).filter(s=>s.title.toLowerCase().includes(q));
-filtered.sort((a,b)=> (counts[b.id]||0)-(counts[a.id]||0) || new Date(b.created_at)-new Date(a.created_at));
-const visible=filtered.slice(0, adminVisibleCount);
+let published=(stories||[]).filter(s=>s.is_published && s.title.toLowerCase().includes(q));
+published.sort((a,b)=> (counts[b.id]||0)-(counts[a.id]||0) || new Date(b.created_at)-new Date(a.created_at));
+const visible=published.slice(0, adminVisibleCount);
 let html=visible.map(s=>`
 <div class="admin-item"><img src="${s.image_url}">
-<div style="flex:1"><b style="font-size:13px">${escapeHtml(s.title)}</b><div style="font-size:11px;color:#888">${escapeHtml(s.author_name)} • ${counts[s.id]||0} reads • ${s.is_published?'Published':'Unpublished'}</div></div>
+<div style="flex:1"><b style="font-size:13px">${escapeHtml(s.title)}</b><div style="font-size:11px;color:#888">${escapeHtml(s.author_name)} ${isAdminStory(s)?'✓ Verified':''} • ${fmt(counts[s.id]||0)} reads • Published</div></div>
 <button class="small-btn" onclick="editStory('${s.id}')">Edit</button>
 <button class="small-btn red" onclick="deleteStory('${s.id}')">Delete</button></div>`).join('');
-if(!filtered.length) html='<p style="color:#888">No stories yet</p>';
-else if(filtered.length>adminVisibleCount) html+=`<button class="btn btn-outline" onclick="seeMoreAdmin()">See More (${filtered.length-adminVisibleCount} more)</button>`;
+if(!published.length) html='<p style="color:#888">No stories yet</p>';
+else if(published.length>adminVisibleCount) html+=`<button class="btn btn-outline" onclick="seeMoreAdmin()">See More (${fmt(published.length-adminVisibleCount)} more)</button>`;
 document.getElementById('adminList').innerHTML=html;
+let pending=(stories||[]).filter(s=>!s.is_published);
+pending.sort((a,b)=> new Date(b.created_at)-new Date(a.created_at));
+let pHtml=pending.map(s=>`
+<div class="admin-item"><img src="${s.image_url}">
+<div style="flex:1"><b style="font-size:13px">${escapeHtml(s.title)}</b><div style="font-size:11px;color:#888">${escapeHtml(s.author_name)} • Pending • ${formatShortDate(s.created_at)}</div></div>
+<button class="small-btn green" onclick="approveStory('${s.id}')">Publish</button>
+<button class="small-btn red" onclick="deleteStory('${s.id}')">Delete</button></div>`).join('');
+if(!pending.length) pHtml='<p style="color:#888">No pending stories.</p>';
+document.getElementById('pendingList').innerHTML=pHtml;
+}
+async function approveStory(id){
+const {error}=await supabaseClient.from('stories').update({is_published:true}).eq('id',id);
+if(error) return showPopup(error.message);
+showPopup("Story published! Now live.");
+loadAdmin(); loadFeed();
 }
 async function publishStory(){
 const title=document.getElementById('fTitle').value.trim();
@@ -474,7 +515,7 @@ if(error) return showPopup(error.message);
 showPopup("Story updated successfully!");
 editingId=null; document.getElementById('publishBtn').textContent="Publish Story";
 } else {
-const {error}=await supabaseClient.from('stories').insert({title,author_name:author,image_url:image,content,is_published:true});
+const {error}=await supabaseClient.from('stories').insert({title,author_name:author,image_url:image,content,is_published:true,user_id:null});
 if(error) return showPopup(error.message);
 showPopup("Story published successfully!");
 }
