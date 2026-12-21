@@ -29,6 +29,7 @@ header{position:sticky;top:0;background:#000;padding:14px 16px;display:flex;alig
 .card-blur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)}
 .card-main{position:relative;width:100%;height:100%;object-fit:contain;display:block}
 .new-badge{position:absolute;top:10px;left:10px;z-index:2;background:#0a6cff;color:#fff;font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px;letter-spacing:.5px}
+.premium-lock-badge{position:absolute;top:10px;right:10px;z-index:2;background:#ffb800;color:#000;font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px;letter-spacing:.5px}
 .card-body{padding:14px}
 .card h3{font-size:17px;line-height:1.3;margin-bottom:6px}
 .meta{font-size:12px;color:#888;margin-bottom:8px}
@@ -38,6 +39,7 @@ header{position:sticky;top:0;background:#000;padding:14px 16px;display:flex;alig
 .verified-badge{width:15px;height:15px;border-radius:50%;object-fit:cover;vertical-align:-2px;margin-left:4px;display:inline-block;border:1px solid #0a6cff}
 .readers{font-size:12px;color:#3b9dff;margin-bottom:12px}
 .btn{width:100%;padding:13px;border-radius:12px;background:#0a6cff;color:#fff;font-weight:800;font-size:15px;border:1px solid #0a6cff}
+.btn-gold{width:100%;padding:13px;border-radius:12px;background:#ffb800;color:#000;font-weight:800;font-size:15px;border:1px solid #ffb800}
 .btn-outline{background:transparent;border:1px solid #0a6cff;color:#fff}
 input,textarea{width:100%;padding:13px 14px;border-radius:12px;background:#111;border:1px solid #0a6cff;color:#fff;margin-bottom:12px;font-size:15px;outline:none}
 textarea{min-height:180px;resize:vertical}
@@ -55,6 +57,21 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 .profile-box small{color:#888;font-size:11px}
 .profile-box b{font-size:22px;display:block;margin-top:4px;color:#3b9dff}
 .profile-box span{font-size:14px;display:block;margin-top:4px;color:#fff;font-weight:700}
+.premium-banner{background:#0d0d0d;border:1px solid #ffb800;border-radius:14px;padding:12px 14px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.premium-banner-left{flex:1;min-width:0}
+.premium-banner-left b{font-size:14px;color:#ffb800;display:block}
+.premium-banner-left span{font-size:12px;color:#aaa;line-height:1.4;display:block;margin-top:2px}
+.premium-banner-btn{flex-shrink:0;padding:10px 14px;border-radius:10px;background:#ffb800;color:#000;font-weight:800;font-size:13px;border:1px solid #ffb800;white-space:nowrap}
+.pay-box{background:#0d0d0d;border:1px solid #0a6cff;border-radius:14px;padding:14px;margin-bottom:16px}
+.pay-box b{font-size:14px;display:block;margin-bottom:8px}
+.pay-row{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:6px 0;border-bottom:1px solid #1a1a1a}
+.pay-row:last-child{border-bottom:none}
+.pay-row span:first-child{color:#888}
+.pay-row span:last-child{font-weight:700;text-align:right;word-break:break-all}
+.check-row{display:flex;align-items:center;gap:10px;background:#111;border:1px solid #0a6cff;border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.check-row input{width:18px;height:18px;margin:0;flex-shrink:0;accent-color:#ffb800}
+.check-row span{font-size:14px;font-weight:700;color:#ffb800}
+.file-input{padding:10px}
 .story-img-wrap{position:relative;width:100%;height:260px;overflow:hidden;background:#000;border-radius:16px;margin-bottom:14px;border:1px solid #0a6cff}
 .story-blur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)}
 .story-img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
@@ -71,7 +88,8 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 .small-btn{padding:8px 10px;border-radius:8px;background:#222;color:#fff;font-size:12px;margin-right:6px;border:1px solid #0a6cff}
 .small-btn.green{background:#0f3a1f;color:#7dff9a}
 .small-btn.red{background:#3a0f0f;color:#ff8a8a;border-color:#0a6cff}
-.profile-row{display:flex;align-items:center;gap:12px;text-align:left;margin-bottom:18px}
+.small-btn.gold{background:#3a2f0f;color:#ffb800;border-color:#ffb800}
+.profile-row{display:flex;align-items:center;gap:12px;text-align:left;margin-bottom:14px}
 .profile-icon{width:52px;height:52px;border-radius:50%;background:#111;border:1px solid #0a6cff;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
 .pass-wrap{position:relative}
 .pass-wrap input{padding-right:48px}
@@ -94,6 +112,14 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <p>You will be redirected to a website, don't do anything, just watch it for 10 seconds before returning.<br><br>Returning before 10 seconds will not count. After 10 seconds, the story unlocks.</p>
 <button class="btn" onclick="confirmAdRedirect()">Continue to Ad</button>
 <button class="btn btn-outline" style="margin-top:10px" onclick="closeAdPopup()">Cancel</button>
+</div>
+</div>
+<div id="premiumLockPopup" class="center-overlay hidden">
+<div class="center-box">
+<h3>🔒 Premium Story</h3>
+<p>This is a Premium Story. Get Premium Subscription ₦200/month to unlock it and read without ads.</p>
+<button class="btn-gold" onclick="closePremiumLockPopup();showPage('profilePage');loadProfile()">Get Premium Subscription</button>
+<button class="btn btn-outline" style="margin-top:10px" onclick="closePremiumLockPopup()">Cancel</button>
 </div>
 </div>
 <header>
@@ -161,11 +187,33 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <button class="btn" id="postSubmitBtn" onclick="submitUserStory()">Submit Story</button>
 <div class="footer">© 2026 Offer Lab Entertainment.<span>Made by Offer Lab.</span></div>
 </div>
+<div id="subscribePage" class="page">
+<button class="btn-outline" style="padding:10px 14px;border-radius:10px;margin-bottom:12px" onclick="showPage('profilePage')">← Back</button>
+<h2 style="margin-bottom:6px">⭐ Premium Subscription</h2>
+<p style="color:#888;font-size:13px;margin-bottom:16px">₦200 / Month • Read without ads + unlock Premium Stories</p>
+<div class="pay-box">
+<b>Step 1: Transfer ₦200 to:</b>
+<div class="pay-row"><span>Bank</span><span>Palmpay</span></div>
+<div class="pay-row"><span>Account Name</span><span>Leonard Obukohwo Onoriode</span></div>
+<div class="pay-row"><span>Account Number</span><span>8073331876</span></div>
+<button class="btn btn-outline" style="margin-top:12px" onclick="copyAccountNumber()">Copy Account Number</button>
+</div>
+<h3 style="margin-bottom:10px">Step 2: Confirm Payment</h3>
+<label>Account Name you sent from</label><input id="subSenderName" placeholder="Name on your account">
+<label>Account Number you sent from</label><input id="subSenderNumber" placeholder="e.g 8073331876">
+<label>Bank you sent from</label><input id="subSenderBank" placeholder="e.g Palmpay, Opay, GTBank">
+<label>Transaction Reference (optional)</label><input id="subRef" placeholder="Optional">
+<label>Receipt Screenshot</label><input id="subReceipt" type="file" accept="image/*" class="file-input">
+<button class="btn-gold" id="subSubmitBtn" onclick="submitSubscription()">Submit For Approval</button>
+<p style="font-size:12px;color:#888;margin-top:10px;text-align:center">Admin will activate within a few hours after checking.</p>
+<div class="footer">© 2026 Offer Lab Entertainment.<span>Made by Offer Lab.</span></div>
+</div>
 <div id="profilePage" class="page">
 <div class="profile-row">
 <div class="profile-icon">👤</div>
 <p id="profileEmail" style="color:#fff;font-size:15px;word-break:break-all"></p>
 </div>
+<div id="premiumBanner"></div>
 <div class="profile-grid">
 <div class="profile-box"><small>Stories Marked As Read</small><b id="myReadCount">0</b></div>
 <div class="profile-box"><small>Member Since</small><span id="memberSince">—</span></div>
@@ -185,6 +233,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <div class="stat"><small>Total Stories</small><b id="statStories">0</b></div>
 <div class="stat"><small>Total Ads Watched</small><b id="statAds">0</b></div>
 <div class="stat"><small>Total Story Reads</small><b id="statReads">0</b></div>
+<div class="stat"><small>Total Premium Users</small><b id="statPremiumUsers">0</b></div>
 </div>
 <h3 style="margin-bottom:10px">Today's Statistics</h3>
 <div class="stats">
@@ -198,8 +247,14 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <label>Author Name</label><input id="fAuthor" placeholder="Author name">
 <label>Cover Image Link (paste URL)</label><input id="fImage" placeholder="https://.../image.jpg">
 <label>Story Text</label><textarea id="fContent" placeholder="Write your story here..."></textarea>
+<label class="check-row"><input type="checkbox" id="fPremium"><span>⭐ Premium Story</span></label>
 <button class="btn" id="publishBtn" onclick="publishStory()">Publish Story</button>
 <p id="publishMsg" style="font-size:13px;margin-top:10px;color:#3b9dff"></p>
+<h3 style="margin:22px 0 10px">Pending Premium Requests</h3>
+<p style="color:#888;font-size:13px;margin-bottom:10px">Premium Subscription requests waiting for approval.</p>
+<div id="pendingSubsList"></div>
+<h3 style="margin:22px 0 10px">Active Premium Users</h3>
+<div id="activeSubsList"></div>
 <h3 style="margin:22px 0 10px">Pending Stories From Users</h3>
 <p style="color:#888;font-size:13px;margin-bottom:10px">Stories submitted by users waiting for approval.</p>
 <div id="pendingList"></div>
@@ -218,7 +273,8 @@ const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 const ADMIN_EMAIL = "obukohwoleonard@gmail.com";
 const VERIFIED_BADGE_URL = "https://i.postimg.cc/qBz53xnP/IMG-20250615-144026-286.jpg";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let currentUser=null, currentTab='short', currentStory=null, myReads=new Set(), adTimer=null, adSecondsLeft=10, adStartedAt=0, adCompleted=false, editingId=null, popupTimer=null, searchQuery='', currentSort='highest', adminVisibleCount=5;
+let currentUser=null, currentTab='short', currentStory=null, myReads=new Set(), adTimer=null, adSecondsLeft=10, adStartedAt=0, adCompleted=false, editingId=null, popupTimer=null, searchQuery='', currentSort='highest', adminVisibleCount=5, activeSubsVisibleCount=5;
+let isPremiumUser=false, premiumExpiresAt=null, hasPendingSub=false;
 function fmt(n){ return Number(n||0).toLocaleString('en-US'); }
 function isAdminStory(s){ return !s.user_id; }
 function verifiedBadge(s){ return isAdminStory(s) ? `<img class="verified-badge" src="${VERIFIED_BADGE_URL}" onerror="this.style.display='none'">` : ''; }
@@ -231,6 +287,71 @@ popupTimer=setTimeout(()=>el.classList.remove('show'),3500);
 }
 function showAdPopup(){ document.getElementById('adConfirm').classList.remove('hidden'); }
 function closeAdPopup(){ document.getElementById('adConfirm').classList.add('hidden'); }
+function showPremiumLockPopup(){ document.getElementById('premiumLockPopup').classList.remove('hidden'); }
+function closePremiumLockPopup(){ document.getElementById('premiumLockPopup').classList.add('hidden'); }
+function copyAccountNumber(){
+if(navigator.clipboard) navigator.clipboard.writeText('8073331876').then(()=>showPopup("Account number copied!"));
+else showPopup("Account Number: 8073331876");
+}
+async function refreshPremiumStatus(){
+isPremiumUser=false; premiumExpiresAt=null; hasPendingSub=false;
+if(!currentUser) return;
+await supabaseClient.from('subscriptions').delete().eq('status','approved').lt('expires_at', new Date().toISOString());
+const {data:subs}=await supabaseClient.from('subscriptions').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false});
+if(!subs) return;
+const now=new Date();
+const active=(subs||[]).find(s=> s.status==='approved' && s.expires_at && new Date(s.expires_at) > now);
+if(active){ isPremiumUser=true; premiumExpiresAt=active.expires_at; }
+const pending=(subs||[]).find(s=> s.status==='pending');
+if(pending) hasPendingSub=true;
+}
+function renderPremiumBanner(){
+const box=document.getElementById('premiumBanner');
+if(!box) return;
+if(isPremiumUser){
+const exp=new Date(premiumExpiresAt);
+const daysLeft=Math.ceil((exp - new Date())/(1000*60*60*24));
+box.innerHTML=`<div class="premium-banner"><div class="premium-banner-left"><b>⭐ PREMIUM USER ✅</b><span>No ads + Premium Stories unlocked • Expires: ${formatShortDate(premiumExpiresAt)} • ${fmt(daysLeft)} days remaining</span></div></div>`;
+} else if(hasPendingSub){
+box.innerHTML=`<div class="premium-banner"><div class="premium-banner-left"><b>⏳ PREMIUM SUBSCRIPTION — WAITING FOR APPROVAL</b><span>We received your request. Admin will activate soon.</span></div></div>`;
+} else {
+box.innerHTML=`<div class="premium-banner"><div class="premium-banner-left"><b>⭐ PREMIUM SUBSCRIPTION</b><span>Read without ads + unlock Premium Stories — ₦200 / Month</span></div><button class="premium-banner-btn" onclick="showPage('subscribePage')">Subscribe Now</button></div>`;
+}
+}
+async function viewReceipt(path){
+if(!path) return showPopup("No receipt found.");
+if(String(path).startsWith('http')){
+window.open(path,'_blank'); return;
+}
+const {data,error}=await supabaseClient.storage.from('receipts').createSignedUrl(path, 3600);
+if(error || !data || !data.signedUrl) return showPopup("Could not open receipt: "+(error?error.message:''));
+window.open(data.signedUrl,'_blank');
+}
+async function submitSubscription(){
+if(!currentUser) return showPopup("Please log in first.");
+if(isPremiumUser) return showPopup("You are already a Premium User.");
+if(hasPendingSub) return showPopup("You already have a pending request. Please wait.");
+const senderName=document.getElementById('subSenderName').value.trim();
+const senderNumber=document.getElementById('subSenderNumber').value.trim();
+const senderBank=document.getElementById('subSenderBank').value.trim();
+const ref=document.getElementById('subRef').value.trim();
+const file=document.getElementById('subReceipt').files[0];
+if(!senderName||!senderNumber||!senderBank) return showPopup("Fill Account Name, Account Number and Bank you sent from.");
+if(!file) return showPopup("Please upload your receipt screenshot.");
+const btn=document.getElementById('subSubmitBtn'); const old=btn.textContent; btn.textContent="Uploading..."; btn.disabled=true;
+try{
+const fileName=`${currentUser.id}/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
+const {error:upErr}=await supabaseClient.storage.from('receipts').upload(fileName, file);
+if(upErr) return showPopup("Receipt upload failed: "+upErr.message);
+const receiptPath=fileName;
+const {error}=await supabaseClient.from('subscriptions').insert({user_id:currentUser.id,email:currentUser.email,sender_name:senderName,sender_account_number:senderNumber,sender_bank:senderBank,transaction_ref:ref||null,receipt_url:receiptPath,status:'pending'});
+if(error) return showPopup(error.message);
+document.getElementById('subSenderName').value=''; document.getElementById('subSenderNumber').value=''; document.getElementById('subSenderBank').value=''; document.getElementById('subRef').value=''; document.getElementById('subReceipt').value='';
+hasPendingSub=true; renderPremiumBanner();
+showPopup("Submitted! Waiting for admin approval.");
+showPage('profilePage'); loadProfile();
+} finally { btn.textContent=old; btn.disabled=false; }
+}
 async function submitUserStory(){
 const title=document.getElementById('pTitle').value.trim();
 const author=document.getElementById('pAuthor').value.trim();
@@ -239,7 +360,7 @@ const content=document.getElementById('pContent').value.trim();
 if(!title||!author||!image||!content) return showPopup("Fill all fields to submit your story.");
 const btn=document.getElementById('postSubmitBtn'); const old=btn.textContent; btn.textContent="Submitting..."; btn.disabled=true;
 try{
-const {error}=await supabaseClient.from('stories').insert({title,author_name:author,image_url:image,content,is_published:false,user_id:currentUser.id});
+const {error}=await supabaseClient.from('stories').insert({title,author_name:author,image_url:image,content,is_published:false,is_premium:false,user_id:currentUser.id});
 if(error) return showPopup(error.message);
 document.getElementById('pTitle').value=''; document.getElementById('pAuthor').value=''; document.getElementById('pImage').value=''; document.getElementById('pContent').value='';
 showPopup("Story submitted! Waiting for admin approval.");
@@ -295,7 +416,7 @@ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 document.getElementById(id).classList.add('active');
 document.getElementById('navHome').classList.toggle('active', id==='homePage');
 document.getElementById('navPost').classList.toggle('active', id==='postPage');
-document.getElementById('navProfile').classList.toggle('active', id==='profilePage'||id==='adminPage');
+document.getElementById('navProfile').classList.toggle('active', id==='profilePage'||id==='adminPage'||id==='subscribePage');
 updateSearchVisibility(id);
 window.scrollTo(0,0);
 }
@@ -344,6 +465,8 @@ document.getElementById('bottomNav').classList.remove('hidden');
 document.getElementById('profileEmail').textContent=currentUser.email;
 if(currentUser.created_at) document.getElementById('memberSince').textContent=formatShortDate(currentUser.created_at);
 document.getElementById('adminBtn').classList.toggle('hidden', currentUser.email!==ADMIN_EMAIL);
+await refreshPremiumStatus();
+renderPremiumBanner();
 showPage('homePage'); loadFeed(); loadProfile();
 }
 async function logout(){ await supabaseClient.auth.signOut(); location.reload(); }
@@ -354,6 +477,7 @@ myReads=new Set((data||[]).map(r=>r.story_id));
   async function loadFeed(){
 if(!currentUser) return;
 await loadMyReads();
+await refreshPremiumStatus();
 const {data:stories}=await supabaseClient.from('stories').select('*').eq('is_published',true).order('created_at',{ascending:false});
 const {data:adViews}=await supabaseClient.from('ad_views').select('story_id');
 const counts={}; (adViews||[]).forEach(r=>{ if(r.story_id) counts[r.story_id]=(counts[r.story_id]||0)+1; });
@@ -370,10 +494,13 @@ filtered.sort((a,b)=> new Date(b.created_at)-new Date(a.created_at));
 }
 const feed=document.getElementById('feed');
 if(!filtered.length) feed.innerHTML=`<div class="center"><p style="color:#888">${searchQuery?'No stories found for "'+escapeHtml(searchQuery)+'"':currentTab==='short'?'No new stories. You have read everything!':'No read stories yet. Go to Short Stories.'}</p></div>`;
-else feed.innerHTML=filtered.map(s=>`
+else feed.innerHTML=filtered.map(s=>{
+const locked = s.is_premium && !isPremiumUser;
+return `
 <div class="card" onclick="openStory('${s.id}')">
 <div class="card-img-wrap">
 ${myReads.has(s.id)?'':'<span class="new-badge">NEW</span>'}
+${s.is_premium?'<span class="premium-lock-badge">🔒 PREMIUM</span>':''}
 <img class="card-blur" src="${s.image_url}" onerror="this.style.display='none'">
 <img class="card-main" src="${s.image_url}" onerror="this.src='https://via.placeholder.com/800x400/0a0a0a/3b9dff?text=Offer+Lab'">
 </div>
@@ -381,25 +508,37 @@ ${myReads.has(s.id)?'':'<span class="new-badge">NEW</span>'}
 <div class="meta" style="margin-bottom:2px">By <span class="author-name">${escapeHtml(s.author_name)}</span>${verifiedBadge(s)}</div>
 <div class="card-date">${formatDate(s.created_at)}</div>
 <div class="readers">👁️ ${fmt(counts[s.id]||0)} reads • ${myReads.has(s.id)?'✅ Read':'New'}</div>
-<button class="btn" onclick="event.stopPropagation();openStory('${s.id}')">Read</button></div>
-</div>`).join('');
+<button class="${locked?'btn-gold':'btn'}" onclick="event.stopPropagation();openStory('${s.id}')">${locked?'🔒 Premium Only':'Read'}</button></div>
+</div>`;}).join('');
 }
 function escapeHtml(t){return (t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function openStory(id){
 const {data}=await supabaseClient.from('stories').select('*').eq('id',id).single();
 if(!data) return;
-currentStory=data; adCompleted=false; adSecondsLeft=10;
+await refreshPremiumStatus();
+if(data.is_premium && !isPremiumUser){ showPremiumLockPopup(); return; }
+currentStory=data;
+if(isPremiumUser){
+adCompleted=true;
+document.getElementById('adGate').classList.add('hidden');
+document.getElementById('unlockedArea').classList.remove('hidden');
+// PREMIUM READ COUNT: every open = 1 read, open again = +1
+await supabaseClient.from('ad_views').insert({user_id:currentUser.id, story_id:currentStory.id});
+} else {
+adCompleted=false; adSecondsLeft=10;
 clearInterval(adTimer);
 document.getElementById('timerText').textContent="10";
 document.getElementById('adStatus').textContent="Not started";
 document.getElementById('adGate').classList.remove('hidden');
 document.getElementById('unlockedArea').classList.add('hidden');
+}
 const {data:adViews}=await supabaseClient.from('ad_views').select('id').eq('story_id',id);
 document.getElementById('storyContent').innerHTML=`<div class="story-img-wrap"><img class="story-blur" src="${data.image_url}"><img class="story-img" src="${data.image_url}"></div><h2>${escapeHtml(data.title)}</h2><div class="meta" style="margin:8px 0">By <span class="author-name">${escapeHtml(data.author_name)}</span>${verifiedBadge(data)} • ${formatDate(data.created_at)}</div><div class="readers">👁️ ${fmt(adViews?.length||0)} reads</div>`;
 document.getElementById('storyBody').innerHTML=`<div class="story-text">${escapeHtml(data.content)}</div>`;
 updateMarkBtn();
 showPage('storyPage');
-showPopup("Tap the ad link, stay 10 seconds, then come back to unlock this story.");
+if(!isPremiumUser) showPopup("Tap the ad link, stay 10 seconds, then come back to unlock this story.");
+else showPopup("Premium User — no ads, enjoy!");
 }
 function startAdTimer(){
 adStartedAt=Date.now(); adSecondsLeft=10;
@@ -451,25 +590,32 @@ updateMarkBtn(); loadFeed(); loadProfile();
 async function loadProfile(){
 if(!currentUser) return;
 await loadMyReads();
+await refreshPremiumStatus();
+renderPremiumBanner();
 document.getElementById('myReadCount').textContent=fmt(myReads.size);
 if(currentUser.created_at) document.getElementById('memberSince').textContent=formatShortDate(currentUser.created_at);
 }
 function seeMoreAdmin(){ adminVisibleCount+=5; loadAdmin(false); }
+function seeMoreActiveSubs(){ activeSubsVisibleCount+=5; loadAdmin(false); }
 async function loadAdmin(reset=true){
 if(currentUser.email!==ADMIN_EMAIL) return;
-if(reset) adminVisibleCount=5;
+if(reset){ adminVisibleCount=5; activeSubsVisibleCount=5; }
 const {data:profiles}=await supabaseClient.from('profiles').select('*');
 const {data:stories}=await supabaseClient.from('stories').select('*').order('created_at',{ascending:false});
 const {data:ads}=await supabaseClient.from('ad_views').select('*');
+const {data:subs}=await supabaseClient.from('subscriptions').select('*').order('created_at',{ascending:false});
 const todayStr=new Date().toDateString();
 const isToday=(d)=> d && new Date(d).toDateString()===todayStr;
 const todayUsers=(profiles||[]).filter(r=> isToday(r.created_at)).length;
 const todayStories=(stories||[]).filter(r=> isToday(r.created_at) && r.is_published).length;
 const todayAds=(ads||[]).filter(r=> isToday(r.created_at)).length;
+const now=new Date();
+let activeSubsAll=(subs||[]).filter(s=> s.status==='approved' && s.expires_at && new Date(s.expires_at) > now);
 document.getElementById('statUsers').textContent=fmt(profiles?.length||0);
 document.getElementById('statStories').textContent=fmt((stories||[]).filter(s=>s.is_published).length);
 document.getElementById('statAds').textContent=fmt(ads?.length||0);
 document.getElementById('statReads').textContent=fmt(ads?.length||0);
+document.getElementById('statPremiumUsers').textContent=fmt(activeSubsAll.length);
 document.getElementById('statTodayUsers').textContent=fmt(todayUsers);
 document.getElementById('statTodayStories').textContent=fmt(todayStories);
 document.getElementById('statTodayAds').textContent=fmt(todayAds);
@@ -481,7 +627,7 @@ published.sort((a,b)=> (counts[b.id]||0)-(counts[a.id]||0) || new Date(b.created
 const visible=published.slice(0, adminVisibleCount);
 let html=visible.map(s=>`
 <div class="admin-item"><img src="${s.image_url}">
-<div style="flex:1"><b style="font-size:13px">${escapeHtml(s.title)}</b><div style="font-size:11px;color:#888">${escapeHtml(s.author_name)} ${isAdminStory(s)?'✓ Verified':''} • ${fmt(counts[s.id]||0)} reads • Published</div></div>
+<div style="flex:1"><b style="font-size:13px">${escapeHtml(s.title)} ${s.is_premium?'🔒 Premium':''}</b><div style="font-size:11px;color:#888">${escapeHtml(s.author_name)} ${isAdminStory(s)?'✓ Verified':''} • ${fmt(counts[s.id]||0)} reads • Published</div></div>
 <button class="small-btn" onclick="editStory('${s.id}')">Edit</button>
 <button class="small-btn red" onclick="deleteStory('${s.id}')">Delete</button></div>`).join('');
 if(!published.length) html='<p style="color:#888">No stories yet</p>';
@@ -496,6 +642,48 @@ let pHtml=pending.map(s=>`
 <button class="small-btn red" onclick="deleteStory('${s.id}')">Delete</button></div>`).join('');
 if(!pending.length) pHtml='<p style="color:#888">No pending stories.</p>';
 document.getElementById('pendingList').innerHTML=pHtml;
+let pendingSubs=(subs||[]).filter(s=> s.status==='pending');
+pendingSubs.sort((a,b)=> new Date(b.created_at)-new Date(a.created_at));
+let psHtml=pendingSubs.map(s=>`
+<div class="admin-item" style="align-items:flex-start"><div style="flex:1"><b style="font-size:13px">${escapeHtml(s.email||'')}</b><div style="font-size:11px;color:#888;line-height:1.6">From: ${escapeHtml(s.sender_name||'')} • ${escapeHtml(s.sender_account_number||'')} • ${escapeHtml(s.sender_bank||'')}<br>Ref: ${escapeHtml(s.transaction_ref||'—')} • ${formatDate(s.created_at)}</div>${s.receipt_url?`<button class="small-btn" style="margin-top:6px" onclick="viewReceipt('${escapeHtml(s.receipt_url)}')">View Receipt</button>`:''}</div>
+<button class="small-btn gold" onclick="approveSubscription('${s.id}')">Approve 30 Days</button>
+<button class="small-btn red" onclick="rejectSubscription('${s.id}')">Reject</button></div>`).join('');
+if(!pendingSubs.length) psHtml='<p style="color:#888">No pending requests.</p>';
+document.getElementById('pendingSubsList').innerHTML=psHtml;
+let activeSubs=activeSubsAll;
+activeSubs.sort((a,b)=> new Date(a.expires_at)-new Date(b.expires_at));
+let visibleActive=activeSubs.slice(0, activeSubsVisibleCount);
+let asHtml=visibleActive.map(s=>{
+const daysLeft=Math.ceil((new Date(s.expires_at)-now)/(1000*60*60*24));
+return `<div class="admin-item"><div style="flex:1"><b style="font-size:13px">⭐ ${escapeHtml(s.email||'')}</b><div style="font-size:11px;color:#888">Expires: ${formatShortDate(s.expires_at)} • ${fmt(daysLeft)} days left</div></div></div>`;}).join('');
+if(!activeSubs.length) asHtml='<p style="color:#888">No active Premium Users yet.</p>';
+else if(activeSubs.length>activeSubsVisibleCount) asHtml+=`<button class="btn btn-outline" onclick="seeMoreActiveSubs()">See More (${fmt(activeSubs.length-activeSubsVisibleCount)} more)</button>`;
+document.getElementById('activeSubsList').innerHTML=asHtml;
+}
+async function approveSubscription(id){
+if(!confirm("Approve this Premium Subscription for 30 days?")) return;
+const {data:sub} = await supabaseClient.from('subscriptions').select('receipt_url').eq('id',id).single();
+const receiptPath = sub ? sub.receipt_url : null;
+const exp=new Date(); exp.setDate(exp.getDate()+30);
+const {error}=await supabaseClient.from('subscriptions').update({status:'approved',expires_at:exp.toISOString(),receipt_url:null}).eq('id',id);
+if(error) return showPopup(error.message);
+if(receiptPath && !String(receiptPath).startsWith('http')){
+await supabaseClient.storage.from('receipts').remove([receiptPath]);
+}
+showPopup("Approved! Premium for 30 days. Receipt deleted.");
+loadAdmin();
+}
+async function rejectSubscription(id){
+if(!confirm("Reject this request? User can try again.")) return;
+const {data:sub} = await supabaseClient.from('subscriptions').select('receipt_url').eq('id',id).single();
+const receiptPath = sub ? sub.receipt_url : null;
+if(receiptPath && !String(receiptPath).startsWith('http')){
+await supabaseClient.storage.from('receipts').remove([receiptPath]);
+}
+const {error}=await supabaseClient.from('subscriptions').delete().eq('id',id);
+if(error) return showPopup(error.message);
+showPopup("Request rejected. Receipt deleted.");
+loadAdmin();
 }
 async function approveStory(id){
 const {error}=await supabaseClient.from('stories').update({is_published:true}).eq('id',id);
@@ -508,18 +696,19 @@ const title=document.getElementById('fTitle').value.trim();
 const author=document.getElementById('fAuthor').value.trim();
 const image=document.getElementById('fImage').value.trim();
 const content=document.getElementById('fContent').value.trim();
+const isPremium=document.getElementById('fPremium').checked;
 if(!title||!author||!image||!content) return showPopup("Fill all fields to publish a story.");
 if(editingId){
-const {error}=await supabaseClient.from('stories').update({title,author_name:author,image_url:image,content}).eq('id',editingId);
+const {error}=await supabaseClient.from('stories').update({title,author_name:author,image_url:image,content,is_premium:isPremium}).eq('id',editingId);
 if(error) return showPopup(error.message);
 showPopup("Story updated successfully!");
 editingId=null; document.getElementById('publishBtn').textContent="Publish Story";
 } else {
-const {error}=await supabaseClient.from('stories').insert({title,author_name:author,image_url:image,content,is_published:true,user_id:null});
+const {error}=await supabaseClient.from('stories').insert({title,author_name:author,image_url:image,content,is_published:true,is_premium:isPremium,user_id:null});
 if(error) return showPopup(error.message);
 showPopup("Story published successfully!");
 }
-document.getElementById('fTitle').value=''; document.getElementById('fAuthor').value=''; document.getElementById('fImage').value=''; document.getElementById('fContent').value='';
+document.getElementById('fTitle').value=''; document.getElementById('fAuthor').value=''; document.getElementById('fImage').value=''; document.getElementById('fContent').value=''; document.getElementById('fPremium').checked=false;
 loadAdmin(); loadFeed();
 }
 async function editStory(id){
@@ -530,6 +719,7 @@ document.getElementById('fTitle').value=data.title;
 document.getElementById('fAuthor').value=data.author_name;
 document.getElementById('fImage').value=data.image_url;
 document.getElementById('fContent').value=data.content;
+document.getElementById('fPremium').checked=!!data.is_premium;
 document.getElementById('publishBtn').textContent="Update Story";
 showPopup("Editing story — change it and tap Update Story.");
 window.scrollTo(0,0);
