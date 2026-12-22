@@ -199,8 +199,8 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <div class="sort-row">
 <label>Sort by:</label>
 <select class="sort-select" id="sortSelect" onchange="setSort(this.value)">
-<option value="highest" selected>Highest Reads</option>
-<option value="newest">Newest</option>
+<option value="highest">Highest Reads</option>
+<option value="newest" selected>Newest</option>
 <option value="oldest">Oldest</option>
 </select>
 </div>
@@ -382,7 +382,7 @@ const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 const ADMIN_EMAIL = "obukohwoleonard@gmail.com";
 const VERIFIED_BADGE_URL = "https://i.postimg.cc/qBz53xnP/IMG-20250615-144026-286.jpg";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let currentUser=null, currentTab='short', currentAdminTab='manage', currentStory=null, myReads=new Set(), adTimer=null, adSecondsLeft=10, adStartedAt=0, adCompleted=false, editingId=null, popupTimer=null, searchQuery='', currentSort='highest', adminVisibleCount=5, activeSubsVisibleCount=5;
+let currentUser=null, currentTab='short', currentAdminTab='manage', currentStory=null, myReads=new Set(), adTimer=null, adSecondsLeft=10, adStartedAt=0, adCompleted=false, editingId=null, popupTimer=null, searchQuery='', currentSort='newest', adminVisibleCount=5, activeSubsVisibleCount=5;
 let isPremiumUser=false, premiumExpiresAt=null, hasPendingSub=false;
 let welcomePopupShown=false;
 let siteAdCache=null;
