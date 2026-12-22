@@ -279,11 +279,10 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 </div>
 <div id="premiumBanner"></div>
 <div class="profile-grid">
-<div class="profile-box"><small>Stories Marked As Read</small><b id="myReadCount">0</b></div>
-<div class="profile-box"><small>Member Since</small><span id="memberSince">—</span></div>
-<div class="profile-box" onclick="showPage('myStoriesPage');loadMyStories()" style="cursor:pointer"><small>My Stories</small><b id="myStoriesCount">0</b><span style="font-size:12px;color:#3b9dff">Tap to view →</span></div>
-<div class="profile-box" onclick="window.open('https://whatsapp.com/channel/0029VbDI6lf2P59fAeMvce0v','_blank')" style="cursor:pointer"><small>Founder Channel</small><span>💬 Follow Channel</span></div>
-<div class="profile-box" onclick="window.open('https://wa.me/2349012799868','_blank')" style="cursor:pointer"><small>Founder Contact</small><span>☎️ Chat on WhatsApp</span></div>
+<div class="profile-box" onclick="showPage('myStoriesPage');loadMyStories()" style="cursor:pointer"><small>📚 My Stories</small><b id="myStoriesCount">0</b></div>
+<div class="profile-box"><small>🗓️Member Since</small><span id="memberSince">—</span></div>
+<div class="profile-box" onclick="window.open('https://wa.me/2349012799868','_blank')" style="cursor:pointer"><small>💬 Contact Founder</small></div>
+<div class="profile-box" onclick="window.open('https://whatsapp.com/channel/0029VbDI6lf2P59fAeMvce0v','_blank')" style="cursor:pointer"><small>➕ Follow Founder</small></div>
 </div>
 <button class="btn hidden" id="adminBtn" onclick="showPage('adminPage');loadAdmin()">Open Admin Panel</button>
 <button class="btn btn-outline" style="margin-top:10px" onclick="logout()">Logout</button>
@@ -916,7 +915,6 @@ if(!currentUser) return;
 await loadMyReads();
 await refreshPremiumStatus();
 renderPremiumBanner();
-document.getElementById('myReadCount').textContent=fmt(myReads.size);
 if(currentUser.created_at) document.getElementById('memberSince').textContent=formatShortDate(currentUser.created_at);
 const {data:mine}=await supabaseClient.from('stories').select('id').eq('user_id',currentUser.id);
 document.getElementById('myStoriesCount').textContent=fmt((mine||[]).length);
