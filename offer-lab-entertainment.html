@@ -109,12 +109,17 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 .status-badge{display:inline-block;font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;margin-left:6px}
 .status-pending{background:#3a2f0f;color:#ffb800;border:1px solid #ffb800}
 .status-published{background:#0f3a1f;color:#7dff9a;border:1px solid #0f3a1f}
-/* AD POPUP - NEW */
 .ad-popup-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px}
 .ad-popup-box{background:#0d0d0d;border:2px solid #0a6cff;border-radius:18px;overflow:hidden;width:100%;max-width:380px;position:relative}
 .ad-popup-box img{width:100%;max-height:220px;object-fit:cover;display:block;background:#000}
 .ad-popup-close{position:absolute;top:10px;right:10px;background:#000;color:#fff;border:1px solid #fff;width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1;z-index:2}
 .ad-popup-timer{font-size:12px;color:#888;margin-top:10px}
+.tv-video-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;border:1px solid #0a6cff;margin-bottom:14px}
+.tv-video-wrap iframe{width:100%;height:100%;border:0;display:block}
+.tv-play-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(0,0,0,.25)}
+.tv-play-btn{width:68px;height:68px;border-radius:50%;background:#ff0000;color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;border:3px solid #fff}
+.tv-countdown{background:#0d0d0d;border:1px solid #0a6cff;border-radius:14px;padding:14px;text-align:center;margin-bottom:16px}
+.tv-countdown b{font-size:20px;color:#3b9dff;letter-spacing:.5px}
 </style>
 </head>
 <body>
@@ -127,7 +132,6 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <button class="btn btn-outline" style="margin-top:10px" onclick="closePremiumLockPopup()">Cancel</button>
 </div>
 </div>
-<!-- NEW AD POPUP - Image + Caption + Blue Button + X after 10 secs -->
 <div id="adPopupOverlay" class="ad-popup-overlay hidden">
 <div class="ad-popup-box">
 <button id="adPopupX" class="ad-popup-close hidden" onclick="closeAdPopup()">×</button>
@@ -206,6 +210,25 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <button class="btn" id="postSubmitBtn" onclick="submitUserStory()">Submit Story</button>
 <div class="footer">© 2026 Offer Lab Entertainment.<span>Made by Offer Lab.</span></div>
 </div>
+<div id="tvShowPage" class="page">
+<h2 style="margin-bottom:4px">📺 TV Show</h2>
+<p style="color:#888;font-size:13px;margin-bottom:16px">New videos every Saturday.</p>
+<div class="tv-video-wrap" id="tvVideoWrap">
+<div id="tvNoVideo" class="center" style="padding:60px 16px"><p style="color:#888">No video yet. New video drops this Saturday.</p></div>
+<iframe id="tvIframe" class="hidden" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<div id="tvPlayOverlay" class="tv-play-overlay hidden" onclick="playTVVideo()"><div class="tv-play-btn">▶</div></div>
+</div>
+<h3 id="tvTitle" style="margin-bottom:6px">The Goat That Stole My Meat</h3>
+<div class="meta" style="margin-bottom:2px">By <span class="author-name" id="tvAuthor">Leonard Obukohwo</span><img class="verified-badge" src="https://i.postimg.cc/qBz53xnP/IMG-20250615-144026-286.jpg" onerror="this.style.display='none'"></div>
+<div class="card-date" id="tvDate">Sat, 27 Dec, 2026 • 6:00 PM</div>
+<div class="readers" id="tvViews">👁️ 0 views • 8:45 watch time</div>
+<button class="btn" onclick="window.open('https://wa.me/2349012799868','_blank')">Add Your Own Video Next Saturday</button>
+<div class="tv-countdown" style="margin-top:16px">
+<div style="font-size:12px;color:#888;margin-bottom:6px">⏰ Next Video In:</div>
+<b id="tvCountdown">00 Days : 00 Hrs : 00 Min : 00 Sec</b>
+</div>
+<div class="footer">© 2026 Offer Lab Entertainment.<span>Made by Offer Lab.</span></div>
+</div>
 <div id="subscribePage" class="page">
 <button class="btn-outline" style="padding:10px 14px;border-radius:10px;margin-bottom:12px" onclick="showPage('profilePage')">← Back</button>
 <h2 style="margin-bottom:6px">⭐ Premium Subscription</h2>
@@ -279,6 +302,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <button class="tab gold-tab" id="adminTabActivePremium" onclick="setAdminTab('activePremium')">Active Premium Users (0)</button>
 <button class="tab gold-tab" id="adminTabPendingPremium" onclick="setAdminTab('pendingPremium')">Pending Premium Requests (0)</button>
 <button class="tab" id="adminTabAd" onclick="setAdminTab('ad')">📢 Ad Popup</button>
+<button class="tab" id="adminTabTV" onclick="setAdminTab('tv')">📺 TV Show</button>
 </div>
 <div id="adminSectionManage">
 <h3 style="margin:10px 0">Manage Stories</h3>
@@ -301,7 +325,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 </div>
 <div id="adminSectionAd" class="hidden">
 <h3 style="margin:10px 0">📢 Manage Ad Popup — 1 Active Ad</h3>
-<p style="color:#888;font-size:13px;margin-bottom:10px">Shows to Free Users on Short Stories. Premium users never see it. Admin sees it like normal users.</p>
+<p style="color:#888;font-size:13px;margin-bottom:10px">Shows to Free Users on Short Stories. Premium users never see it.</p>
 <label>Ad Image URL</label><input id="adImageUrl" placeholder="https://.../ad-image.jpg">
 <label>Caption Text</label><textarea id="adCaption" placeholder="E.g. Download our partner app..." style="min-height:90px"></textarea>
 <label>Button Text</label><input id="adButtonText" placeholder="e.g. Learn More">
@@ -312,10 +336,22 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <p style="font-size:13px;font-weight:700;margin-top:16px">Preview:</p>
 <div class="card" style="margin:10px 0 0"><div class="card-img-wrap" style="height:180px"><img id="previewImg" class="card-main" src="" style="display:none"></div><div class="card-body"><p id="previewCaption" style="font-size:14px;color:#ddd">No ad saved yet</p><button id="previewBtn" class="btn" style="margin-top:10px">Button</button></div></div>
 </div>
+<div id="adminSectionTV" class="hidden">
+<h3 style="margin:10px 0">📺 Manage TV Show — 1 Video Only</h3>
+<p style="color:#888;font-size:13px;margin-bottom:10px">Only Admin can post. 1 YouTube video per week. Views = number of times play was pressed.</p>
+<label>YouTube Link</label><input id="tvYoutubeUrl" placeholder="https://youtube.com/watch?v=...">
+<label>Title of Video</label><input id="tvTitleInput" placeholder="e.g The Goat That Stole My Meat">
+<label>Author Name</label><input id="tvAuthorInput" placeholder="Leonard Obukohwo" value="Leonard Obukohwo">
+<label>Watch Time (e.g 8:45)</label><input id="tvWatchTimeInput" placeholder="8:45">
+<p style="font-size:12px;color:#888;margin-bottom:12px">Current Views: <b id="tvAdminViews" style="color:#3b9dff">0</b> • Date will update to today when you save.</p>
+<button class="btn" onclick="saveTVShow()">Save / Replace TV Video</button>
+<button class="btn btn-outline" style="margin-top:10px" onclick="clearTVShow()">Delete TV Video</button>
+</div>
 </div>
 <div class="bottom hidden" id="bottomNav">
 <button id="navHome" class="active" onclick="showPage('homePage')"><span>🏠</span>Home</button>
 <button id="navPost" onclick="showPage('postPage')"><span>➕</span>Post</button>
+<button id="navTV" onclick="showPage('tvShowPage');loadTVShow()"><span>📺</span>TV Show</button>
 <button id="navProfile" onclick="showPage('profilePage');loadProfile()"><span>👤</span>Profile</button>
 </div>
 <script>
@@ -327,6 +363,7 @@ const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let currentUser=null, currentTab='short', currentAdminTab='manage', currentStory=null, myReads=new Set(), adTimer=null, adSecondsLeft=10, adStartedAt=0, adCompleted=false, editingId=null, popupTimer=null, searchQuery='', currentSort='highest', adminVisibleCount=5, activeSubsVisibleCount=5;
 let isPremiumUser=false, premiumExpiresAt=null, hasPendingSub=false;
 let siteAdCache=null;
+let tvCache=null, tvPlaying=false, tvCountdownTimer=null;
 function fmt(n){ return Number(n||0).toLocaleString('en-US'); }
 function isAdminStory(s){ return !s.user_id; }
 function verifiedBadge(s){ return isAdminStory(s) ? `<img class="verified-badge" src="${VERIFIED_BADGE_URL}" onerror="this.style.display='none'">` : ''; }
@@ -414,7 +451,115 @@ showPopup("Story submitted! Waiting for admin approval.");
 showPage('homePage');
 } finally { btn.textContent=old; btn.disabled=false; }
 }
-// ===== NEW AD POPUP LOGIC - NO MONETAG =====
+  function getYoutubeId(url){
+if(!url) return '';
+try{
+const u=new URL(url);
+if(u.hostname.includes('youtu.be')) return u.pathname.replace('/','').split('?')[0];
+if(u.searchParams.get('v')) return u.searchParams.get('v');
+const m=url.match(/\/(shorts|embed|live)\/([A-Za-z0-9_-]{6,})/);
+if(m) return m[2];
+}catch(e){}
+const m2=String(url).match(/([A-Za-z0-9_-]{11})/);
+return m2?m2[1]:'';
+}
+async function getTVShow(){
+if(tvCache) return tvCache;
+try{
+const {data}=await supabaseClient.from('tv_show').select('*').eq('id',1).single();
+if(data){ tvCache=data; return data; }
+}catch(e){}
+return null;
+}
+async function loadTVShow(){
+const tv=await getTVShow();
+startTVCountdown();
+if(!tv || !tv.youtube_url){
+document.getElementById('tvNoVideo').classList.remove('hidden');
+document.getElementById('tvIframe').classList.add('hidden');
+document.getElementById('tvPlayOverlay').classList.add('hidden');
+document.getElementById('tvTitle').textContent='No video yet';
+document.getElementById('tvAuthor').textContent='Leonard Obukohwo';
+document.getElementById('tvDate').textContent='New video drops this Saturday • 6:00 PM';
+document.getElementById('tvViews').textContent='👁️ 0 views • 0:00 watch time';
+return;
+}
+tvPlaying=false;
+const vid=getYoutubeId(tv.youtube_url);
+document.getElementById('tvNoVideo').classList.add('hidden');
+const iframe=document.getElementById('tvIframe');
+iframe.classList.remove('hidden');
+iframe.src='https://www.youtube.com/embed/'+vid+'?rel=0';
+document.getElementById('tvPlayOverlay').classList.remove('hidden');
+document.getElementById('tvTitle').textContent=tv.title||'TV Show';
+document.getElementById('tvAuthor').textContent=tv.author||'Leonard Obukohwo';
+document.getElementById('tvDate').textContent=formatDate(tv.video_date||tv.updated_at||new Date());
+document.getElementById('tvViews').textContent='👁️ '+fmt(tv.views||0)+' views • '+(tv.watch_time||'0:00')+' watch time';
+}
+async function playTVVideo(){
+if(!tvCache || !tvCache.youtube_url) return;
+if(tvPlaying) return;
+tvPlaying=true;
+document.getElementById('tvPlayOverlay').classList.add('hidden');
+const vid=getYoutubeId(tvCache.youtube_url);
+document.getElementById('tvIframe').src='https://www.youtube.com/embed/'+vid+'?autoplay=1&rel=0';
+const newViews=(Number(tvCache.views||0)+1);
+tvCache.views=newViews;
+document.getElementById('tvViews').textContent='👁️ '+fmt(newViews)+' views • '+(tvCache.watch_time||'0:00')+' watch time';
+try{ await supabaseClient.rpc('increment_tv_views'); }catch(e){}
+}
+async function loadTVIntoAdmin(){
+const tv=await getTVShow();
+if(!tv) return;
+if(document.getElementById('tvYoutubeUrl')) document.getElementById('tvYoutubeUrl').value=tv.youtube_url||'';
+if(document.getElementById('tvTitleInput')) document.getElementById('tvTitleInput').value=tv.title||'';
+if(document.getElementById('tvAuthorInput')) document.getElementById('tvAuthorInput').value=tv.author||'Leonard Obukohwo';
+if(document.getElementById('tvWatchTimeInput')) document.getElementById('tvWatchTimeInput').value=tv.watch_time||'';
+if(document.getElementById('tvAdminViews')) document.getElementById('tvAdminViews').textContent=fmt(tv.views||0);
+}
+async function saveTVShow(){
+if(!currentUser || currentUser.email!==ADMIN_EMAIL) return showPopup("Only Admin can post TV video.");
+const url=document.getElementById('tvYoutubeUrl').value.trim();
+const title=document.getElementById('tvTitleInput').value.trim();
+const author=document.getElementById('tvAuthorInput').value.trim()||'Leonard Obukohwo';
+const watchTime=document.getElementById('tvWatchTimeInput').value.trim()||'0:00';
+if(!url||!title) return showPopup("Fill YouTube Link and Title.");
+if(!getYoutubeId(url)) return showPopup("That YouTube link is not correct. Paste full YouTube link.");
+const payload={id:1,youtube_url:url,title:title,author:author,watch_time:watchTime,views:0,video_date:new Date().toISOString(),updated_at:new Date().toISOString()};
+const {error}=await supabaseClient.from('tv_show').upsert(payload);
+if(error) return showPopup(error.message);
+tvCache=payload; tvPlaying=false;
+showPopup("TV Video saved! It will show for all users now.");
+loadTVIntoAdmin();
+}
+async function clearTVShow(){
+if(!confirm("Delete TV video?")) return;
+await supabaseClient.from('tv_show').update({youtube_url:'',title:'No video yet',views:0}).eq('id',1);
+tvCache=null; tvPlaying=false;
+showPopup("TV Video deleted.");
+loadTVIntoAdmin();
+}
+function startTVCountdown(){
+if(tvCountdownTimer) clearInterval(tvCountdownTimer);
+function tick(){
+const now=new Date();
+const target=new Date(now);
+let diff=(6 - now.getDay() + 7) % 7;
+if(diff===0 && (now.getHours()>18 || (now.getHours()===18 && now.getMinutes()>=0))) diff=7;
+target.setDate(now.getDate()+diff);
+target.setHours(18,0,0,0);
+let ms=target - now;
+if(ms<0) ms=0;
+const d=Math.floor(ms/(1000*60*60*24));
+const h=Math.floor((ms%(1000*60*60*24))/(1000*60*60));
+const m=Math.floor((ms%(1000*60*60))/(1000*60));
+const s=Math.floor((ms%(1000*60))/1000);
+const el=document.getElementById('tvCountdown');
+if(el) el.textContent=String(d).padStart(2,'0')+' Days : '+String(h).padStart(2,'0')+' Hrs : '+String(m).padStart(2,'0')+' Min : '+String(s).padStart(2,'0')+' Sec';
+}
+tick();
+tvCountdownTimer=setInterval(tick,1000);
+}
 async function getSiteAd(){
 if(siteAdCache) return siteAdCache;
 try{
@@ -437,12 +582,12 @@ if(prevImg && ad.image){ prevImg.src=ad.image; prevImg.style.display='block'; }
 if(document.getElementById('previewCaption')) document.getElementById('previewCaption').textContent=ad.caption||'No ad saved yet';
 if(document.getElementById('previewBtn')) document.getElementById('previewBtn').textContent=ad.btn_text||ad.btnText||'Button';
 }
-async function saveSiteAd(){
+  async function saveSiteAd(){
 const ad={id:1,image:document.getElementById('adImageUrl').value.trim(),caption:document.getElementById('adCaption').value.trim(),btn_text:document.getElementById('adButtonText').value.trim()||'Learn More',btn_link:document.getElementById('adButtonLink').value.trim(),active:document.getElementById('adActive').checked,updated_at:new Date().toISOString()};
 if(!ad.image||!ad.caption||!ad.btn_link) return showPopup("Fill Image, Caption and Button Link");
 const {error}=await supabaseClient.from('site_ads').upsert(ad);
 if(error){ localStorage.setItem('siteAd',JSON.stringify(ad)); }
-siteAdCache=ad; loadAdIntoAdmin(); showPopup("Ad saved! E go show for Short Stories now.");
+siteAdCache=ad; loadAdIntoAdmin(); showPopup("Ad saved! It will show for Short Stories now.");
 }
 async function clearSiteAd(){
 if(!confirm("Delete this ad?")) return;
@@ -470,7 +615,7 @@ document.getElementById('adStatus').textContent="Timer running — wait 10 secs"
 clearInterval(adTimer);
 adTimer=setInterval(()=>{
 secs--; document.getElementById('adPopupTimer').textContent=Math.max(secs,0); document.getElementById('timerText').textContent=Math.max(secs,0);
-if(secs<=0){ clearInterval(adTimer); document.getElementById('adPopupX').classList.remove('hidden'); document.getElementById('adPopupContinue').classList.remove('hidden'); document.getElementById('adStatus').textContent="You fit close now with ×"; }
+if(secs<=0){ clearInterval(adTimer); document.getElementById('adPopupX').classList.remove('hidden'); document.getElementById('adPopupContinue').classList.remove('hidden'); document.getElementById('adStatus').textContent="You can close now with ×"; }
 },1000);
 }
 function closeAdPopup(){
@@ -519,9 +664,11 @@ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 document.getElementById(id).classList.add('active');
 document.getElementById('navHome').classList.toggle('active', id==='homePage');
 document.getElementById('navPost').classList.toggle('active', id==='postPage');
+document.getElementById('navTV').classList.toggle('active', id==='tvShowPage');
 document.getElementById('navProfile').classList.toggle('active', id==='profilePage'||id==='adminPage'||id==='subscribePage'||id==='myStoriesPage');
 updateSearchVisibility(id);
 window.scrollTo(0,0);
+if(id==='tvShowPage') loadTVShow();
 }
 function setTab(t){
 currentTab=t;
@@ -542,12 +689,15 @@ document.getElementById('adminTabPendingStories').classList.toggle('active', t==
 document.getElementById('adminTabActivePremium').classList.toggle('active', t==='activePremium');
 document.getElementById('adminTabPendingPremium').classList.toggle('active', t==='pendingPremium');
 document.getElementById('adminTabAd').classList.toggle('active', t==='ad');
+document.getElementById('adminTabTV').classList.toggle('active', t==='tv');
 document.getElementById('adminSectionManage').classList.toggle('hidden', t!=='manage');
 document.getElementById('adminSectionPendingStories').classList.toggle('hidden', t!=='pendingStories');
 document.getElementById('adminSectionActivePremium').classList.toggle('hidden', t!=='activePremium');
 document.getElementById('adminSectionPendingPremium').classList.toggle('hidden', t!=='pendingPremium');
 document.getElementById('adminSectionAd').classList.toggle('hidden', t!=='ad');
+document.getElementById('adminSectionTV').classList.toggle('hidden', t!=='tv');
 if(t==='ad') loadAdIntoAdmin();
+if(t==='tv') loadTVIntoAdmin();
 }
 function updateAdminTabCounts(manageCount, pendingStoriesCount, activePremiumCount, pendingPremiumCount){
 document.getElementById('adminTabManage').textContent=`Manage Stories (${fmt(manageCount)})`;
@@ -585,8 +735,8 @@ showPopup("Account created! Please tap Log In again."); return;
 }
 if(login.error) { showPopup(login.error.message); return; }
 } finally { btn.textContent=oldText; btn.disabled=false; }
-}
-async function afterLogin(){
+  }
+  async function afterLogin(){
 document.getElementById('authPage').classList.remove('active');
 document.getElementById('bottomNav').classList.remove('hidden');
 document.getElementById('profileEmail').textContent=currentUser.email;
@@ -601,7 +751,7 @@ async function loadMyReads(){
 const {data}=await supabaseClient.from('story_reads').select('story_id').eq('user_id',currentUser.id);
 myReads=new Set((data||[]).map(r=>r.story_id));
 }
-  async function loadMyStories(){
+async function loadMyStories(){
 if(!currentUser) return;
 const {data:mine, error}=await supabaseClient.from('stories').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false});
 if(error) return showPopup(error.message);
@@ -800,6 +950,7 @@ document.getElementById('activeSubsList').innerHTML=asHtml;
 updateAdminTabCounts(published.length, pending.length, activeSubs.length, pendingSubs.length);
 setAdminTab(currentAdminTab);
 if(currentAdminTab==='ad') loadAdIntoAdmin();
+if(currentAdminTab==='tv') loadTVIntoAdmin();
 }
 async function approveSubscription(id){
 if(!confirm("Approve this Premium Subscription for 30 days?")) return;
