@@ -106,6 +106,13 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 .center-box{background:#0d0d0d;border:2px solid #0a6cff;border-radius:18px;padding:22px;width:100%;max-width:380px;text-align:center}
 .center-box h3{font-size:18px;margin-bottom:12px}
 .center-box p{color:#ddd;font-size:14px;line-height:1.6;margin-bottom:18px}
+.welcome-overlay{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:250;display:flex;align-items:center;justify-content:center;padding:20px}
+.welcome-box{width:100%;max-width:400px;max-height:82vh;background:#0d0d0d;border:2px solid #0a6cff;border-radius:18px;box-shadow:0 12px 36px rgba(10,108,255,.25);display:flex;flex-direction:column;overflow:hidden}
+.welcome-box h2{padding:20px 20px 12px;text-align:center;font-size:20px;line-height:1.35;color:#fff}
+.welcome-copy{overflow-y:auto;overscroll-behavior:contain;padding:0 20px 8px;scrollbar-color:#0a6cff #111}
+.welcome-copy p{color:#ddd;font-size:14px;line-height:1.65;margin-bottom:14px}
+.welcome-copy b{color:#3b9dff}
+.welcome-actions{padding:12px 20px 18px;background:#0d0d0d}
 .status-badge{display:inline-block;font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;margin-left:6px}
 .status-pending{background:#3a2f0f;color:#ffb800;border:1px solid #ffb800}
 .status-published{background:#0f3a1f;color:#7dff9a;border:1px solid #0f3a1f}
@@ -130,6 +137,21 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <p>This is a Premium Story. Get Premium Subscription ₦200/month to unlock it and read without ads.</p>
 <button class="btn-gold" onclick="closePremiumLockPopup();showPage('profilePage');loadProfile()">Get Premium Subscription</button>
 <button class="btn btn-outline" style="margin-top:10px" onclick="closePremiumLockPopup()">Cancel</button>
+</div>
+</div>
+<div id="welcomePopup" class="welcome-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+<div class="welcome-box">
+<h2 id="welcomeTitle">Welcome to Offer Lab Entertainment!</h2>
+<div class="welcome-copy">
+<p>New short stories and premium are added everyday.</p>
+<p>😎 <b>Common users</b> watch ads to read stories and cannot access premium stories.</p>
+<p>👑 <b>Premium users</b> skip ads automatically and can access premium stories everyday.</p>
+<p>📺 Watch new videos posted every Saturday, you can add your own.</p>
+<p>🌐 Advertise your business or website with us by contacting the Founder.</p>
+</div>
+<div class="welcome-actions">
+<button class="btn" type="button" onclick="closeWelcomePopup()">Continue to Stories</button>
+</div>
 </div>
 </div>
 <div id="adPopupOverlay" class="ad-popup-overlay hidden">
@@ -362,6 +384,7 @@ const VERIFIED_BADGE_URL = "https://i.postimg.cc/qBz53xnP/IMG-20250615-144026-28
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let currentUser=null, currentTab='short', currentAdminTab='manage', currentStory=null, myReads=new Set(), adTimer=null, adSecondsLeft=10, adStartedAt=0, adCompleted=false, editingId=null, popupTimer=null, searchQuery='', currentSort='highest', adminVisibleCount=5, activeSubsVisibleCount=5;
 let isPremiumUser=false, premiumExpiresAt=null, hasPendingSub=false;
+let welcomePopupShown=false;
 let siteAdCache=null;
 let tvCache=null, tvPlaying=false, tvCountdownTimer=null;
 function fmt(n){ return Number(n||0).toLocaleString('en-US'); }
@@ -376,6 +399,7 @@ popupTimer=setTimeout(()=>el.classList.remove('show'),3500);
 }
 function showPremiumLockPopup(){ document.getElementById('premiumLockPopup').classList.remove('hidden'); }
 function closePremiumLockPopup(){ document.getElementById('premiumLockPopup').classList.add('hidden'); }
+function closeWelcomePopup(){ document.getElementById('welcomePopup').classList.add('hidden'); }
 function copyAccountNumber(){
 if(navigator.clipboard) navigator.clipboard.writeText('8073331876').then(()=>showPopup("Account number copied!"));
 else showPopup("Account Number: 8073331876");
@@ -662,6 +686,10 @@ document.getElementById('tabsBar').classList.remove('with-search');
 function showPage(id){
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 document.getElementById(id).classList.add('active');
+if(id==='homePage' && currentUser && !welcomePopupShown){
+welcomePopupShown=true;
+document.getElementById('welcomePopup').classList.remove('hidden');
+}
 document.getElementById('navHome').classList.toggle('active', id==='homePage');
 document.getElementById('navPost').classList.toggle('active', id==='postPage');
 document.getElementById('navTV').classList.toggle('active', id==='tvShowPage');
