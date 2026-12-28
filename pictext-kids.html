@@ -105,6 +105,11 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 .footer span,.footer a{color:#3b9dff;font-weight:700;display:block;margin-top:6px;font-size:12px}
 .footer-policy-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:8px}
 .footer-policy-links a{display:inline-block;margin:0}
+.policy-content h3,.page h3{margin:18px 0 8px}
+.policy-content p,.page p{line-height:1.7}
+.policy-content p{margin-bottom:12px}
+.contact-btn{display:flex!important;width:100%;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:12px;background:#0a6cff;color:#fff!important;font-weight:800;font-size:14px;margin-top:10px;text-decoration:none!important;box-shadow:none}
+.contact-btn.whatsapp{background:#25d366;color:#fff!important}
 .popup{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-20px);width:calc(100% - 32px);max-width:448px;background:#0a6cff;color:#fff;padding:14px 16px;border-radius:14px;font-size:14px;font-weight:600;text-align:center;z-index:100;box-shadow:0 10px 30px rgba(10,108,255,.45);opacity:0;pointer-events:none;transition:.25s;border:1px solid #0a6cff}
 .popup.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .center-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
@@ -184,7 +189,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 </div>
 <button class="btn" onclick="handleLogin()">Log In</button>
 </div>
-<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a></div></div>
+<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><span>•</span><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a><span>•</span><a href="#contact" onclick="showPage('contactPage');return false">Contact</a></div></div>
 </div>
 <div id="homePage" class="page">
 <div id="searchBar" class="search-bar hidden">
@@ -204,7 +209,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 </select>
 </div>
 <div id="feed"></div>
-<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a></div></div>
+<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><span>•</span><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a><span>•</span><a href="#contact" onclick="showPage('contactPage');return false">Contact</a></div></div>
 </div>
 <div id="storyPage" class="page">
 <button class="btn-outline" style="padding:10px 14px;border-radius:10px;margin-bottom:12px" onclick="showPage('homePage')">← Back</button>
@@ -221,7 +226,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <button class="btn" id="markBtn" onclick="toggleRead()">Mark as Read</button>
 <p style="text-align:center;color:#888;font-size:12px;margin-top:10px">Re-opening will show ad again.</p>
 </div>
-<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a></div></div>
+<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><span>•</span><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a><span>•</span><a href="#contact" onclick="showPage('contactPage');return false">Contact</a></div></div>
 </div>
 <div id="postPage" class="page">
 <h2 style="margin-bottom:6px">➕ Post a Story</h2>
@@ -231,7 +236,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <label>Cover Image Link (optional)</label><input id="pImage" placeholder="https://.../image.jpg">
 <label>Story</label><textarea id="pContent" placeholder="Write your story here..." style="min-height:260px"></textarea>
 <button class="btn" id="postSubmitBtn" onclick="submitUserStory()">Submit Story</button>
-<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a></div></div>
+<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><span>•</span><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a><span>•</span><a href="#contact" onclick="showPage('contactPage');return false">Contact</a></div></div>
 </div>
 <div id="subscribePage" class="page">
 <button class="btn-outline" style="padding:10px 14px;border-radius:10px;margin-bottom:12px" onclick="showPage('profilePage')">← Back</button>
@@ -252,7 +257,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <label>Receipt Screenshot</label><input id="subReceipt" type="file" accept="image/*" class="file-input">
 <button class="btn-gold" id="subSubmitBtn" onclick="submitSubscription()">Submit For Approval</button>
 <p style="font-size:12px;color:#888;margin-top:10px;text-align:center">Admin will activate within a few hours after checking.</p>
-<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a></div></div>
+<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><span>•</span><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a><span>•</span><a href="#contact" onclick="showPage('contactPage');return false">Contact</a></div></div>
 </div>
 <div id="profilePage" class="page">
 <div class="profile-row">
@@ -268,7 +273,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 </div>
 <button class="btn hidden" id="adminBtn" onclick="showPage('adminPage');loadAdmin()">Open Admin Panel</button>
 <button class="btn btn-outline" style="margin-top:10px" onclick="logout()">Logout</button>
-<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a></div></div>
+<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><span>•</span><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a><span>•</span><a href="#contact" onclick="showPage('contactPage');return false">Contact</a></div></div>
 </div>
 <div id="myStoriesPage" class="page">
 <button class="btn-outline" style="padding:10px 14px;border-radius:10px;margin-bottom:12px" onclick="showPage('profilePage')">← Back to Profile</button>
@@ -279,7 +284,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <h3 style="margin:22px 0 10px">Pending <span id="myPendingCount" style="color:#ffb800;font-size:14px"></span></h3>
 <p style="color:#888;font-size:12px;margin-bottom:10px">Waiting for admin approval. You cannot delete pending stories.</p>
 <div id="myPendingList"></div>
-<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a></div></div>
+<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><span>•</span><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a><span>•</span><a href="#contact" onclick="showPage('contactPage');return false">Contact</a></div></div>
 </div>
 <div id="adminPage" class="page">
 <h2 style="margin-bottom:12px">Admin Panel</h2>
@@ -338,9 +343,9 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <p style="font-size:13px;font-weight:700;margin-top:16px">Preview:</p>
 <div class="card" style="margin:10px 0 0"><div class="card-img-wrap" style="height:180px"><img id="previewImg" class="card-main" src="" style="display:none"></div><div class="card-body"><p id="previewCaption" style="font-size:14px;color:#ddd">No ad saved yet</p><button id="previewBtn" class="btn" style="margin-top:10px">Button</button></div></div>
 </div>
-<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a></div></div>
+<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><span>•</span><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a><span>•</span><a href="#contact" onclick="showPage('contactPage');return false">Contact</a></div></div>
 </div>
-<div id="privacyPage" class="page">
+<div id="privacyPage" class="page policy-content">
 <button class="btn-outline" style="padding:10px 14px;border-radius:10px;margin-bottom:12px" onclick="showPage(previousPage)">← Back</button>
 <h2 style="margin-bottom:6px">Privacy Policy</h2>
 <p style="color:#888;font-size:13px;margin-bottom:16px">Effective Date: December 28, 2026</p>
@@ -363,9 +368,10 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <h3>9. Changes to This Policy</h3>
 <p>We may update this policy when the service or its data practices change. The effective date above will be updated when this policy is revised.</p>
 <h3>10. Contact</h3>
-<p>Email: <a href="mailto:obukohwoleonard@gmail.com">obukohwoleonard@gmail.com</a><br>WhatsApp: <a href="https://wa.me/2349012799868" target="_blank" rel="noopener">https://wa.me/2349012799868</a></p>
+<a class="contact-btn" href="mailto:obukohwoleonard@gmail.com">📧 obukohwoleonard@gmail.com</a>
+<a class="contact-btn whatsapp" href="https://wa.me/2349012799868" target="_blank" rel="noopener">💬 WhatsApp</a>
 </div>
-<div id="termsPage" class="page">
+<div id="termsPage" class="page policy-content">
 <button class="btn-outline" style="padding:10px 14px;border-radius:10px;margin-bottom:12px" onclick="showPage(previousPage)">← Back</button>
 <h2 style="margin-bottom:6px">Terms and Conditions</h2>
 <p style="color:#888;font-size:13px;margin-bottom:16px">Effective Date: December 28, 2026</p>
@@ -394,7 +400,15 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <h3>12. Changes</h3>
 <p>We may update these terms as the service changes. Continued use after an update means you accept the revised terms.</p>
 <h3>13. Contact</h3>
-<p>Email: <a href="mailto:obukohwoleonard@gmail.com">obukohwoleonard@gmail.com</a><br>WhatsApp: <a href="https://wa.me/2349012799868" target="_blank" rel="noopener">https://wa.me/2349012799868</a></p>
+<a class="contact-btn" href="mailto:obukohwoleonard@gmail.com">📧 obukohwoleonard@gmail.com</a>
+<a class="contact-btn whatsapp" href="https://wa.me/2349012799868" target="_blank" rel="noopener">💬 WhatsApp</a>
+</div>
+<div id="contactPage" class="page">
+<button class="btn-outline" style="padding:10px 14px;border-radius:10px;margin-bottom:12px" onclick="showPage(previousPage)">← Back</button>
+<h2 style="margin-bottom:6px">Contact Pictext Kids</h2>
+<p style="color:#888;font-size:13px;margin-bottom:16px">Choose how you would like to contact us.</p>
+<a class="contact-btn" href="mailto:obukohwoleonard@gmail.com">📧 obukohwoleonard@gmail.com</a>
+<a class="contact-btn whatsapp" href="https://wa.me/2349012799868" target="_blank" rel="noopener">💬 WhatsApp</a>
 </div>
 <div class="bottom hidden" id="bottomNav">
 <button id="navHome" class="active" onclick="showPage('homePage')"><span>🏠</span>Home</button>
@@ -607,7 +621,7 @@ document.getElementById('tabsBar').classList.remove('with-search');
 }
 }
 function showPage(id){
-if(id!=='privacyPage' && id!=='termsPage') previousPage=id;
+if(id!=='privacyPage' && id!=='termsPage' && id!=='contactPage') previousPage=id;
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 document.getElementById(id).classList.add('active');
 if(id==='homePage' && currentUser && !welcomePopupShown){
