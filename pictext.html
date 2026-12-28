@@ -131,7 +131,9 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 .ad-popup-box{background:#0d0d0d;border:2px solid #0a6cff;border-radius:18px;overflow:hidden;width:100%;max-width:380px;position:relative}
 .ad-popup-box img{width:100%;max-height:220px;object-fit:cover;display:block;background:#000}
 .ad-popup-close{position:absolute;top:10px;right:10px;background:#000;color:#fff;border:1px solid #fff;width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1;z-index:2}
-.ad-popup-timer{font-size:12px;color:#888;margin-top:10px}
+.ad-popup-countdown{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 54px 12px 16px;background:#0a6cff;color:#fff;text-align:center}
+.ad-popup-countdown-label{font-size:12px;font-weight:800;letter-spacing:1px}
+.ad-popup-countdown strong{font-size:32px;line-height:1;font-weight:900;min-width:52px}
 </style>
 </head>
 <body>
@@ -163,11 +165,11 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <div id="adPopupOverlay" class="ad-popup-overlay hidden">
 <div class="ad-popup-box">
 <button id="adPopupX" class="ad-popup-close hidden" onclick="closeAdPopup()">×</button>
+<div class="ad-popup-countdown"><span class="ad-popup-countdown-label">STORY UNLOCKS IN</span><strong><span id="adPopupTimer">10</span>s</strong></div>
 <img id="adPopupImg" src="" alt="Ad">
 <div style="padding:16px;text-align:center">
 <p id="adPopupCaption" style="color:#ddd;font-size:14px;line-height:1.6;margin-bottom:14px"></p>
 <a id="adPopupBtn" href="#" target="_blank" rel="noopener" style="display:block;background:#0a6cff;color:#fff;text-decoration:none;padding:13px;border-radius:12px;font-weight:800;font-size:15px">Learn More</a>
-<p class="ad-popup-timer">Ad • Please wait <span id="adPopupTimer">10</span>s</p>
 <button id="adPopupContinue" class="btn hidden" style="margin-top:12px" onclick="closeAdPopup()">Continue to Story →</button>
 </div>
 </div>
