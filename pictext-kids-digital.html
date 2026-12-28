@@ -371,7 +371,8 @@ function showPremiumLockPopup(){ document.getElementById('premiumLockPopup').cla
 function closePremiumLockPopup(){ document.getElementById('premiumLockPopup').classList.add('hidden'); }
 function closeWelcomePopup(){ document.getElementById('welcomePopup').classList.add('hidden'); }
 function copyAccountNumber(){
-showPopup("Copying is disabled on this site.");
+if(navigator.clipboard) navigator.clipboard.writeText('8073331876').then(()=>showPopup("Account number copied!"));
+else showPopup("Account Number: 8073331876");
 }
 async function refreshPremiumStatus(){
 isPremiumUser=false; premiumExpiresAt=null; hasPendingSub=false;
