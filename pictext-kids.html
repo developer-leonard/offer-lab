@@ -103,6 +103,8 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 .eye-btn{position:absolute;right:10px;top:13px;background:none;color:#888;font-size:18px;padding:0}
 .footer{text-align:center;color:#666;font-size:12px;padding:18px 0 8px;margin-top:10px}
 .footer span,.footer a{color:#3b9dff;font-weight:700;display:block;margin-top:6px;font-size:12px}
+.footer-policy-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:8px}
+.footer-policy-links a{display:inline-block;margin:0}
 .popup{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-20px);width:calc(100% - 32px);max-width:448px;background:#0a6cff;color:#fff;padding:14px 16px;border-radius:14px;font-size:14px;font-weight:600;text-align:center;z-index:100;box-shadow:0 10px 30px rgba(10,108,255,.45);opacity:0;pointer-events:none;transition:.25s;border:1px solid #0a6cff}
 .popup.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .center-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
@@ -182,7 +184,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 </div>
 <button class="btn" onclick="handleLogin()">Log In</button>
 </div>
-<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a></div>
+<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a></div></div>
 </div>
 <div id="homePage" class="page">
 <div id="searchBar" class="search-bar hidden">
@@ -202,6 +204,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 </select>
 </div>
 <div id="feed"></div>
+<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a></div></div>
 </div>
 <div id="storyPage" class="page">
 <button class="btn-outline" style="padding:10px 14px;border-radius:10px;margin-bottom:12px" onclick="showPage('homePage')">← Back</button>
@@ -218,6 +221,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <button class="btn" id="markBtn" onclick="toggleRead()">Mark as Read</button>
 <p style="text-align:center;color:#888;font-size:12px;margin-top:10px">Re-opening will show ad again.</p>
 </div>
+<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a></div></div>
 </div>
 <div id="postPage" class="page">
 <h2 style="margin-bottom:6px">➕ Post a Story</h2>
@@ -227,7 +231,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <label>Cover Image Link (optional)</label><input id="pImage" placeholder="https://.../image.jpg">
 <label>Story</label><textarea id="pContent" placeholder="Write your story here..." style="min-height:260px"></textarea>
 <button class="btn" id="postSubmitBtn" onclick="submitUserStory()">Submit Story</button>
-<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a></div>
+<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a></div></div>
 </div>
 <div id="subscribePage" class="page">
 <button class="btn-outline" style="padding:10px 14px;border-radius:10px;margin-bottom:12px" onclick="showPage('profilePage')">← Back</button>
@@ -248,7 +252,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <label>Receipt Screenshot</label><input id="subReceipt" type="file" accept="image/*" class="file-input">
 <button class="btn-gold" id="subSubmitBtn" onclick="submitSubscription()">Submit For Approval</button>
 <p style="font-size:12px;color:#888;margin-top:10px;text-align:center">Admin will activate within a few hours after checking.</p>
-<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a></div>
+<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a></div></div>
 </div>
 <div id="profilePage" class="page">
 <div class="profile-row">
@@ -264,7 +268,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 </div>
 <button class="btn hidden" id="adminBtn" onclick="showPage('adminPage');loadAdmin()">Open Admin Panel</button>
 <button class="btn btn-outline" style="margin-top:10px" onclick="logout()">Logout</button>
-<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a></div>
+<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a></div></div>
 </div>
 <div id="myStoriesPage" class="page">
 <button class="btn-outline" style="padding:10px 14px;border-radius:10px;margin-bottom:12px" onclick="showPage('profilePage')">← Back to Profile</button>
@@ -275,7 +279,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <h3 style="margin:22px 0 10px">Pending <span id="myPendingCount" style="color:#ffb800;font-size:14px"></span></h3>
 <p style="color:#888;font-size:12px;margin-bottom:10px">Waiting for admin approval. You cannot delete pending stories.</p>
 <div id="myPendingList"></div>
-<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a></div>
+<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a></div></div>
 </div>
 <div id="adminPage" class="page">
 <h2 style="margin-bottom:12px">Admin Panel</h2>
@@ -334,6 +338,63 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <p style="font-size:13px;font-weight:700;margin-top:16px">Preview:</p>
 <div class="card" style="margin:10px 0 0"><div class="card-img-wrap" style="height:180px"><img id="previewImg" class="card-main" src="" style="display:none"></div><div class="card-body"><p id="previewCaption" style="font-size:14px;color:#ddd">No ad saved yet</p><button id="previewBtn" class="btn" style="margin-top:10px">Button</button></div></div>
 </div>
+<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a></div></div>
+</div>
+<div id="privacyPage" class="page">
+<button class="btn-outline" style="padding:10px 14px;border-radius:10px;margin-bottom:12px" onclick="showPage(previousPage)">← Back</button>
+<h2 style="margin-bottom:6px">Privacy Policy</h2>
+<p style="color:#888;font-size:13px;margin-bottom:16px">Effective Date: December 28, 2026</p>
+<h3>1. Information We Collect</h3>
+<p>We may collect your email address and account information; subscription and transaction details; receipt screenshots; account name, sender account details, and transaction reference you provide; stories you submit; story read history; and advertising interactions.</p>
+<h3>2. How We Use Information</h3>
+<p>We use information to create and manage accounts, review and publish stories, verify subscriptions, record reading and advertising activity, communicate with users, and operate, secure, and improve Pictext Kids.</p>
+<h3>3. Payment and Receipt Information</h3>
+<p>Receipt screenshots and payment details are used to verify payments and manage subscriptions. Please do not include unrelated sensitive information in an uploaded receipt. Approved receipts may be deleted after verification.</p>
+<h3>4. Service Providers and External Links</h3>
+<p>Pictext Kids uses Supabase for authentication, database, and file storage; external image-hosting services; WhatsApp for communication; and links to advertisers or other third parties. Those services may handle information under their own privacy policies.</p>
+<h3>5. Stories and User Content</h3>
+<p>Submitted stories may be reviewed, edited for moderation, approved, rejected, published, or removed by administrators. By submitting content, you confirm that you have the rights needed to submit it.</p>
+<h3>6. Security and Retention</h3>
+<p>We use reasonable measures to protect information, but no online service can guarantee complete security. We retain account, story, read, and subscription records for as long as reasonably needed to operate the service, meet operational needs, and handle disputes.</p>
+<h3>7. Children and Parent or Guardian Oversight</h3>
+<p>Pictext Kids is intended for a family-friendly audience. Parents or guardians should supervise children’s use of the service and any account or story submissions made on their behalf.</p>
+<h3>8. Your Requests</h3>
+<p>You may contact us to ask about your information, request account or content removal, or raise a privacy concern. Some records may need to be retained where reasonably necessary for security, subscription, or dispute records.</p>
+<h3>9. Changes to This Policy</h3>
+<p>We may update this policy when the service or its data practices change. The effective date above will be updated when this policy is revised.</p>
+<h3>10. Contact</h3>
+<p>Email: <a href="mailto:obukohwoleonard@gmail.com">obukohwoleonard@gmail.com</a><br>WhatsApp: <a href="https://wa.me/2349012799868" target="_blank" rel="noopener">https://wa.me/2349012799868</a></p>
+</div>
+<div id="termsPage" class="page">
+<button class="btn-outline" style="padding:10px 14px;border-radius:10px;margin-bottom:12px" onclick="showPage(previousPage)">← Back</button>
+<h2 style="margin-bottom:6px">Terms and Conditions</h2>
+<p style="color:#888;font-size:13px;margin-bottom:16px">Effective Date: December 28, 2026</p>
+<h3>1. Acceptance</h3>
+<p>By creating an account or using Pictext Kids, you agree to these Terms and Conditions.</p>
+<h3>2. Accounts</h3>
+<p>Provide accurate account information and keep your sign-in details secure. You are responsible for activity on your account. We may restrict accounts involved in fraud, abuse, or violations of these terms.</p>
+<h3>3. Story Submissions</h3>
+<p>Stories are subject to administrator review; submission does not guarantee publication. Do not submit content that is unlawful, abusive, threatening, hateful, explicit, misleading, invasive of another person’s privacy, or infringing another person’s rights. You confirm that you have permission to submit the content and any associated images.</p>
+<h3>4. User Content and Copying</h3>
+<p>Authors retain rights they hold in their submitted work. By submitting a story, you allow Pictext Kids to review, display, and distribute it within the service if approved. Do not copy, republish, or redistribute stories or images from Pictext Kids without permission from the relevant rights holder.</p>
+<h3>5. Free Access and Advertisements</h3>
+<p>Some free stories may require viewing an advertisement before access. Premium stories are available to active premium subscribers.</p>
+<h3>6. Premium Subscriptions and Payment</h3>
+<p>Premium access costs ₦200 for 30 days and includes ad-free reading and access to premium stories while the subscription is active. Payment must be verified before access is activated. Submit accurate payment information and a genuine receipt; false or altered payment evidence may result in rejection or account restriction.</p>
+<h3>7. Approvals and Refund Requests</h3>
+<p>Subscription and story submissions require administrator review and are not approved automatically. Once premium access has been activated, subscription fees are generally non-refundable. Contact us promptly about an incorrect charge or payment verification issue.</p>
+<h3>8. Third-Party Services</h3>
+<p>Advertisements and links may take you to third-party services. Pictext Kids does not control and is not responsible for third-party content, products, privacy practices, or availability.</p>
+<h3>9. Prohibited Conduct</h3>
+<p>Do not access accounts without permission, bypass premium controls, manipulate read or advertising records, upload malicious files or links, interfere with the service, or scrape and redistribute app content.</p>
+<h3>10. Content Removal and Termination</h3>
+<p>We may remove content or restrict access where reasonably necessary to enforce these terms, protect users, address abuse, or comply with applicable requirements.</p>
+<h3>11. Availability and Disclaimer</h3>
+<p>Pictext Kids is provided for entertainment and educational use. We work to keep it available but do not guarantee uninterrupted access or that all content will be suitable for every user.</p>
+<h3>12. Changes</h3>
+<p>We may update these terms as the service changes. Continued use after an update means you accept the revised terms.</p>
+<h3>13. Contact</h3>
+<p>Email: <a href="mailto:obukohwoleonard@gmail.com">obukohwoleonard@gmail.com</a><br>WhatsApp: <a href="https://wa.me/2349012799868" target="_blank" rel="noopener">https://wa.me/2349012799868</a></p>
 </div>
 <div class="bottom hidden" id="bottomNav">
 <button id="navHome" class="active" onclick="showPage('homePage')"><span>🏠</span>Home</button>
@@ -347,6 +408,7 @@ const ADMIN_EMAIL = "obukohwoleonard@gmail.com";
 const VERIFIED_BADGE_URL = "https://i.postimg.cc/qBz53xnP/IMG-20250615-144026-286.jpg";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let currentUser=null, currentTab='short', currentAdminTab='manage', currentStory=null, myReads=new Set(), adTimer=null, adSecondsLeft=10, adStartedAt=0, adCompleted=false, editingId=null, popupTimer=null, searchQuery='', currentSort='newest', adminVisibleCount=5, activeSubsVisibleCount=5;
+let previousPage='authPage';
 let isPremiumUser=false, premiumExpiresAt=null, hasPendingSub=false;
 let welcomePopupShown=false;
 let siteAdCache=null;
@@ -545,6 +607,7 @@ document.getElementById('tabsBar').classList.remove('with-search');
 }
 }
 function showPage(id){
+if(id!=='privacyPage' && id!=='termsPage') previousPage=id;
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 document.getElementById(id).classList.add('active');
 if(id==='homePage' && currentUser && !welcomePopupShown){
