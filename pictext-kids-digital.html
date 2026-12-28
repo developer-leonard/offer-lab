@@ -2,7 +2,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pictext Kids Digital</title>
+<title>Pictext Kids</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
@@ -138,7 +138,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 </div>
 <div id="welcomePopup" class="welcome-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
 <div class="welcome-box">
-<h2 id="welcomeTitle">Welcome to Pictext Kids Digital!</h2>
+<h2 id="welcomeTitle">Welcome to Pictext Kids!</h2>
 <div class="welcome-copy">
 <p>New short stories and premium stories are added everyday.</p>
 <p>😎 <b>Common users</b> watch ads to read stories and cannot access premium stories.</p>
@@ -166,7 +166,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <header>
 <div style="display:flex;align-items:center;gap:10px">
 <img class="logo" src="https://i.postimg.cc/MH1M0BYJ/IMG-20261228-195521-221.jpg">
-<div class="logo-text">PICTEXT <span>KIDS DIGITAL</span></div>
+<div class="logo-text">PICTEXT <span>KIDS</span></div>
 </div>
 <button class="search-icon-btn hidden" id="searchBtn" onclick="toggleSearch()">🔍</button>
 </header>
@@ -182,7 +182,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 </div>
 <button class="btn" onclick="handleLogin()">Log In</button>
 </div>
-<div class="footer">© 2026 Pictext Kids Digital.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a></div>
+<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a></div>
 </div>
 <div id="homePage" class="page">
 <div id="searchBar" class="search-bar hidden">
@@ -227,7 +227,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <label>Cover Image Link (optional)</label><input id="pImage" placeholder="https://.../image.jpg">
 <label>Story</label><textarea id="pContent" placeholder="Write your story here..." style="min-height:260px"></textarea>
 <button class="btn" id="postSubmitBtn" onclick="submitUserStory()">Submit Story</button>
-<div class="footer">© 2026 Pictext Kids Digital.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a></div>
+<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a></div>
 </div>
 <div id="subscribePage" class="page">
 <button class="btn-outline" style="padding:10px 14px;border-radius:10px;margin-bottom:12px" onclick="showPage('profilePage')">← Back</button>
@@ -248,7 +248,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <label>Receipt Screenshot</label><input id="subReceipt" type="file" accept="image/*" class="file-input">
 <button class="btn-gold" id="subSubmitBtn" onclick="submitSubscription()">Submit For Approval</button>
 <p style="font-size:12px;color:#888;margin-top:10px;text-align:center">Admin will activate within a few hours after checking.</p>
-<div class="footer">© 2026 Pictext Kids Digital.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a></div>
+<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a></div>
 </div>
 <div id="profilePage" class="page">
 <div class="profile-row">
@@ -264,7 +264,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 </div>
 <button class="btn hidden" id="adminBtn" onclick="showPage('adminPage');loadAdmin()">Open Admin Panel</button>
 <button class="btn btn-outline" style="margin-top:10px" onclick="logout()">Logout</button>
-<div class="footer">© 2026 Pictext Kids Digital.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a></div>
+<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a></div>
 </div>
 <div id="myStoriesPage" class="page">
 <button class="btn-outline" style="padding:10px 14px;border-radius:10px;margin-bottom:12px" onclick="showPage('profilePage')">← Back to Profile</button>
@@ -275,7 +275,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <h3 style="margin:22px 0 10px">Pending <span id="myPendingCount" style="color:#ffb800;font-size:14px"></span></h3>
 <p style="color:#888;font-size:12px;margin-bottom:10px">Waiting for admin approval. You cannot delete pending stories.</p>
 <div id="myPendingList"></div>
-<div class="footer">© 2026 Pictext Kids Digital.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a></div>
+<div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a></div>
 </div>
 <div id="adminPage" class="page">
 <h2 style="margin-bottom:12px">Admin Panel</h2>
@@ -433,7 +433,7 @@ showPage('profilePage'); loadProfile();
 async function submitUserStory(){
 const title=document.getElementById('pTitle').value.trim();
 const author=document.getElementById('pAuthor').value.trim();
-const image=document.getElementById('pImage').value.trim()||'https://via.placeholder.com/800x400/0a0a0a/3b9dff?text=Pictext+Kids+Digital';
+const image=document.getElementById('pImage').value.trim()||'https://via.placeholder.com/800x400/0a0a0a/3b9dff?text=Pictext+Kids';
 const content=document.getElementById('pContent').value.trim();
 if(!title||!author||!content) return showPopup("Fill Story Title, Author Name and Story to submit.");
 const btn=document.getElementById('postSubmitBtn'); const old=btn.textContent; btn.textContent="Submitting..."; btn.disabled=true;
