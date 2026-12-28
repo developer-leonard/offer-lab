@@ -382,7 +382,7 @@ if(!box) return;
 if(isPremiumUser){
 const exp=new Date(premiumExpiresAt);
 const daysLeft=Math.ceil((exp - new Date())/(1000*60*60*24));
-box.innerHTML=`<div class="premium-banner"><div class="premium-banner-left"><b>⭐ PREMIUM USER ✅</b><span>No ads + Premium Stories unlocked • Expires: ${formatShortDate(premiumExpiresAt)} • ${fmt(daysLeft)} days remaining</span></div></div>`;
+box.innerHTML=`<div class="premium-banner"><div class="premium-banner-left"><b>👑 PREMIUM USER.</b><span>✓ No ads</span><span>✓ Premium Stories unlocked</span><span>• Expires: ${formatShortDate(premiumExpiresAt)}</span><span>• ${fmt(daysLeft)} days remaining</span></div></div>`;
 } else if(hasPendingSub){
 box.innerHTML=`<div class="premium-banner"><div class="premium-banner-left"><b>⏳ PREMIUM SUBSCRIPTION — WAITING FOR APPROVAL</b><span>We received your request. Admin will activate soon.</span></div></div>`;
 } else {
