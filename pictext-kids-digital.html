@@ -64,6 +64,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 .premium-banner-left{flex:1;min-width:0}
 .premium-banner-left b{font-size:14px;color:#ffb800;display:block}
 .premium-banner-left span{font-size:12px;color:#aaa;line-height:1.4;display:block;margin-top:2px}
+.premium-banner-left.subscription-copy b,.premium-banner-left.subscription-copy span{white-space:nowrap}
 .premium-banner-btn{width:100%;padding:10px 14px;border-radius:10px;background:#ffb800;color:#000;font-weight:800;font-size:13px;border:1px solid #ffb800;white-space:nowrap}
 .pay-box{background:#0d0d0d;border:1px solid #0a6cff;border-radius:14px;padding:14px;margin-bottom:16px}
 .pay-box b{font-size:14px;display:block;margin-bottom:8px}
@@ -385,7 +386,7 @@ box.innerHTML=`<div class="premium-banner"><div class="premium-banner-left"><b>�
 } else if(hasPendingSub){
 box.innerHTML=`<div class="premium-banner"><div class="premium-banner-left"><b>⏳ PREMIUM SUBSCRIPTION — WAITING FOR APPROVAL</b><span>We received your request. Admin will activate soon.</span></div></div>`;
 } else {
-box.innerHTML=`<div class="premium-banner"><div class="premium-banner-left"><b>⭐ PREMIUM SUBSCRIPTION</b><span>Read without ads + unlock Premium Stories — ₦200 / Month</span></div><button class="premium-banner-btn" onclick="showPage('subscribePage')">Subscribe Now</button></div>`;
+box.innerHTML=`<div class="premium-banner"><div class="premium-banner-left subscription-copy"><b>⭐ PREMIUM SUBSCRIPTION (₦200 / Month)</b><span>✓ No ads</span><span>✓ Unlock premium stories</span></div><button class="premium-banner-btn" onclick="showPage('subscribePage')">Subscribe Now</button></div>`;
 }
 }
 async function viewReceipt(path){
