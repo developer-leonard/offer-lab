@@ -14,7 +14,7 @@ a{color:#3b9dff;text-decoration:none}
 button{cursor:pointer;border:none}
 header{position:sticky;top:0;background:#000;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #0a6cff;z-index:10}
 .logo{height:42px;width:42px;object-fit:contain;background:transparent;border-radius:10px;border:1px solid #0a6cff}
-.logo-text{font-weight:800;font-size:15px;letter-spacing:.5px;color:#3b9dff}
+.logo-text{font-weight:800;font-size:15px;letter-spacing:.5px}
 .logo-text span{color:#3b9dff}
 .search-icon-btn{background:#111;border:1px solid #0a6cff;width:38px;height:38px;border-radius:50%;font-size:18px;color:#fff;display:flex;align-items:center;justify-content:center}
 .search-bar{padding:0 16px 12px;background:#000;position:sticky;top:70px;z-index:9}
@@ -172,7 +172,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 </div>
 </div>
 </div>
-<header>
+<header id="appHeader" class="hidden">
 <div style="display:flex;align-items:center;gap:10px">
 <img class="logo" src="https://i.postimg.cc/5t1HBg7S/IMG-20261228-WA0132.jpg">
 <div class="logo-text">PICTEXT</div>
@@ -182,7 +182,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <div id="authPage" class="page active">
 <div class="center">
 <img class="big-logo" src="https://i.postimg.cc/5t1HBg7S/IMG-20261228-WA0132.jpg">
-<h2 style="margin-bottom:6px;color:#3b9dff">Welcome Back</h2>
+<h2 style="margin-bottom:6px">Welcome Back</h2>
 <p style="color:#888;font-size:13px;margin-bottom:18px">Read stories that were made for you.</p>
 <input id="email" type="email" placeholder="Email address">
 <div class="pass-wrap">
@@ -703,6 +703,7 @@ if(login.error) { showPopup(login.error.message); return; }
   }
   async function afterLogin(){
 document.getElementById('authPage').classList.remove('active');
+  document.getElementById('appHeader').classList.remove('hidden');
 document.getElementById('bottomNav').classList.remove('hidden');
 document.getElementById('profileEmail').textContent=currentUser.email;
 if(currentUser.created_at) document.getElementById('memberSince').textContent=formatShortDate(currentUser.created_at);
