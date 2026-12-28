@@ -102,7 +102,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 .pass-wrap input{padding-right:48px}
 .eye-btn{position:absolute;right:10px;top:13px;background:none;color:#888;font-size:18px;padding:0}
 .footer{text-align:center;color:#666;font-size:12px;padding:18px 0 8px;margin-top:10px}
-.footer span{color:#3b9dff;font-weight:700;display:block;margin-top:6px;font-size:12px}
+.footer span,.footer a{color:#3b9dff;font-weight:700;display:block;margin-top:6px;font-size:12px}
 .popup{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-20px);width:calc(100% - 32px);max-width:448px;background:#0a6cff;color:#fff;padding:14px 16px;border-radius:14px;font-size:14px;font-weight:600;text-align:center;z-index:100;box-shadow:0 10px 30px rgba(10,108,255,.45);opacity:0;pointer-events:none;transition:.25s;border:1px solid #0a6cff}
 .popup.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .center-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
@@ -182,7 +182,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 </div>
 <button class="btn" onclick="handleLogin()">Log In</button>
 </div>
-<div class="footer">© 2026 Pictext Kids Digital.<span>Made by Offer Lab.</span></div>
+<div class="footer">© 2026 Pictext Kids Digital.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a></div>
 </div>
 <div id="homePage" class="page">
 <div id="searchBar" class="search-bar hidden">
@@ -227,7 +227,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <label>Cover Image Link (optional)</label><input id="pImage" placeholder="https://.../image.jpg">
 <label>Story</label><textarea id="pContent" placeholder="Write your story here..." style="min-height:260px"></textarea>
 <button class="btn" id="postSubmitBtn" onclick="submitUserStory()">Submit Story</button>
-<div class="footer">© 2026 Pictext Kids Digital.<span>Made by Offer Lab.</span></div>
+<div class="footer">© 2026 Pictext Kids Digital.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a></div>
 </div>
 <div id="subscribePage" class="page">
 <button class="btn-outline" style="padding:10px 14px;border-radius:10px;margin-bottom:12px" onclick="showPage('profilePage')">← Back</button>
@@ -248,7 +248,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <label>Receipt Screenshot</label><input id="subReceipt" type="file" accept="image/*" class="file-input">
 <button class="btn-gold" id="subSubmitBtn" onclick="submitSubscription()">Submit For Approval</button>
 <p style="font-size:12px;color:#888;margin-top:10px;text-align:center">Admin will activate within a few hours after checking.</p>
-<div class="footer">© 2026 Pictext Kids Digital.<span>Made by Offer Lab.</span></div>
+<div class="footer">© 2026 Pictext Kids Digital.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a></div>
 </div>
 <div id="profilePage" class="page">
 <div class="profile-row">
@@ -264,7 +264,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 </div>
 <button class="btn hidden" id="adminBtn" onclick="showPage('adminPage');loadAdmin()">Open Admin Panel</button>
 <button class="btn btn-outline" style="margin-top:10px" onclick="logout()">Logout</button>
-<div class="footer">© 2026 Pictext Kids Digital.<span>Made by Offer Lab.</span></div>
+<div class="footer">© 2026 Pictext Kids Digital.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a></div>
 </div>
 <div id="myStoriesPage" class="page">
 <button class="btn-outline" style="padding:10px 14px;border-radius:10px;margin-bottom:12px" onclick="showPage('profilePage')">← Back to Profile</button>
@@ -275,7 +275,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <h3 style="margin:22px 0 10px">Pending <span id="myPendingCount" style="color:#ffb800;font-size:14px"></span></h3>
 <p style="color:#888;font-size:12px;margin-bottom:10px">Waiting for admin approval. You cannot delete pending stories.</p>
 <div id="myPendingList"></div>
-<div class="footer">© 2026 Pictext Kids Digital.<span>Made by Offer Lab.</span></div>
+<div class="footer">© 2026 Pictext Kids Digital.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a></div>
 </div>
 <div id="adminPage" class="page">
 <h2 style="margin-bottom:12px">Admin Panel</h2>
