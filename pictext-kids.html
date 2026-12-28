@@ -149,6 +149,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <h2 id="welcomeTitle">Welcome to Pictext Kids!</h2>
 <div class="welcome-copy">
 <p>New short stories and premium stories are added everyday.</p>
+<p>🔞 <b>18+ only.</b> By using Pictext Kids, you confirm that you are at least 18 years old.</p>
 <p>😎 <b>Common users</b> watch ads to read stories and cannot access premium stories.</p>
 <p>👑 <b>Premium users</b> skip ads automatically and can access premium stories everyday.</p>
 
@@ -188,6 +189,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <input id="password" type="password" placeholder="Password">
 <button type="button" class="eye-btn" onclick="togglePassword()" id="eyeBtn">👁️</button>
 </div>
+<label class="check-row" style="margin-bottom:12px"><input type="checkbox" id="ageConfirmed"><span style="color:#fff">I confirm that I am 18 years or older.</span></label>
 <button class="btn" onclick="handleLogin()">Log In</button>
 </div>
 <div class="footer">© 2026 Pictext Kids.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><span>•</span><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a><span>•</span><a href="#contact" onclick="showPage('contactPage');return false">Contact</a></div></div>
@@ -362,8 +364,8 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <p>Submitted stories may be reviewed, edited for moderation, approved, rejected, published, or removed by administrators. By submitting content, you confirm that you have the rights needed to submit it.</p>
 <h3>6. Security and Retention</h3>
 <p>We use reasonable measures to protect information, but no online service can guarantee complete security. We retain account, story, read, and subscription records for as long as reasonably needed to operate the service, meet operational needs, and handle disputes.</p>
-<h3>7. Children and Parent or Guardian Oversight</h3>
-<p>Pictext Kids is intended for a family-friendly audience. Parents or guardians should supervise children’s use of the service and any account or story submissions made on their behalf.</p>
+<h3>7. Age Requirement</h3>
+<p>Pictext Kids is intended only for users who are 18 years or older. By using the service, you confirm that you meet this age requirement.</p>
 <h3>8. Your Requests</h3>
 <p>You may contact us to ask about your information, request account or content removal, or raise a privacy concern. Some records may need to be retained where reasonably necessary for security, subscription, or dispute records.</p>
 <h3>9. Changes to This Policy</h3>
@@ -377,7 +379,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <h2 style="margin-bottom:6px">Terms and Conditions</h2>
 <p style="color:#888;font-size:13px;margin-bottom:16px">Effective Date: December 28, 2026</p>
 <h3>1. Acceptance</h3>
-<p>By creating an account or using Pictext Kids, you agree to these Terms and Conditions.</p>
+<p>Pictext Kids is available only to users aged 18 years or older. By creating an account or using Pictext Kids, you confirm that you meet this requirement and agree to these Terms and Conditions.</p>
 <h3>2. Accounts</h3>
 <p>Provide accurate account information and keep your sign-in details secure. You are responsible for activity on your account. We may restrict accounts involved in fraud, abuse, or violations of these terms.</p>
 <h3>3. Story Submissions</h3>
@@ -670,6 +672,7 @@ document.getElementById('adminTabPendingPremium').textContent=`Pending Premium R
 async function handleLogin(){
 const email=document.getElementById('email').value.trim();
 const password=document.getElementById('password').value;
+if(!document.getElementById('ageConfirmed').checked) return showPopup("Confirm that you are 18 years or older.");
 if(!email||!password) return showPopup("Enter your email and password to log in");
 const btn=document.querySelector('#authPage .btn');
 const oldText=btn.textContent; btn.textContent="Please wait..."; btn.disabled=true;
