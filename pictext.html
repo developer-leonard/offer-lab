@@ -924,31 +924,34 @@ document.getElementById('myStoriesCount').textContent=fmt((mine||[]).length);
 }
 async function loadEarnPage(){
 if(!currentUser) return;
-const [dashboardResult, historyResult]=await Promise.all([
-supabaseClient.rpc('get_pictext_earn_dashboard'),
+const [profileResult, ledgerResult, historyResult]=await Promise.all([
+supabaseClient.from('profiles').select('referral_code,referred_by').eq('id',currentUser.id).maybeSingle(),
+supabaseClient.from('pictext_referral_wallet_ledger').select('amount_ngn').eq('user_id',currentUser.id),
 supabaseClient.from('pictext_withdrawal_requests').select('id,amount_ngn,bank_name,account_name,account_number,status,created_at,reviewed_at').eq('user_id',currentUser.id).order('created_at',{ascending:false})
 ]);
-if(dashboardResult.error){
+if(profileResult.error||ledgerResult.error||historyResult.error){
 document.getElementById('earnBalance').textContent='Unavailable';
-document.getElementById('withdrawalHistory').innerHTML=`<p style="color:#ff8a8a">Earn service unavailable: ${escapeHtml(dashboardResult.error.message)}</p>`;
-return showPopup("Could not load your Earn dashboard: "+dashboardResult.error.message);
+const error=profileResult.error||ledgerResult.error||historyResult.error;
+document.getElementById('withdrawalHistory').innerHTML=`<p style="color:#ff8a8a">Could not load Earn data: ${escapeHtml(error.message)}</p>`;
+return showPopup("Could not load Earn data: "+error.message);
 }
-if(historyResult.error){
-document.getElementById('withdrawalHistory').innerHTML=`<p style="color:#ff8a8a">Could not load withdrawal history: ${escapeHtml(historyResult.error.message)}</p>`;
-return showPopup(historyResult.error.message);
-}
-const dashboard=dashboardResult.data||{};
-document.getElementById('earnBalance').textContent=formatNaira(dashboard.balance_ngn);
-document.getElementById('earnReferralCode').value=dashboard.referral_code||'—';
-document.getElementById('earnReferralStats').textContent=`${fmt(dashboard.total_referrals)} referred • ${fmt(dashboard.rewarded_referrals)} rewards earned`;
+const profile=profileResult.data||{};
+const withdrawals=historyResult.data||[];
+const rewards=ledgerResult.data||[];
+const totalRewards=rewards.reduce((total,reward)=>total+Number(reward.amount_ngn||0),0);
+const reserved=withdrawals.reduce((total,withdrawal)=>total+(['pending','paid'].includes(withdrawal.status)?Number(withdrawal.amount_ngn||0):0),0);
+const balance=Math.max(totalRewards-reserved,0);
+document.getElementById('earnBalance').textContent=formatNaira(balance);
+document.getElementById('earnReferralCode').value=profile.referral_code||'—';
+document.getElementById('earnReferralStats').textContent=`${fmt(rewards.length)} referral rewards earned`;
 const referralInput=document.getElementById('earnReferralInput');
 const applyButton=document.getElementById('applyEarnReferralBtn');
-referralInput.disabled=!!dashboard.has_referrer;
-applyButton.disabled=!!dashboard.has_referrer;
-applyButton.textContent=dashboard.has_referrer?'Referral Code Already Applied':'Apply Referral Code';
-referralInput.placeholder=dashboard.has_referrer?'A referral code has already been used':'5-digit referral code';
-document.getElementById('withdrawAmount').max=String(Number(dashboard.balance_ngn||0));
-const withdrawals=historyResult.data||[];
+const hasReferrer=!!profile.referred_by;
+referralInput.disabled=hasReferrer;
+applyButton.disabled=hasReferrer;
+applyButton.textContent=hasReferrer?'Referral Code Already Applied':'Apply Referral Code';
+referralInput.placeholder=hasReferrer?'A referral code has already been used':'5-digit referral code';
+document.getElementById('withdrawAmount').max=String(balance);
 document.getElementById('withdrawalHistory').innerHTML=withdrawals.length?withdrawals.map(w=>`
 <div class="profile-box" style="margin-bottom:10px">
 <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
