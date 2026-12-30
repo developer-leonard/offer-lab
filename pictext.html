@@ -191,6 +191,8 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <input id="password" type="password" placeholder="Password">
 <button type="button" class="eye-btn" onclick="togglePassword()" id="eyeBtn">👁️</button>
 </div>
+<label for="loginReferralCode">Referral Code (optional)</label>
+<input id="loginReferralCode" inputmode="numeric" maxlength="5" placeholder="Enter a 5-digit referral code">
 <label class="check-row" style="margin-bottom:12px"><input type="checkbox" id="ageConfirmed"><span style="color:#fff">I confirm that I am 18 years or older.</span></label>
 <button class="btn" onclick="handleLogin()">Log In</button>
 </div>
@@ -241,6 +243,42 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <label>Cover Image Link (optional)</label><input id="pImage" placeholder="https://.../image.jpg">
 <label>Story</label><textarea id="pContent" placeholder="Write your story here..." style="min-height:260px"></textarea>
 <button class="btn" id="postSubmitBtn" onclick="submitUserStory()">Submit Story</button>
+<div class="footer">© 2026 Pictext.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><span>•</span><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a><span>•</span><a href="#contact" onclick="showPage('contactPage');return false">Contact</a></div></div>
+</div>
+<div id="earnPage" class="page">
+<h2 style="margin-bottom:6px">💰 Earn</h2>
+<p style="color:#888;font-size:13px;margin-bottom:16px">Invite friends, earn referral rewards, and request a withdrawal.</p>
+<div class="profile-box" style="margin-bottom:14px">
+<small>💰 Available Wallet Balance</small>
+<b id="earnBalance">₦0</b>
+</div>
+<div class="profile-box" style="margin-bottom:14px">
+<h3 style="margin-top:0">🎁 Refer and Earn</h3>
+<p style="color:#ccc;font-size:13px">Earn ₦100 once when a friend you refer makes their first Premium subscription and it is approved. Renewals do not earn another reward. No self-referrals.</p>
+<p style="color:#888;font-size:12px;margin:10px 0">Your referral code</p>
+<div style="display:flex;gap:8px;align-items:center">
+<input id="earnReferralCode" readonly style="margin:0;text-align:center;font-weight:800;letter-spacing:3px;color:#3b9dff">
+<button class="small-btn" style="margin:0;padding:13px" onclick="copyReferralCode()">Copy</button>
+</div>
+<p id="earnReferralStats" style="color:#888;font-size:12px;margin-top:10px"></p>
+</div>
+<div class="profile-box" style="margin-bottom:14px">
+<h3 style="margin-top:0">🔒 Enter a Referral Code</h3>
+<p style="color:#888;font-size:12px;margin-bottom:10px">Optional. You can enter a code only once, before your first approved Premium subscription.</p>
+<input id="earnReferralInput" inputmode="numeric" maxlength="5" placeholder="5-digit referral code">
+<button class="btn" id="applyEarnReferralBtn" onclick="applyEarnReferralCode()">Apply Referral Code</button>
+</div>
+<div class="profile-box" style="margin-bottom:14px">
+<h3 style="margin-top:0">🏦 Request a Withdrawal</h3>
+<p style="color:#888;font-size:12px;margin-bottom:10px">Minimum withdrawal: ₦500. Requests are reviewed and paid manually.</p>
+<label>Amount (₦)</label><input id="withdrawAmount" type="number" min="500" step="1" placeholder="500">
+<label>Bank Name</label><input id="withdrawBank" placeholder="Bank name">
+<label>Account Name</label><input id="withdrawAccountName" placeholder="Name on the bank account">
+<label>Account Number</label><input id="withdrawAccountNumber" inputmode="numeric" maxlength="20" placeholder="Bank account number">
+<button class="btn-gold" id="withdrawSubmitBtn" onclick="submitWithdrawal()">Request Withdrawal</button>
+</div>
+<h3 style="margin-bottom:10px">📜 Withdrawal History</h3>
+<div id="withdrawalHistory"></div>
 <div class="footer">© 2026 Pictext.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><span>•</span><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a><span>•</span><a href="#contact" onclick="showPage('contactPage');return false">Contact</a></div></div>
 </div>
 <div id="subscribePage" class="page">
@@ -314,6 +352,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <button class="tab" id="adminTabPendingStories" onclick="setAdminTab('pendingStories')">Pending Stories (0)</button>
 <button class="tab gold-tab" id="adminTabActivePremium" onclick="setAdminTab('activePremium')">Active Premium Users (0)</button>
 <button class="tab gold-tab" id="adminTabPendingPremium" onclick="setAdminTab('pendingPremium')">Pending Premium Requests (0)</button>
+<button class="tab" id="adminTabWithdrawals" onclick="setAdminTab('withdrawals')">Withdrawals (0)</button>
 <button class="tab" id="adminTabAd" onclick="setAdminTab('ad')">📢 Ad Popup</button>
 </div>
 <div id="adminSectionManage">
@@ -335,6 +374,11 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <p style="color:#888;font-size:13px;margin-bottom:10px">Premium Subscription requests waiting for approval.</p>
 <div id="pendingSubsList"></div>
 </div>
+<div id="adminSectionWithdrawals" class="hidden">
+<h3 style="margin:10px 0">Withdrawal Requests</h3>
+<p style="color:#888;font-size:13px;margin-bottom:10px">Review the bank details and transfer payment before marking a request paid.</p>
+<div id="adminWithdrawalsList"></div>
+</div>
 <div id="adminSectionAd" class="hidden">
 <h3 style="margin:10px 0">📢 Manage Ad Popup — 1 Active Ad</h3>
 <p style="color:#888;font-size:13px;margin-bottom:10px">Shows to Free Users on Short Stories. Premium users never see it.</p>
@@ -355,9 +399,9 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <h2 style="margin-bottom:6px">Privacy Policy</h2>
 <p style="color:#888;font-size:13px;margin-bottom:16px">Effective Date: December 28, 2026</p>
 <h3>1. Information We Collect</h3>
-<p>We may collect your email address and account information; subscription and transaction details; receipt screenshots; account name, sender account details, and transaction reference you provide; stories you submit; story read history; and advertising interactions.</p>
+<p>We may collect your email address and account information; referral codes and referral reward records; withdrawal requests, bank name, account name, account number, and payout history; subscription and transaction details; receipt screenshots; account name, sender account details, and transaction reference you provide; stories you submit; story read history; and advertising interactions.</p>
 <h3>2. How We Use Information</h3>
-<p>We use information to create and manage accounts, review and publish stories, verify subscriptions, record reading and advertising activity, communicate with users, and operate, secure, and improve Pictext.</p>
+<p>We use information to create and manage accounts, review and publish stories, verify subscriptions, manage referral rewards and withdrawal requests, process manual payouts, record reading and advertising activity, communicate with users, and operate, secure, and improve Pictext.</p>
 <h3>3. Payment and Receipt Information</h3>
 <p>Receipt screenshots and payment details are used to verify payments and manage subscriptions. Please do not include unrelated sensitive information in an uploaded receipt. Approved receipts may be deleted after verification.</p>
 <h3>4. Service Providers and External Links</h3>
@@ -365,7 +409,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <h3>5. Stories and User Content</h3>
 <p>Submitted stories may be reviewed, edited for moderation, approved, rejected, published, or removed by administrators. By submitting content, you confirm that you have the rights needed to submit it.</p>
 <h3>6. Security and Retention</h3>
-<p>We use reasonable measures to protect information, but no online service can guarantee complete security. We retain account, story, read, and subscription records for as long as reasonably needed to operate the service, meet operational needs, and handle disputes.</p>
+<p>We use reasonable measures to protect information, but no online service can guarantee complete security. We retain account, story, read, subscription, referral, and withdrawal records for as long as reasonably needed to operate the service, meet operational needs, and handle disputes. Withdrawal bank details are available to administrators for payout review.</p>
 <h3>7. Age Requirement</h3>
 <p>Pictext is intended only for users who are 18 years or older. By using the service, you confirm that you meet this age requirement.</p>
 <h3>8. Your Requests</h3>
@@ -394,17 +438,19 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <p>Premium access costs ₦200 for 30 days and includes ad-free reading and access to premium stories while the subscription is active. Payment must be verified before access is activated. Submit accurate payment information and a genuine receipt; false or altered payment evidence may result in rejection or account restriction.</p>
 <h3>7. Approvals and Refund Requests</h3>
 <p>Subscription and story submissions require administrator review and are not approved automatically. Once premium access has been activated, subscription fees are generally non-refundable. Contact us promptly about an incorrect charge or payment verification issue.</p>
-<h3>8. Third-Party Services</h3>
+<h3>8. Referral Rewards and Withdrawals</h3>
+<p>Referral attribution is optional and can be set only once, before the referred account’s first approved Premium subscription; self-referrals are not allowed. We issue one ₦100 reward after a referred user’s first Premium subscription is approved; renewals do not qualify. Withdrawals have a ₦500 minimum, require bank details, and are reviewed and paid manually. Administrators may reject or remove a pending request; removing it from the admin queue does not remove it from your withdrawal history.</p>
+<h3>9. Third-Party Services</h3>
 <p>Advertisements and links may take you to third-party services. Pictext does not control and is not responsible for third-party content, products, privacy practices, or availability.</p>
-<h3>9. Prohibited Conduct</h3>
+<h3>10. Prohibited Conduct</h3>
 <p>Do not access accounts without permission, bypass premium controls, manipulate read or advertising records, upload malicious files or links, interfere with the service, or scrape and redistribute app content.</p>
-<h3>10. Content Removal and Termination</h3>
+<h3>11. Content Removal and Termination</h3>
 <p>We may remove content or restrict access where reasonably necessary to enforce these terms, protect users, address abuse, or comply with applicable requirements.</p>
-<h3>11. Availability and Disclaimer</h3>
+<h3>12. Availability and Disclaimer</h3>
 <p>Pictext is provided for entertainment and educational use. We work to keep it available but do not guarantee uninterrupted access or that all content will be suitable for every user.</p>
-<h3>12. Changes</h3>
+<h3>13. Changes</h3>
 <p>We may update these terms as the service changes. Continued use after an update means you accept the revised terms.</p>
-<h3>13. Contact</h3>
+<h3>14. Contact</h3>
 <a class="contact-btn" href="mailto:obukohwoleonard@gmail.com">📧 obukohwoleonard@gmail.com</a>
 <a class="contact-btn whatsapp" href="https://wa.me/2349012799868" target="_blank" rel="noopener">💬 WhatsApp</a>
 </div>
@@ -418,6 +464,7 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <div class="bottom hidden" id="bottomNav">
 <button id="navHome" class="active" onclick="showPage('homePage')"><span>🏠</span>Home</button>
 <button id="navPost" onclick="showPage('postPage')"><span>➕</span>Post</button>
+<button id="navEarn" onclick="showPage('earnPage');loadEarnPage()"><span>💰</span>Earn</button>
 <button id="navProfile" onclick="showPage('profilePage');loadProfile()"><span>👤</span>Profile</button>
 </div>
 <script>
@@ -432,6 +479,7 @@ let isPremiumUser=false, premiumExpiresAt=null, hasPendingSub=false;
 let welcomePopupShown=false;
 let siteAdCache=null;
 function fmt(n){ return Number(n||0).toLocaleString('en-US'); }
+function formatNaira(n){ return `₦${fmt(n)}`; }
 document.addEventListener('copy',e=>e.preventDefault());
 document.addEventListener('cut',e=>e.preventDefault());
 document.addEventListener('contextmenu',e=>e.preventDefault());
@@ -635,6 +683,7 @@ document.getElementById('welcomePopup').classList.remove('hidden');
 }
 document.getElementById('navHome').classList.toggle('active', id==='homePage');
 document.getElementById('navPost').classList.toggle('active', id==='postPage');
+document.getElementById('navEarn').classList.toggle('active', id==='earnPage');
 document.getElementById('navProfile').classList.toggle('active', id==='profilePage'||id==='adminPage'||id==='subscribePage'||id==='myStoriesPage');
 updateSearchVisibility(id);
 window.scrollTo(0,0);
@@ -657,11 +706,13 @@ document.getElementById('adminTabManage').classList.toggle('active', t==='manage
 document.getElementById('adminTabPendingStories').classList.toggle('active', t==='pendingStories');
 document.getElementById('adminTabActivePremium').classList.toggle('active', t==='activePremium');
 document.getElementById('adminTabPendingPremium').classList.toggle('active', t==='pendingPremium');
+document.getElementById('adminTabWithdrawals').classList.toggle('active', t==='withdrawals');
 document.getElementById('adminTabAd').classList.toggle('active', t==='ad');
 document.getElementById('adminSectionManage').classList.toggle('hidden', t!=='manage');
 document.getElementById('adminSectionPendingStories').classList.toggle('hidden', t!=='pendingStories');
 document.getElementById('adminSectionActivePremium').classList.toggle('hidden', t!=='activePremium');
 document.getElementById('adminSectionPendingPremium').classList.toggle('hidden', t!=='pendingPremium');
+document.getElementById('adminSectionWithdrawals').classList.toggle('hidden', t!=='withdrawals');
 document.getElementById('adminSectionAd').classList.toggle('hidden', t!=='ad');
 if(t==='ad') loadAdIntoAdmin();
 }
@@ -670,6 +721,15 @@ document.getElementById('adminTabManage').textContent=`Manage Stories (${fmt(man
 document.getElementById('adminTabPendingStories').textContent=`Pending Stories (${fmt(pendingStoriesCount)})`;
 document.getElementById('adminTabActivePremium').textContent=`Active Premium Users (${fmt(activePremiumCount)})`;
 document.getElementById('adminTabPendingPremium').textContent=`Pending Premium Requests (${fmt(pendingPremiumCount)})`;
+}
+async function applyReferralCodeFromLogin(){
+const input=document.getElementById('loginReferralCode');
+const code=input.value.trim();
+if(!code) return null;
+const {error}=await supabaseClient.rpc('apply_pictext_referral_code',{p_code:code});
+if(error){ showPopup("Referral code was not applied: "+error.message); return false; }
+input.value='';
+return true;
 }
 async function handleLogin(){
 const email=document.getElementById('email').value.trim();
@@ -683,7 +743,8 @@ let login=await supabaseClient.auth.signInWithPassword({email,password});
 if(login.data && login.data.user){
 currentUser=login.data.user;
 await supabaseClient.from('profiles').upsert({id:currentUser.id,email:currentUser.email});
-showPopup("Welcome back! Logged in successfully.");
+const referralApplied=await applyReferralCodeFromLogin();
+if(referralApplied!==false) showPopup(referralApplied?"Welcome back! Referral code applied permanently.":"Welcome back! Logged in successfully.");
 afterLogin(); return;
 }
 const errMsg=(login.error && login.error.message || "").toLowerCase();
@@ -694,7 +755,8 @@ let retry=await supabaseClient.auth.signInWithPassword({email,password});
 if(retry.data && retry.data.user){
 currentUser=retry.data.user;
 await supabaseClient.from('profiles').upsert({id:currentUser.id,email:currentUser.email});
-showPopup("Welcome! Your account was created and you are logged in.");
+const referralApplied=await applyReferralCodeFromLogin();
+if(referralApplied!==false) showPopup(referralApplied?"Welcome! Your referral code was applied.":"Welcome! Your account was created and you are logged in.");
 afterLogin(); return;
 }
 if(retry.error) { showPopup(retry.error.message); return; }
@@ -860,6 +922,111 @@ if(currentUser.created_at) document.getElementById('memberSince').textContent=fo
 const {data:mine}=await supabaseClient.from('stories').select('id').eq('user_id',currentUser.id);
 document.getElementById('myStoriesCount').textContent=fmt((mine||[]).length);
 }
+async function loadEarnPage(){
+if(!currentUser) return;
+const [dashboardResult, historyResult]=await Promise.all([
+supabaseClient.rpc('get_pictext_earn_dashboard'),
+supabaseClient.from('pictext_withdrawal_requests').select('id,amount_ngn,bank_name,account_name,account_number,status,created_at,reviewed_at').eq('user_id',currentUser.id).order('created_at',{ascending:false})
+]);
+if(dashboardResult.error){
+document.getElementById('earnBalance').textContent='Unavailable';
+document.getElementById('withdrawalHistory').innerHTML=`<p style="color:#ff8a8a">Earn service unavailable: ${escapeHtml(dashboardResult.error.message)}</p>`;
+return showPopup("Earn service unavailable. The admin must run the Supabase migration.");
+}
+if(historyResult.error){
+document.getElementById('withdrawalHistory').innerHTML=`<p style="color:#ff8a8a">Could not load withdrawal history: ${escapeHtml(historyResult.error.message)}</p>`;
+return showPopup(historyResult.error.message);
+}
+const dashboard=dashboardResult.data||{};
+document.getElementById('earnBalance').textContent=formatNaira(dashboard.balance_ngn);
+document.getElementById('earnReferralCode').value=dashboard.referral_code||'—';
+document.getElementById('earnReferralStats').textContent=`${fmt(dashboard.total_referrals)} referred • ${fmt(dashboard.rewarded_referrals)} rewards earned`;
+const referralInput=document.getElementById('earnReferralInput');
+const applyButton=document.getElementById('applyEarnReferralBtn');
+referralInput.disabled=!!dashboard.has_referrer;
+applyButton.disabled=!!dashboard.has_referrer;
+applyButton.textContent=dashboard.has_referrer?'Referral Code Already Applied':'Apply Referral Code';
+referralInput.placeholder=dashboard.has_referrer?'A referral code has already been used':'5-digit referral code';
+document.getElementById('withdrawAmount').max=String(Number(dashboard.balance_ngn||0));
+const withdrawals=historyResult.data||[];
+document.getElementById('withdrawalHistory').innerHTML=withdrawals.length?withdrawals.map(w=>`
+<div class="profile-box" style="margin-bottom:10px">
+<div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+<b style="font-size:18px">${formatNaira(w.amount_ngn)}</b>
+<span class="status-badge" style="${w.status==='paid'?'background:#0f3a1f;color:#7dff9a':w.status==='pending'?'background:#3a2f0f;color:#ffb800':'background:#222;color:#bbb'}">${escapeHtml(w.status==='paid'?'Paid':w.status==='pending'?'Pending':w.status==='rejected'?'Rejected':'Removed by Admin')}</span>
+</div>
+<p style="color:#888;font-size:12px;margin-top:8px">${escapeHtml(w.bank_name)} • ${escapeHtml(w.account_name)} • ${escapeHtml(w.account_number)}</p>
+<p style="color:#666;font-size:11px;margin-top:4px">Requested ${formatDate(w.created_at)}${w.reviewed_at?` • Reviewed ${formatDate(w.reviewed_at)}`:''}</p>
+</div>`).join(''):'<p style="color:#888">No withdrawal requests yet.</p>';
+}
+async function copyReferralCode(){
+const code=document.getElementById('earnReferralCode').value;
+if(!code||code==='—') return showPopup("Your referral code is not available yet.");
+if(!navigator.clipboard) return showPopup("Referral code: "+code);
+try{
+await navigator.clipboard.writeText(code);
+showPopup("Referral code copied!");
+}catch(error){
+showPopup("Could not copy the code. Your referral code is "+code);
+}
+}
+async function applyEarnReferralCode(){
+const input=document.getElementById('earnReferralInput');
+const code=input.value.trim();
+if(!code) return showPopup("Enter a 5-digit referral code.");
+const button=document.getElementById('applyEarnReferralBtn');
+button.disabled=true;
+const {error}=await supabaseClient.rpc('apply_pictext_referral_code',{p_code:code});
+if(error){
+button.disabled=false;
+return showPopup(error.message);
+}
+input.value='';
+showPopup("Referral code applied permanently.");
+await loadEarnPage();
+}
+async function submitWithdrawal(){
+const amount=Number(document.getElementById('withdrawAmount').value);
+const bankName=document.getElementById('withdrawBank').value.trim();
+const accountName=document.getElementById('withdrawAccountName').value.trim();
+const accountNumber=document.getElementById('withdrawAccountNumber').value.trim();
+if(!Number.isSafeInteger(amount)||amount<500) return showPopup("Enter a withdrawal amount of at least ₦500.");
+if(!bankName||!accountName||!/^[0-9]{6,20}$/.test(accountNumber)) return showPopup("Enter your bank name, account name, and a valid account number.");
+const button=document.getElementById('withdrawSubmitBtn');
+const oldText=button.textContent;
+button.disabled=true;
+button.textContent="Submitting...";
+try{
+const {error}=await supabaseClient.rpc('request_pictext_withdrawal',{
+p_amount_ngn:amount,
+p_bank_name:bankName,
+p_account_name:accountName,
+p_account_number:accountNumber
+});
+if(error) return showPopup(error.message);
+document.getElementById('withdrawAmount').value='';
+document.getElementById('withdrawBank').value='';
+document.getElementById('withdrawAccountName').value='';
+document.getElementById('withdrawAccountNumber').value='';
+showPopup("Withdrawal request submitted for review.");
+await loadEarnPage();
+}finally{
+button.disabled=false;
+button.textContent=oldText;
+}
+}
+async function reviewWithdrawal(id,action){
+const prompts={
+approve:"Confirm you have sent the bank transfer. This will mark the withdrawal as paid.",
+reject:"Reject this withdrawal request? Its amount will return to the user's available balance.",
+delete:"Remove this request from the admin list? It will remain in the user's history and the amount will be released."
+};
+if(!confirm(prompts[action])) return;
+const {error}=await supabaseClient.rpc('review_pictext_withdrawal',{p_request_id:id,p_action:action});
+if(error) return showPopup(error.message);
+showPopup(action==='approve'?'Withdrawal marked as paid.':action==='reject'?'Withdrawal rejected.':'Withdrawal removed from the admin list.');
+loadAdmin();
+}
 function seeMoreAdmin(){ adminVisibleCount+=5; loadAdmin(false); }
 function seeMoreActiveSubs(){ activeSubsVisibleCount+=5; loadAdmin(false); }
 async function loadAdmin(reset=true){
@@ -869,6 +1036,7 @@ const {data:profiles}=await supabaseClient.from('profiles').select('*');
 const {data:stories}=await supabaseClient.from('stories').select('*').order('created_at',{ascending:false});
 const {data:ads}=await supabaseClient.from('ad_views').select('*');
 const {data:subs}=await supabaseClient.from('subscriptions').select('*').order('created_at',{ascending:false});
+const {data:withdrawals,error:withdrawalError}=await supabaseClient.from('pictext_withdrawal_requests').select('*').neq('status','deleted').order('created_at',{ascending:false});
 const now=new Date();
 let activeSubsAll=(subs||[]).filter(s=> s.status==='approved' && s.expires_at && new Date(s.expires_at) > now);
 document.getElementById('statUsers').textContent=fmt(profiles?.length||0);
@@ -905,6 +1073,15 @@ let psHtml=pendingSubs.map(s=>`
 <button class="small-btn red" onclick="rejectSubscription('${s.id}')">Reject</button></div>`).join('');
 if(!pendingSubs.length) psHtml='<p style="color:#888">No pending requests.</p>';
 document.getElementById('pendingSubsList').innerHTML=psHtml;
+const pendingWithdrawals=(withdrawals||[]).filter(w=>w.status==='pending');
+const profileById=new Map((profiles||[]).map(p=>[p.id,p]));
+let withdrawalsHtml=pendingWithdrawals.map(w=>{
+const profile=profileById.get(w.user_id);
+return `<div class="admin-item" style="align-items:flex-start"><div style="flex:1"><b style="font-size:13px">${escapeHtml(profile?.email||w.user_id)}</b><div style="font-size:12px;color:#ddd;margin-top:5px">${formatNaira(w.amount_ngn)} • ${escapeHtml(w.status)}</div><div style="font-size:11px;color:#888;line-height:1.6;margin-top:5px">${escapeHtml(w.bank_name)}<br>${escapeHtml(w.account_name)} • ${escapeHtml(w.account_number)}<br>Requested: ${formatDate(w.created_at)}</div></div><div style="display:flex;flex-direction:column;gap:6px"><button class="small-btn green" style="margin:0" onclick="reviewWithdrawal('${w.id}','approve')">Approve & Mark Paid</button><button class="small-btn red" style="margin:0" onclick="reviewWithdrawal('${w.id}','reject')">Reject</button><button class="small-btn" style="margin:0" onclick="reviewWithdrawal('${w.id}','delete')">Delete</button></div></div>`;
+}).join('');
+if(withdrawalError) withdrawalsHtml=`<p style="color:#ff8a8a">Could not load withdrawals: ${escapeHtml(withdrawalError.message)}. Run the Pictext Earn SQL migration first.</p>`;
+else if(!pendingWithdrawals.length) withdrawalsHtml='<p style="color:#888">No pending withdrawal requests.</p>';
+document.getElementById('adminWithdrawalsList').innerHTML=withdrawalsHtml;
 let activeSubs=activeSubsAll;
 activeSubs.sort((a,b)=> new Date(a.expires_at)-new Date(b.expires_at));
 let visibleActive=activeSubs.slice(0, activeSubsVisibleCount);
@@ -915,6 +1092,7 @@ if(!activeSubs.length) asHtml='<p style="color:#888">No active Premium Users yet
 else if(activeSubs.length>activeSubsVisibleCount) asHtml+=`<button class="btn btn-outline" onclick="seeMoreActiveSubs()">See More (${fmt(activeSubs.length-activeSubsVisibleCount)} more)</button>`;
 document.getElementById('activeSubsList').innerHTML=asHtml;
 updateAdminTabCounts(published.length, pending.length, activeSubs.length, pendingSubs.length);
+document.getElementById('adminTabWithdrawals').textContent=`Withdrawals (${fmt(pendingWithdrawals.length)})`;
 setAdminTab(currentAdminTab);
 if(currentAdminTab==='ad') loadAdIntoAdmin();
 }
