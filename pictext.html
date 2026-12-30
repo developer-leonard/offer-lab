@@ -931,7 +931,7 @@ supabaseClient.from('pictext_withdrawal_requests').select('id,amount_ngn,bank_na
 if(dashboardResult.error){
 document.getElementById('earnBalance').textContent='Unavailable';
 document.getElementById('withdrawalHistory').innerHTML=`<p style="color:#ff8a8a">Earn service unavailable: ${escapeHtml(dashboardResult.error.message)}</p>`;
-return showPopup("Earn service unavailable. The admin must run the Supabase migration.");
+return showPopup("Could not load your Earn dashboard: "+dashboardResult.error.message);
 }
 if(historyResult.error){
 document.getElementById('withdrawalHistory').innerHTML=`<p style="color:#ff8a8a">Could not load withdrawal history: ${escapeHtml(historyResult.error.message)}</p>`;
@@ -1079,7 +1079,7 @@ let withdrawalsHtml=pendingWithdrawals.map(w=>{
 const profile=profileById.get(w.user_id);
 return `<div class="admin-item" style="align-items:flex-start"><div style="flex:1"><b style="font-size:13px">${escapeHtml(profile?.email||w.user_id)}</b><div style="font-size:12px;color:#ddd;margin-top:5px">${formatNaira(w.amount_ngn)} • ${escapeHtml(w.status)}</div><div style="font-size:11px;color:#888;line-height:1.6;margin-top:5px">${escapeHtml(w.bank_name)}<br>${escapeHtml(w.account_name)} • ${escapeHtml(w.account_number)}<br>Requested: ${formatDate(w.created_at)}</div></div><div style="display:flex;flex-direction:column;gap:6px"><button class="small-btn green" style="margin:0" onclick="reviewWithdrawal('${w.id}','approve')">Approve & Mark Paid</button><button class="small-btn red" style="margin:0" onclick="reviewWithdrawal('${w.id}','reject')">Reject</button><button class="small-btn" style="margin:0" onclick="reviewWithdrawal('${w.id}','delete')">Delete</button></div></div>`;
 }).join('');
-if(withdrawalError) withdrawalsHtml=`<p style="color:#ff8a8a">Could not load withdrawals: ${escapeHtml(withdrawalError.message)}. Run the Pictext Earn SQL migration first.</p>`;
+if(withdrawalError) withdrawalsHtml=`<p style="color:#ff8a8a">Could not load withdrawals: ${escapeHtml(withdrawalError.message)}</p>`;
 else if(!pendingWithdrawals.length) withdrawalsHtml='<p style="color:#888">No pending withdrawal requests.</p>';
 document.getElementById('adminWithdrawalsList').innerHTML=withdrawalsHtml;
 let activeSubs=activeSubsAll;
