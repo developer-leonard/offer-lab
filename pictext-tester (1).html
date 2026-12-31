@@ -1,0 +1,1003 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pictext</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{-webkit-user-select:none;user-select:none}
+img{-webkit-user-drag:none;user-drag:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+body{background:#000;color:#fff;max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:70px}
+a{color:#3b9dff;text-decoration:none}
+button{cursor:pointer;border:none}
+header{position:sticky;top:0;background:#000;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #0a6cff;z-index:10}
+.logo{height:42px;width:42px;object-fit:contain;background:transparent;border-radius:10px;border:1px solid #0a6cff}
+.logo-text{font-family:"Trebuchet MS","Comic Sans MS",sans-serif;font-weight:900;font-size:18px;letter-spacing:1px;color:#3b9dff;text-shadow:0 2px 0 #064a9e,0 0 10px rgba(59,157,255,.35)}
+.logo-text span{color:#3b9dff}
+.search-icon-btn{background:#111;border:1px solid #0a6cff;width:38px;height:38px;border-radius:50%;font-size:18px;color:#fff;display:flex;align-items:center;justify-content:center}
+.search-bar{padding:0 16px 12px;background:#000;position:sticky;top:70px;z-index:9}
+.search-bar input{margin-bottom:0}
+.tabs{display:flex;gap:8px;padding:12px 16px;position:sticky;top:70px;background:#000;z-index:9;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tabs.with-search{top:124px}
+.tab{flex:0 0 auto;padding:10px 14px;border-radius:999px;background:#111;border:1px solid #0a6cff;color:#aaa;font-weight:700;font-size:12px;white-space:nowrap}
+.tab.active{background:#0a6cff;color:#fff;border-color:#0a6cff}
+.tab.gold-tab{border-color:#ffb800;color:#ffb800}
+.tab.gold-tab.active{background:#ffb800;color:#000;border-color:#ffb800}
+.admin-tabs{position:static;padding:12px 0}
+.sort-row{display:flex;align-items:center;gap:8px;padding:0 16px 12px}
+.sort-row label{font-size:12px;color:#888;white-space:nowrap}
+.sort-select{flex:1;padding:11px 12px;border-radius:12px;background:#111;border:1px solid #0a6cff;color:#fff;font-size:14px;font-weight:700;outline:none}
+.card{background:#0d0d0d;border:1px solid #0a6cff;border-radius:16px;overflow:hidden;margin:0 16px 16px;box-shadow:0 0 0 1px rgba(10,108,255,.15);cursor:pointer}
+.card-img-wrap{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:#000}
+.card-blur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)}
+.card-main{position:relative;width:100%;height:100%;object-fit:cover;display:block}
+.new-badge{position:absolute;top:10px;left:10px;z-index:2;background:#0a6cff;color:#fff;font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px;letter-spacing:.5px}
+.premium-lock-badge{position:absolute;top:10px;right:10px;z-index:2;background:#ffb800;color:#000;font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px;letter-spacing:.5px}
+.card-body{padding:14px}
+.card h3{font-size:17px;line-height:1.3;margin-bottom:6px}
+.meta{font-size:12px;color:#888;margin-bottom:8px}
+.meta b{color:#ccc}
+.author-name{color:#3b9dff;font-weight:700}
+.card-date{font-size:12px;color:#888;margin:2px 0 8px}
+.verified-badge{width:15px;height:15px;border-radius:50%;object-fit:cover;vertical-align:-2px;margin-left:4px;display:inline-block;border:1px solid #0a6cff}
+.readers{font-size:12px;color:#3b9dff;margin-bottom:12px}
+.btn{width:100%;padding:13px;border-radius:12px;background:#0a6cff;color:#fff;font-weight:800;font-size:15px;border:1px solid #0a6cff}
+.btn-gold{width:100%;padding:13px;border-radius:12px;background:#ffb800;color:#000;font-weight:800;font-size:15px;border:1px solid #ffb800}
+.btn-outline{background:transparent;border:1px solid #0a6cff;color:#fff}
+input,textarea{width:100%;padding:13px 14px;border-radius:12px;background:#111;border:1px solid #0a6cff;color:#fff;margin-bottom:12px;font-size:15px;outline:none}
+textarea{min-height:180px;resize:vertical}
+label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
+.page{padding:16px;display:none}
+.page.active{display:block}
+.center{text-align:center;padding:30px 16px}
+.big-logo{width:140px;height:140px;object-fit:contain;background:transparent;border-radius:20px;border:1px solid #0a6cff;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.stat{background:#0d0d0d;border:1px solid #0a6cff;border-radius:14px;padding:14px}
+.stat small{color:#888;font-size:11px}
+.stat b{font-size:22px;display:block;margin-top:4px;color:#3b9dff}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.profile-box{background:#0d0d0d;border:1px solid #0a6cff;border-radius:14px;padding:14px}
+.profile-box small{color:#888;font-size:11px}
+.profile-box b{font-size:22px;display:block;margin-top:4px;color:#3b9dff}
+.profile-box span{font-size:14px;display:block;margin-top:4px;color:#fff;font-weight:700}
+.profile-social-links{grid-column:1/-1;display:flex;align-items:stretch;justify-content:space-around;gap:10px;background:#0d0d0d;border:1px solid #0a6cff;border-radius:14px;padding:12px 8px}
+.profile-social-link{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#3b9dff;text-decoration:none;font-size:12px;font-weight:800}
+.profile-social-link svg{width:30px;height:30px;display:block}
+.profile-social-link.whatsapp svg{fill:#25d366}
+.profile-social-link.telegram svg{fill:#3b9dff}
+.premium-banner{background:#0d0d0d;border:1px solid #ffb800;border-radius:14px;padding:12px 14px;margin-bottom:14px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:10px}
+.premium-banner-left{flex:1;min-width:0}
+.premium-banner-left b{font-size:14px;color:#ffb800;display:block}
+.premium-banner-left span{font-size:12px;color:#aaa;line-height:1.4;display:block;margin-top:2px}
+.premium-banner-left.subscription-copy b,.premium-banner-left.subscription-copy span{white-space:nowrap}
+.premium-banner-btn{width:100%;padding:10px 14px;border-radius:10px;background:#ffb800;color:#000;font-weight:800;font-size:13px;border:1px solid #ffb800;white-space:nowrap}
+.pay-box{background:#0d0d0d;border:1px solid #0a6cff;border-radius:14px;padding:14px;margin-bottom:16px}
+.pay-box b{font-size:14px;display:block;margin-bottom:8px}
+.pay-row{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:6px 0;border-bottom:1px solid #1a1a1a}
+.pay-row:last-child{border-bottom:none}
+.pay-row span:first-child{color:#888}
+.pay-row span:last-child{font-weight:700;text-align:right;word-break:break-all}
+.check-row{display:flex;align-items:center;gap:10px;background:#111;border:1px solid #0a6cff;border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.check-row input{width:18px;height:18px;margin:0;flex-shrink:0;accent-color:#ffb800}
+.check-row span{font-size:14px;font-weight:700;color:#ffb800}
+.file-input{padding:10px}
+.story-img-wrap{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:#000;border-radius:16px;margin-bottom:14px;border:1px solid #0a6cff}
+.story-blur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.65);transform:scale(1.15)}
+.story-img{position:relative;width:100%;height:100%;object-fit:cover;display:block}
+.story-text{white-space:pre-wrap;line-height:1.8;color:#ddd;font-size:15px;margin:14px 0}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#0a0a0a;border-top:1px solid #0a6cff;display:flex;padding:6px 16px;z-index:20;height:60px;align-items:center;gap:8px}
+.bottom button{flex:1;background:transparent;color:#777;font-weight:600;font-size:12px;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1;border-radius:999px;border:1px solid #0a6cff}
+.bottom button.active{color:#3b9dff;background:#0a1a2f;border-color:#0a6cff}
+.bottom button span{font-size:18px;line-height:1}
+.ad-box{background:#0d0d0d;border:2px solid #0a6cff;border-radius:16px;padding:16px;text-align:center;margin:16px 0}
+.timer{font-size:42px;font-weight:900;color:#3b9dff;margin:10px 0}
+.hidden{display:none!important}
+.admin-item{background:#0d0d0d;border:1px solid #0a6cff;border-radius:12px;padding:12px;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+.admin-item img{width:60px;height:60px;object-fit:contain;background:#000;border-radius:8px;border:1px solid #0a6cff}
+.small-btn{padding:8px 10px;border-radius:8px;background:#222;color:#fff;font-size:12px;margin-right:6px;border:1px solid #0a6cff}
+.small-btn.green{background:#0f3a1f;color:#7dff9a}
+.small-btn.red{background:#3a0f0f;color:#ff8a8a;border-color:#0a6cff}
+.small-btn.gold{background:#3a2f0f;color:#ffb800;border-color:#ffb800}
+.profile-row{display:flex;align-items:center;gap:12px;text-align:left;margin-bottom:14px}
+.profile-icon{width:52px;height:52px;border-radius:50%;background:#111;border:1px solid #0a6cff;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.pass-wrap{position:relative}
+.pass-wrap input{padding-right:48px}
+.eye-btn{position:absolute;right:10px;top:13px;background:none;color:#888;font-size:18px;padding:0}
+.footer{text-align:center;color:#666;font-size:12px;padding:18px 0 8px;margin-top:10px}
+.footer span,.footer a{color:#3b9dff;font-weight:700;display:block;margin-top:6px;font-size:12px}
+.footer-policy-links{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:8px;min-height:24px}
+.footer-policy-links a{display:inline-flex;align-items:center;height:24px;line-height:24px;margin:0}
+.footer-policy-links span{display:inline-flex;align-items:center;justify-content:center;height:24px;line-height:24px;margin:0!important;color:#3b9dff;font-weight:700}
+.policy-content h3,.page h3{margin:18px 0 8px}
+.policy-content p,.page p{line-height:1.7}
+.policy-content p{margin-bottom:12px}
+.contact-btn{display:flex!important;width:100%;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:12px;background:#0a6cff;color:#fff!important;font-weight:800;font-size:14px;margin-top:10px;text-decoration:none!important;box-shadow:none}
+.contact-btn.whatsapp{background:#25d366;color:#fff!important}
+.popup{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-20px);width:calc(100% - 32px);max-width:448px;background:#0a6cff;color:#fff;padding:14px 16px;border-radius:14px;font-size:14px;font-weight:600;text-align:center;z-index:100;box-shadow:0 10px 30px rgba(10,108,255,.45);opacity:0;pointer-events:none;transition:.25s;border:1px solid #0a6cff}
+.popup.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.center-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
+.center-box{background:#0d0d0d;border:2px solid #0a6cff;border-radius:18px;padding:22px;width:100%;max-width:380px;text-align:center}
+.center-box h3{font-size:18px;margin-bottom:12px}
+.center-box p{color:#ddd;font-size:14px;line-height:1.6;margin-bottom:18px}
+.welcome-overlay{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:250;display:flex;align-items:center;justify-content:center;padding:20px}
+.welcome-box{width:100%;max-width:400px;max-height:82vh;background:#0d0d0d;border:2px solid #0a6cff;border-radius:18px;box-shadow:0 12px 36px rgba(10,108,255,.25);display:flex;flex-direction:column;overflow:hidden}
+.welcome-box h2{padding:20px 20px 12px;text-align:center;font-size:20px;line-height:1.35;color:#fff}
+.welcome-copy{overflow-y:auto;overscroll-behavior:contain;padding:0 20px 8px;scrollbar-color:#0a6cff #111}
+.welcome-copy p{color:#ddd;font-size:14px;line-height:1.65;margin-bottom:14px}
+.welcome-copy b{color:#3b9dff}
+.welcome-actions{padding:12px 20px 18px;background:#0d0d0d}
+.status-badge{display:inline-block;font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;margin-left:6px}
+.status-pending{background:#3a2f0f;color:#ffb800;border:1px solid #ffb800}
+.status-published{background:#0f3a1f;color:#7dff9a;border:1px solid #0f3a1f}
+.ad-popup-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px}
+.ad-popup-box{background:#0d0d0d;border:2px solid #0a6cff;border-radius:18px;overflow:hidden;width:100%;max-width:380px;position:relative}
+.ad-popup-box img{width:100%;max-height:220px;object-fit:cover;display:block;background:#000}
+.ad-popup-close{position:absolute;top:10px;right:10px;background:#000;color:#fff;border:1px solid #fff;width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1;z-index:2}
+.ad-popup-countdown{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 54px 12px 16px;background:#0a6cff;color:#fff;text-align:center}
+.ad-popup-countdown-label{font-size:12px;font-weight:800;letter-spacing:1px}
+.ad-popup-countdown strong{font-size:32px;line-height:1;font-weight:900;min-width:52px}
+</style>
+</head>
+<body>
+<div id="popup" class="popup"></div>
+<div id="premiumLockPopup" class="center-overlay hidden">
+<div class="center-box">
+<h3>🔒 Premium Story</h3>
+<p>This is a Premium Story. Get Premium Subscription ₦200/month to unlock it and read without ads.</p>
+<button class="btn-gold" onclick="closePremiumLockPopup();showPage('profilePage');loadProfile()">Get Premium Subscription</button>
+<button class="btn btn-outline" style="margin-top:10px" onclick="closePremiumLockPopup()">Cancel</button>
+</div>
+</div>
+<div id="welcomePopup" class="welcome-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+<div class="welcome-box">
+<h2 id="welcomeTitle">Welcome to Pictext!</h2>
+<div class="welcome-copy">
+<p>New short stories and premium stories are added everyday.</p>
+<p>🔞 <b>18+ only.</b> By using Pictext, you confirm that you are at least 18 years old.</p>
+<p>😎 <b>Common users</b> watch ads to read stories and cannot access premium stories.</p>
+<p>👑 <b>Premium users</b> skip ads automatically and can access premium stories everyday.</p>
+
+<p>🌐 Advertise your business or website with us by contacting the Founder.</p>
+</div>
+<div class="welcome-actions">
+<button class="btn" type="button" onclick="closeWelcomePopup()">Continue to Stories</button>
+</div>
+</div>
+</div>
+<div id="adPopupOverlay" class="ad-popup-overlay hidden">
+<div class="ad-popup-box">
+<button id="adPopupX" class="ad-popup-close hidden" onclick="closeAdPopup()">×</button>
+<div class="ad-popup-countdown"><span class="ad-popup-countdown-label">STORY UNLOCKS IN</span><strong><span id="adPopupTimer">10</span>s</strong></div>
+<img id="adPopupImg" src="" alt="Ad">
+<div style="padding:16px;text-align:center">
+<p id="adPopupCaption" style="color:#ddd;font-size:14px;line-height:1.6;margin-bottom:14px"></p>
+<a id="adPopupBtn" href="#" target="_blank" rel="noopener" style="display:block;background:#0a6cff;color:#fff;text-decoration:none;padding:13px;border-radius:12px;font-weight:800;font-size:15px">Learn More</a>
+<button id="adPopupContinue" class="btn hidden" style="margin-top:12px" onclick="closeAdPopup()">Continue to Story →</button>
+</div>
+</div>
+</div>
+<header id="appHeader" class="hidden">
+<div style="display:flex;align-items:center;gap:10px">
+<img class="logo" src="https://i.postimg.cc/5t1HBg7S/IMG-20261228-WA0132.jpg">
+<div class="logo-text">PICTEXT</div>
+</div>
+<button class="search-icon-btn hidden" id="searchBtn" onclick="toggleSearch()">🔍</button>
+</header>
+<div id="authPage" class="page active">
+<div class="center">
+<img class="big-logo" src="https://i.postimg.cc/5t1HBg7S/IMG-20261228-WA0132.jpg">
+<h2 style="margin-bottom:6px">Welcome Back</h2>
+<p style="color:#888;font-size:13px;margin-bottom:18px">Read stories that were made for you.</p>
+<input id="email" type="email" placeholder="Email address">
+<div class="pass-wrap">
+<input id="password" type="password" placeholder="Password">
+<button type="button" class="eye-btn" onclick="togglePassword()" id="eyeBtn">👁️</button>
+</div>
+<label class="check-row" style="margin-bottom:12px"><input type="checkbox" id="ageConfirmed"><span style="color:#fff">I confirm that I am 18 years or older.</span></label>
+<button class="btn" onclick="handleLogin()">Log In</button>
+</div>
+<div class="footer">© 2026 - 2027 Pictext. All rights reserved.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><span>•</span><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a><span>•</span><a href="#contact" onclick="showPage('contactPage');return false">Contact</a></div></div>
+</div>
+<div id="homePage" class="page">
+<div id="searchBar" class="search-bar hidden">
+<input id="searchInput" placeholder="Search stories..." oninput="onSearchInput()">
+</div>
+<div class="tabs" id="tabsBar">
+<button class="tab active" id="tabShort" onclick="setTab('short')">Short Stories (0)</button>
+<button class="tab gold-tab" id="tabPremium" onclick="setTab('premium')">Premium Stories (0)</button>
+<button class="tab" id="tabRead" onclick="setTab('read')">Read Stories (0)</button>
+</div>
+<div class="sort-row">
+<label>Sort by:</label>
+<select class="sort-select" id="sortSelect" onchange="setSort(this.value)">
+<option value="highest">Highest Reads</option>
+<option value="newest" selected>Newest</option>
+<option value="oldest">Oldest</option>
+</select>
+</div>
+<div id="feed"></div>
+<div class="footer">© 2026 - 2027 Pictext. All rights reserved.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><span>•</span><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a><span>•</span><a href="#contact" onclick="showPage('contactPage');return false">Contact</a></div></div>
+</div>
+<div id="storyPage" class="page">
+<button class="btn-outline" style="padding:10px 14px;border-radius:10px;margin-bottom:12px" onclick="showPage('homePage')">← Back</button>
+<div id="storyContent"></div>
+<div id="adGate" class="ad-box">
+<h3>🔓 Unlock Story</h3>
+<p style="color:#aaa;font-size:13px;margin-top:6px">Tap Watch Ad, wait 10 seconds, then close with × or Continue.</p>
+<div class="timer" id="timerText">10</div>
+<button class="btn" type="button" onclick="showAdPopup()">Watch Ad to Read</button>
+<p style="font-size:12px;color:#888;margin-top:10px">Status: <span id="adStatus">Not started</span></p>
+</div>
+<div id="unlockedArea" class="hidden">
+<div id="storyBody"></div>
+<button class="btn" id="markBtn" onclick="toggleRead()">Mark as Read</button>
+<p style="text-align:center;color:#888;font-size:12px;margin-top:10px">Re-opening will show ad again.</p>
+</div>
+<div class="footer">© 2026 - 2027 Pictext. All rights reserved.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><span>•</span><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a><span>•</span><a href="#contact" onclick="showPage('contactPage');return false">Contact</a></div></div>
+</div>
+<div id="postPage" class="page">
+<h2 style="margin-bottom:6px">➕ Post a Story</h2>
+<p style="color:#888;font-size:13px;margin-bottom:16px">Your story goes to Admin for review. Once approved, it goes live.</p>
+<label>Story Title</label><input id="pTitle" placeholder="Story title">
+<label>Author Name</label><input id="pAuthor" placeholder="Author name">
+<label>Cover Image Link (optional)</label><input id="pImage" placeholder="https://.../image.jpg">
+<label>Story</label><textarea id="pContent" placeholder="Write your story here..." style="min-height:260px"></textarea>
+<button class="btn" id="postSubmitBtn" onclick="submitUserStory()">Submit Story</button>
+<div class="footer">© 2026 - 2027 Pictext. All rights reserved.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><span>•</span><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a><span>•</span><a href="#contact" onclick="showPage('contactPage');return false">Contact</a></div></div>
+</div>
+<div id="subscribePage" class="page">
+<button class="btn-outline" style="padding:10px 14px;border-radius:10px;margin-bottom:12px" onclick="showPage('profilePage')">← Back</button>
+<h2 style="margin-bottom:6px">⭐ Premium Subscription</h2>
+<p style="color:#888;font-size:13px;margin-bottom:16px">₦200 / Month • Read without ads + unlock Premium Stories</p>
+<div class="pay-box">
+<b>Step 1: Transfer ₦200 to:</b>
+<div class="pay-row"><span>Bank</span><span>Palmpay</span></div>
+<div class="pay-row"><span>Account Name</span><span>Leonard Obukohwo Onoriode</span></div>
+<div class="pay-row"><span>Account Number</span><span>8073331876</span></div>
+<button class="btn btn-outline" style="margin-top:12px" onclick="copyAccountNumber()">Copy Account Number</button>
+</div>
+<h3 style="margin-bottom:10px">Step 2: Confirm Payment</h3>
+<label>Account Name you sent from</label><input id="subSenderName" placeholder="Name on your account">
+<label>Account Number you sent from</label><input id="subSenderNumber" placeholder="e.g 8073331876">
+<label>Bank you sent from</label><input id="subSenderBank" placeholder="e.g Palmpay, Opay, GTBank">
+<label>Transaction Reference (optional)</label><input id="subRef" placeholder="Optional">
+<label>Receipt Screenshot</label><input id="subReceipt" type="file" accept="image/*" class="file-input">
+<button class="btn-gold" id="subSubmitBtn" onclick="submitSubscription()">Submit For Approval</button>
+<p style="font-size:12px;color:#888;margin-top:10px;text-align:center">Admin will activate within a few hours after checking.</p>
+<div class="footer">© 2026 - 2027 Pictext. All rights reserved.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><span>•</span><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a><span>•</span><a href="#contact" onclick="showPage('contactPage');return false">Contact</a></div></div>
+</div>
+<div id="profilePage" class="page">
+<div class="profile-row">
+<div class="profile-icon">👤</div>
+<p id="profileEmail" style="color:#fff;font-size:15px;word-break:break-all"></p>
+</div>
+<div id="premiumBanner"></div>
+<div class="profile-grid">
+<div class="profile-box" onclick="showPage('myStoriesPage');loadMyStories()" style="cursor:pointer"><small>📚 My Stories</small><b id="myStoriesCount">0</b></div>
+<div class="profile-box"><small>🗓️Member Since</small><span id="memberSince">—</span></div>
+<div class="profile-social-links">
+<a class="profile-social-link whatsapp" href="https://whatsapp.com/channel/0029VbDI6lf2P59fAeMvce0v" target="_blank" rel="noopener noreferrer" aria-label="Follow on WhatsApp">
+<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.7A13.1 13.1 0 0 0 4.7 22.4L3 29l6.8-1.8A13.2 13.2 0 1 0 16 2.7Zm0 23.9c-2 0-3.9-.5-5.6-1.6l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-2.6-1.6 9.6 9.6 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a11.8 11.8 0 0 0 4.5 4c.6.3 1.1.5 1.5.6.6.2 1.2.2 1.7.1.5-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.3Z"/></svg>
+<span>Follow</span></a>
+<a class="profile-social-link whatsapp" href="https://wa.me/2349012799868" target="_blank" rel="noopener noreferrer" aria-label="Contact on WhatsApp">
+<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.7A13.1 13.1 0 0 0 4.7 22.4L3 29l6.8-1.8A13.2 13.2 0 1 0 16 2.7Zm0 23.9c-2 0-3.9-.5-5.6-1.6l-.4-.2-4 1.1 1.1-3.9-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-2.6-1.6 9.6 9.6 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a11.8 11.8 0 0 0 4.5 4c.6.3 1.1.5 1.5.6.6.2 1.2.2 1.7.1.5-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.3Z"/></svg>
+<span>Contact</span></a>
+<a class="profile-social-link telegram" href="https://t.me/Leonard_680" target="_blank" rel="noopener noreferrer" aria-label="Contact on Telegram">
+<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M29.5 5.1 25 27c-.3 1.5-1.2 1.9-2.4 1.2l-6.7-4.9-3.2 3.1c-.4.4-.7.7-1.4.7l.5-6.8L24.2 9.1c.5-.5-.1-.8-.7-.3L9.3 18.1l-6.6-2.1c-1.4-.4-1.4-1.4.3-2L27.1 4c1.2-.4 2.3.3 2.4 1.1Z"/></svg>
+<span>Contact</span></a>
+</div>
+</div>
+<button class="btn hidden" id="adminBtn" onclick="showPage('adminPage');loadAdmin()">Open Admin Panel</button>
+<button class="btn btn-outline" style="margin-top:10px" onclick="logout()">Logout</button>
+<div class="footer">© 2026 - 2027 Pictext. All rights reserved.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><span>•</span><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a><span>•</span><a href="#contact" onclick="showPage('contactPage');return false">Contact</a></div></div>
+</div>
+<div id="myStoriesPage" class="page">
+<button class="btn-outline" style="padding:10px 14px;border-radius:10px;margin-bottom:12px" onclick="showPage('profilePage')">← Back to Profile</button>
+<h2 style="margin-bottom:6px">📚 My Stories</h2>
+<p style="color:#888;font-size:13px;margin-bottom:16px">Your published and pending stories. You can delete only Published stories.</p>
+<h3 style="margin-bottom:10px">Published <span id="myPublishedCount" style="color:#3b9dff;font-size:14px"></span></h3>
+<div id="myPublishedList"></div>
+<h3 style="margin:22px 0 10px">Pending <span id="myPendingCount" style="color:#ffb800;font-size:14px"></span></h3>
+<p style="color:#888;font-size:12px;margin-bottom:10px">Waiting for admin approval. You cannot delete pending stories.</p>
+<div id="myPendingList"></div>
+<div class="footer">© 2026 - 2027 Pictext. All rights reserved.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><span>•</span><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a><span>•</span><a href="#contact" onclick="showPage('contactPage');return false">Contact</a></div></div>
+</div>
+<div id="adminPage" class="page">
+<h2 style="margin-bottom:12px">Admin Panel</h2>
+<p style="color:#888;font-size:13px;margin-bottom:14px">Add stories & view analytics</p>
+<h3 style="margin-bottom:10px">Statistics</h3>
+<div class="stats">
+<div class="stat"><small>Total Readers</small><b id="statUsers">0</b></div>
+<div class="stat"><small>Total Premium Readers</small><b id="statPremiumUsers">0</b></div>
+<div class="stat"><small>Total Stories</small><b id="statStories">0</b></div>
+<div class="stat"><small>Total Story Reads</small><b id="statReads">0</b></div>
+</div>
+<h3 style="margin-bottom:10px">Publish New Story</h3>
+<label>Title</label><input id="fTitle" placeholder="Story title">
+<label>Author Name</label><input id="fAuthor" placeholder="Author name">
+<label>Cover Image Link (paste URL)</label><input id="fImage" placeholder="https://.../image.jpg">
+<label>Story Text</label><textarea id="fContent" placeholder="Write your story here..."></textarea>
+<label class="check-row"><input type="checkbox" id="fPremium"><span>⭐ Premium Story</span></label>
+<button class="btn" id="publishBtn" onclick="publishStory()">Publish Story</button>
+<p id="publishMsg" style="font-size:13px;margin-top:10px;color:#3b9dff"></p>
+<div class="tabs admin-tabs" id="adminTabsBar">
+<button class="tab active" id="adminTabManage" onclick="setAdminTab('manage')">Manage Stories (0)</button>
+<button class="tab" id="adminTabPendingStories" onclick="setAdminTab('pendingStories')">Pending Stories (0)</button>
+<button class="tab gold-tab" id="adminTabPendingPremium" onclick="setAdminTab('pendingPremium')">Pending Premium Requests (0)</button>
+<button class="tab" id="adminTabAd" onclick="setAdminTab('ad')">📢 Ad Popup</button>
+<button class="tab gold-tab" id="adminTabActivePremium" onclick="setAdminTab('activePremium')">Active Premium Users (0)</button>
+</div>
+<div id="adminSectionManage">
+<h3 style="margin:10px 0">Manage Stories</h3>
+<input id="adminSearch" placeholder="Search stories by title..." oninput="loadAdmin()">
+<div id="adminList"></div>
+</div>
+<div id="adminSectionPendingStories" class="hidden">
+<h3 style="margin:10px 0">Pending Stories From Users</h3>
+<p style="color:#888;font-size:13px;margin-bottom:10px">Stories submitted by users waiting for approval.</p>
+<div id="pendingList"></div>
+</div>
+<div id="adminSectionActivePremium" class="hidden">
+<h3 style="margin:10px 0">Active Premium Users</h3>
+<div id="activeSubsList"></div>
+</div>
+<div id="adminSectionPendingPremium" class="hidden">
+<h3 style="margin:10px 0">Pending Premium Requests</h3>
+<p style="color:#888;font-size:13px;margin-bottom:10px">Premium Subscription requests waiting for approval.</p>
+<div id="pendingSubsList"></div>
+</div>
+<div id="adminSectionAd" class="hidden">
+<h3 style="margin:10px 0">📢 Manage Ad Popup — 1 Active Ad</h3>
+<p style="color:#888;font-size:13px;margin-bottom:10px">Shows to Free Users on Short Stories. Premium users never see it.</p>
+<label>Ad Image URL</label><input id="adImageUrl" placeholder="https://.../ad-image.jpg">
+<label>Caption Text</label><textarea id="adCaption" placeholder="E.g. Download our partner app..." style="min-height:90px"></textarea>
+<label>Button Text</label><input id="adButtonText" placeholder="e.g. Learn More">
+<label>Button Link (Redirect)</label><input id="adButtonLink" placeholder="https://...">
+<label class="check-row"><input type="checkbox" id="adActive" checked><span>Ad Active (if off, no popup shows)</span></label>
+<button class="btn" onclick="saveSiteAd()">Save Ad</button>
+<button class="btn btn-outline" style="margin-top:10px" onclick="clearSiteAd()">Delete / Clear Ad</button>
+<p style="font-size:13px;font-weight:700;margin-top:16px">Preview:</p>
+<div class="card" style="margin:10px 0 0"><div class="card-img-wrap" style="height:180px"><img id="previewImg" class="card-main" src="" style="display:none"></div><div class="card-body"><p id="previewCaption" style="font-size:14px;color:#ddd">No ad saved yet</p><button id="previewBtn" class="btn" style="margin-top:10px">Button</button></div></div>
+</div>
+<div class="footer">© 2026 - 2027 Pictext. All rights reserved.<a href="https://wa.me/2349012799868">Made by Leonard Obukohwo.</a><div class="footer-policy-links"><a href="#privacy-policy" onclick="showPage('privacyPage');return false">Privacy Policy</a><span>•</span><a href="#terms-and-conditions" onclick="showPage('termsPage');return false">Terms and Conditions</a><span>•</span><a href="#contact" onclick="showPage('contactPage');return false">Contact</a></div></div>
+</div>
+<div id="privacyPage" class="page policy-content">
+<button class="btn-outline" style="padding:10px 14px;border-radius:10px;margin-bottom:12px" onclick="showPage(previousPage)">← Back</button>
+<h2 style="margin-bottom:6px">Privacy Policy</h2>
+<p style="color:#888;font-size:13px;margin-bottom:16px">Effective Date: December 28, 2026</p>
+<h3>1. Information We Collect</h3>
+<p>We may collect your email address and account information; subscription and transaction details; receipt screenshots; sender account details and transaction references you provide; stories you submit; story read history; and advertising interactions.</p>
+<h3>2. How We Use Information</h3>
+<p>We use information to create and manage accounts, review and publish stories, verify subscriptions, record reading and advertising activity, communicate with users, and operate, secure, and improve Pictext.</p>
+<h3>3. Payment and Receipt Information</h3>
+<p>Receipt screenshots and payment details are used to verify payments and manage subscriptions. Please do not include unrelated sensitive information in an uploaded receipt. Approved receipts may be deleted after verification.</p>
+<h3>4. Service Providers and External Links</h3>
+<p>Pictext uses Supabase for authentication, database, and file storage; external image-hosting services; WhatsApp for communication; and links to advertisers or other third parties. Those services may handle information under their own privacy policies.</p>
+<h3>5. Stories and User Content</h3>
+<p>Submitted stories may be reviewed, edited for moderation, approved, rejected, published, or removed by administrators. By submitting content, you confirm that you have the rights needed to submit it.</p>
+<h3>6. Security and Retention</h3>
+<p>We use reasonable measures to protect information, but no online service can guarantee complete security. We retain account, story, read, and subscription records for as long as reasonably needed to operate the service, meet operational needs, and handle disputes.</p>
+<h3>7. Age Requirement</h3>
+<p>Pictext is intended only for users who are 18 years or older. By using the service, you confirm that you meet this age requirement.</p>
+<h3>8. Your Requests</h3>
+<p>You may contact us to ask about your information, request account or content removal, or raise a privacy concern. Some records may need to be retained where reasonably necessary for security, subscription, or dispute records.</p>
+<h3>9. Changes to This Policy</h3>
+<p>We may update this policy when the service or its data practices change. The effective date above will be updated when this policy is revised.</p>
+<h3>10. Contact</h3>
+<a class="contact-btn" href="mailto:obukohwoleonard@gmail.com">📧 obukohwoleonard@gmail.com</a>
+<a class="contact-btn whatsapp" href="https://wa.me/2349012799868" target="_blank" rel="noopener">💬 WhatsApp</a>
+</div>
+<div id="termsPage" class="page policy-content">
+<button class="btn-outline" style="padding:10px 14px;border-radius:10px;margin-bottom:12px" onclick="showPage(previousPage)">← Back</button>
+<h2 style="margin-bottom:6px">Terms and Conditions</h2>
+<p style="color:#888;font-size:13px;margin-bottom:16px">Effective Date: December 28, 2026</p>
+<h3>1. Acceptance</h3>
+<p>Pictext is available only to users aged 18 years or older. By creating an account or using Pictext, you confirm that you meet this requirement and agree to these Terms and Conditions.</p>
+<h3>2. Accounts</h3>
+<p>Provide accurate account information and keep your sign-in details secure. You are responsible for activity on your account. We may restrict accounts involved in fraud, abuse, or violations of these terms.</p>
+<h3>3. Story Submissions</h3>
+<p>Stories are subject to administrator review; submission does not guarantee publication. Do not submit content that is unlawful, abusive, threatening, hateful, explicit, misleading, invasive of another person’s privacy, or infringing another person’s rights. You confirm that you have permission to submit the content and any associated images.</p>
+<h3>4. User Content and Copying</h3>
+<p>Authors retain rights they hold in their submitted work. By submitting a story, you allow Pictext to review, display, and distribute it within the service if approved. Do not copy, republish, or redistribute stories or images from Pictext without permission from the relevant rights holder.</p>
+<h3>5. Free Access and Advertisements</h3>
+<p>Some free stories may require viewing an advertisement before access. Premium stories are available to active premium subscribers.</p>
+<h3>6. Premium Subscriptions and Payment</h3>
+<p>Premium access costs ₦200 for 30 days and includes ad-free reading and access to premium stories while the subscription is active. Payment must be verified before access is activated. Submit accurate payment information and a genuine receipt; false or altered payment evidence may result in rejection or account restriction.</p>
+<h3>7. Approvals and Refund Requests</h3>
+<p>Subscription and story submissions require administrator review and are not approved automatically. Once premium access has been activated, subscription fees are generally non-refundable. Contact us promptly about an incorrect charge or payment verification issue.</p>
+<h3>9. Third-Party Services</h3>
+<p>Advertisements and links may take you to third-party services. Pictext does not control and is not responsible for third-party content, products, privacy practices, or availability.</p>
+<h3>10. Prohibited Conduct</h3>
+<p>Do not access accounts without permission, bypass premium controls, manipulate read or advertising records, upload malicious files or links, interfere with the service, or scrape and redistribute app content.</p>
+<h3>11. Content Removal and Termination</h3>
+<p>We may remove content or restrict access where reasonably necessary to enforce these terms, protect users, address abuse, or comply with applicable requirements.</p>
+<h3>12. Availability and Disclaimer</h3>
+<p>Pictext is provided for entertainment and educational use. We work to keep it available but do not guarantee uninterrupted access or that all content will be suitable for every user.</p>
+<h3>13. Changes</h3>
+<p>We may update these terms as the service changes. Continued use after an update means you accept the revised terms.</p>
+<h3>14. Contact</h3>
+<a class="contact-btn" href="mailto:obukohwoleonard@gmail.com">📧 obukohwoleonard@gmail.com</a>
+<a class="contact-btn whatsapp" href="https://wa.me/2349012799868" target="_blank" rel="noopener">💬 WhatsApp</a>
+</div>
+<div id="contactPage" class="page">
+<button class="btn-outline" style="padding:10px 14px;border-radius:10px;margin-bottom:12px" onclick="showPage(previousPage)">← Back</button>
+<h2 style="margin-bottom:6px">Contact Pictext</h2>
+<p style="color:#888;font-size:13px;margin-bottom:16px">Choose how you would like to contact us.</p>
+<a class="contact-btn" href="mailto:obukohwoleonard@gmail.com">📧 obukohwoleonard@gmail.com</a>
+<a class="contact-btn whatsapp" href="https://wa.me/2349012799868" target="_blank" rel="noopener">💬 WhatsApp</a>
+</div>
+<div class="bottom hidden" id="bottomNav">
+<button id="navHome" class="active" onclick="showPage('homePage')"><span>🏠</span>Home</button>
+<button id="navPost" onclick="showPage('postPage')"><span>➕</span>Post</button>
+<button id="navProfile" onclick="showPage('profilePage');loadProfile()"><span>👤</span>Profile</button>
+</div>
+<script>
+const SUPABASE_URL = "https://fyabboznabtnsdntnztb.supabase.co";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ5YWJib3puYWJ0bnNkbnRuenRiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NjY2ODIsImV4cCI6MjExMzM0MjY4Mn0.u-wOiQdkAMQhnJLtjwUuMA_V-ogsg6Fl_6sw9vZsCDw";
+const ADMIN_EMAIL = "obukohwoleonard@gmail.com";
+const VERIFIED_BADGE_URL = "https://i.postimg.cc/qBz53xnP/IMG-20250615-144026-286.jpg";
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let currentUser=null, currentTab='short', currentAdminTab='manage', currentStory=null, myReads=new Set(), adTimer=null, adSecondsLeft=10, adStartedAt=0, adCompleted=false, editingId=null, popupTimer=null, searchQuery='', currentSort='newest', adminVisibleCount=5, activeSubsVisibleCount=5;
+let previousPage='authPage';
+let isPremiumUser=false, premiumExpiresAt=null, hasPendingSub=false;
+let welcomePopupShown=false;
+let siteAdCache=null;
+function fmt(n){ return Number(n||0).toLocaleString('en-US'); }
+function formatNaira(n){ return `₦${fmt(n)}`; }
+document.addEventListener('copy',e=>e.preventDefault());
+document.addEventListener('cut',e=>e.preventDefault());
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('dragstart',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{
+if((e.ctrlKey||e.metaKey)&&['c','x'].includes(e.key.toLowerCase())) e.preventDefault();
+});
+function isAdminStory(s){ return !s.user_id; }
+function verifiedBadge(s){ return isAdminStory(s) ? `<img class="verified-badge" src="${VERIFIED_BADGE_URL}" onerror="this.style.display='none'">` : ''; }
+function showPopup(msg){
+const el=document.getElementById('popup');
+el.textContent=msg;
+el.classList.add('show');
+clearTimeout(popupTimer);
+popupTimer=setTimeout(()=>el.classList.remove('show'),3500);
+}
+function showPremiumLockPopup(){ document.getElementById('premiumLockPopup').classList.remove('hidden'); }
+function closePremiumLockPopup(){ document.getElementById('premiumLockPopup').classList.add('hidden'); }
+function closeWelcomePopup(){ document.getElementById('welcomePopup').classList.add('hidden'); }
+function copyAccountNumber(){
+if(navigator.clipboard) navigator.clipboard.writeText('8073331876').then(()=>showPopup("Account number copied!"));
+else showPopup("Account Number: 8073331876");
+}
+async function refreshPremiumStatus(){
+isPremiumUser=false; premiumExpiresAt=null; hasPendingSub=false;
+if(!currentUser) return;
+await supabaseClient.from('subscriptions').delete().eq('status','approved').lt('expires_at', new Date().toISOString());
+const {data:subs}=await supabaseClient.from('subscriptions').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false});
+if(!subs) return;
+const now=new Date();
+const active=(subs||[]).find(s=> s.status==='approved' && s.expires_at && new Date(s.expires_at) > now);
+if(active){ isPremiumUser=true; premiumExpiresAt=active.expires_at; }
+const pending=(subs||[]).find(s=> s.status==='pending');
+if(pending) hasPendingSub=true;
+}
+function renderPremiumBanner(){
+const box=document.getElementById('premiumBanner');
+if(!box) return;
+if(isPremiumUser){
+const exp=new Date(premiumExpiresAt);
+const daysLeft=Math.ceil((exp - new Date())/(1000*60*60*24));
+box.innerHTML=`<div class="premium-banner"><div class="premium-banner-left"><b>👑 PREMIUM USER.</b><span>✓ No ads</span><span>✓ Premium Stories unlocked</span><span>• Expires: ${formatShortDate(premiumExpiresAt)}</span><span>• ${fmt(daysLeft)} days remaining</span></div></div>`;
+} else if(hasPendingSub){
+box.innerHTML=`<div class="premium-banner"><div class="premium-banner-left"><b>⏳ PREMIUM SUBSCRIPTION — WAITING FOR APPROVAL</b><span>We received your request. Admin will activate soon.</span></div></div>`;
+} else {
+box.innerHTML=`<div class="premium-banner"><div class="premium-banner-left subscription-copy"><b>⭐ PREMIUM SUBSCRIPTION (₦200 / Month)</b><span>✓ No ads</span><span>✓ Unlock premium stories</span></div><button class="premium-banner-btn" onclick="showPage('subscribePage')">Subscribe Now</button></div>`;
+}
+}
+async function viewReceipt(path){
+if(!path) return showPopup("No receipt found.");
+if(String(path).startsWith('http')){ window.open(path,'_blank'); return; }
+const {data,error}=await supabaseClient.storage.from('receipts').createSignedUrl(path, 3600);
+if(error || !data || !data.signedUrl) return showPopup("Could not open receipt: "+(error?error.message:''));
+window.open(data.signedUrl,'_blank');
+}
+async function submitSubscription(){
+if(!currentUser) return showPopup("Please log in first.");
+if(isPremiumUser) return showPopup("You are already a Premium User.");
+if(hasPendingSub) return showPopup("You already have a pending request. Please wait.");
+const senderName=document.getElementById('subSenderName').value.trim();
+const senderNumber=document.getElementById('subSenderNumber').value.trim();
+const senderBank=document.getElementById('subSenderBank').value.trim();
+const ref=document.getElementById('subRef').value.trim();
+const file=document.getElementById('subReceipt').files[0];
+if(!senderName||!senderNumber||!senderBank) return showPopup("Fill Account Name, Account Number and Bank you sent from.");
+if(!file) return showPopup("Please upload your receipt screenshot.");
+const btn=document.getElementById('subSubmitBtn'); const old=btn.textContent; btn.textContent="Uploading..."; btn.disabled=true;
+try{
+const fileName=`${currentUser.id}/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
+const {error:upErr}=await supabaseClient.storage.from('receipts').upload(fileName, file);
+if(upErr) return showPopup("Receipt upload failed: "+upErr.message);
+const {error}=await supabaseClient.from('subscriptions').insert({user_id:currentUser.id,email:currentUser.email,sender_name:senderName,sender_account_number:senderNumber,sender_bank:senderBank,transaction_ref:ref||null,receipt_url:fileName,status:'pending'});
+if(error) return showPopup(error.message);
+document.getElementById('subSenderName').value=''; document.getElementById('subSenderNumber').value=''; document.getElementById('subSenderBank').value=''; document.getElementById('subRef').value=''; document.getElementById('subReceipt').value='';
+hasPendingSub=true; renderPremiumBanner();
+showPopup("Submitted! Waiting for admin approval.");
+showPage('profilePage'); loadProfile();
+} finally { btn.textContent=old; btn.disabled=false; }
+}
+async function submitUserStory(){
+const title=document.getElementById('pTitle').value.trim();
+const author=document.getElementById('pAuthor').value.trim();
+const image=document.getElementById('pImage').value.trim()||'https://via.placeholder.com/800x400/0a0a0a/3b9dff?text=Pictext';
+const content=document.getElementById('pContent').value.trim();
+if(!title||!author||!content) return showPopup("Fill Story Title, Author Name and Story to submit.");
+const btn=document.getElementById('postSubmitBtn'); const old=btn.textContent; btn.textContent="Submitting..."; btn.disabled=true;
+try{
+const {error}=await supabaseClient.from('stories').insert({title,author_name:author,image_url:image,content,is_published:false,is_premium:false,user_id:currentUser.id});
+if(error) return showPopup(error.message);
+document.getElementById('pTitle').value=''; document.getElementById('pAuthor').value=''; document.getElementById('pImage').value=''; document.getElementById('pContent').value='';
+showPopup("Story submitted! Waiting for admin approval.");
+showPage('homePage');
+} finally { btn.textContent=old; btn.disabled=false; }
+}
+async function getSiteAd(){
+if(siteAdCache) return siteAdCache;
+try{
+const {data}=await supabaseClient.from('site_ads').select('*').eq('id',1).single();
+if(data){ siteAdCache=data; return data; }
+}catch(e){}
+try{ const local=JSON.parse(localStorage.getItem('siteAd')||'null'); if(local){ siteAdCache=local; return local; } }catch(e){}
+return null;
+}
+async function loadAdIntoAdmin(){
+const ad=await getSiteAd();
+if(!ad) return;
+if(document.getElementById('adImageUrl')) document.getElementById('adImageUrl').value=ad.image||'';
+if(document.getElementById('adCaption')) document.getElementById('adCaption').value=ad.caption||'';
+if(document.getElementById('adButtonText')) document.getElementById('adButtonText').value=ad.btn_text||ad.btnText||'';
+if(document.getElementById('adButtonLink')) document.getElementById('adButtonLink').value=ad.btn_link||ad.btnLink||'';
+if(document.getElementById('adActive')) document.getElementById('adActive').checked=ad.active!==false;
+const prevImg=document.getElementById('previewImg');
+if(prevImg && ad.image){ prevImg.src=ad.image; prevImg.style.display='block'; }
+if(document.getElementById('previewCaption')) document.getElementById('previewCaption').textContent=ad.caption||'No ad saved yet';
+if(document.getElementById('previewBtn')) document.getElementById('previewBtn').textContent=ad.btn_text||ad.btnText||'Button';
+}
+  async function saveSiteAd(){
+const ad={id:1,image:document.getElementById('adImageUrl').value.trim(),caption:document.getElementById('adCaption').value.trim(),btn_text:document.getElementById('adButtonText').value.trim()||'Learn More',btn_link:document.getElementById('adButtonLink').value.trim(),active:document.getElementById('adActive').checked,updated_at:new Date().toISOString()};
+if(!ad.image||!ad.caption||!ad.btn_link) return showPopup("Fill Image, Caption and Button Link");
+const {error}=await supabaseClient.from('site_ads').upsert(ad);
+if(error){ localStorage.setItem('siteAd',JSON.stringify(ad)); }
+siteAdCache=ad; loadAdIntoAdmin(); showPopup("Ad saved! It will show for Short Stories now.");
+}
+async function clearSiteAd(){
+if(!confirm("Delete this ad?")) return;
+await supabaseClient.from('site_ads').update({image:'',caption:'',btn_text:'Learn More',btn_link:'',active:false}).eq('id',1);
+localStorage.removeItem('siteAd'); siteAdCache=null;
+document.getElementById('adImageUrl').value=''; document.getElementById('adCaption').value=''; document.getElementById('adButtonText').value=''; document.getElementById('adButtonLink').value='';
+showPopup("Ad deleted.");
+}
+async function showAdPopup(){
+if(isPremiumUser){ unlockStory(); return; }
+const ad=await getSiteAd();
+if(!ad || ad.active===false || !ad.image){ unlockStory(); return; }
+document.getElementById('adPopupImg').src=ad.image;
+document.getElementById('adPopupCaption').textContent=ad.caption||'';
+const btn=document.getElementById('adPopupBtn');
+btn.textContent=ad.btn_text||ad.btnText||'Learn More';
+btn.href=ad.btn_link||ad.btnLink||'#';
+document.getElementById('adPopupOverlay').classList.remove('hidden');
+document.getElementById('adPopupX').classList.add('hidden');
+document.getElementById('adPopupContinue').classList.add('hidden');
+let secs=10;
+document.getElementById('adPopupTimer').textContent=secs;
+document.getElementById('timerText').textContent=secs;
+document.getElementById('adStatus').textContent="Timer running — wait 10 secs";
+clearInterval(adTimer);
+adTimer=setInterval(()=>{
+secs--; document.getElementById('adPopupTimer').textContent=Math.max(secs,0); document.getElementById('timerText').textContent=Math.max(secs,0);
+if(secs<=0){ clearInterval(adTimer); document.getElementById('adPopupX').classList.remove('hidden'); document.getElementById('adPopupContinue').classList.remove('hidden'); document.getElementById('adStatus').textContent="You can close now with ×"; }
+},1000);
+}
+function closeAdPopup(){
+clearInterval(adTimer);
+document.getElementById('adPopupOverlay').classList.add('hidden');
+unlockStory();
+}
+function toggleSearch(){
+const bar=document.getElementById('searchBar');
+const isHidden=bar.classList.contains('hidden');
+bar.classList.toggle('hidden', !isHidden);
+document.getElementById('tabsBar').classList.toggle('with-search', isHidden);
+if(isHidden){ document.getElementById('searchInput').focus(); }
+else { document.getElementById('searchInput').value=''; searchQuery=''; loadFeed(); }
+}
+function onSearchInput(){ searchQuery=(document.getElementById('searchInput').value||'').toLowerCase().trim(); loadFeed(); }
+function setSort(v){ currentSort=v; loadFeed(); }
+function formatDate(d){
+const dt=new Date(d);
+const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+let h=dt.getHours(); const ampm=h>=12?"PM":"AM"; h=h%12||12;
+const m=String(dt.getMinutes()).padStart(2,"0");
+return `${h}:${m} ${ampm} - ${dt.getDate()} ${months[dt.getMonth()]}, ${dt.getFullYear()}`;
+}
+function formatShortDate(d){
+const dt=new Date(d);
+const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+return `${dt.getDate()} ${months[dt.getMonth()]}, ${dt.getFullYear()}`;
+}
+function togglePassword(){
+const p=document.getElementById('password');
+const isHidden=p.type==="password";
+p.type=isHidden?"text":"password";
+document.getElementById('eyeBtn').textContent=isHidden?"🙈":"👁️";
+}
+function updateSearchVisibility(activePage){
+const showSearch = currentUser && activePage==='homePage';
+document.getElementById('searchBtn').classList.toggle('hidden', !showSearch);
+if(!showSearch){
+document.getElementById('searchBar').classList.add('hidden');
+document.getElementById('tabsBar').classList.remove('with-search');
+}
+}
+function showPage(id){
+if(id!=='privacyPage' && id!=='termsPage' && id!=='contactPage') previousPage=id;
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+if(id==='homePage' && currentUser && !welcomePopupShown){
+welcomePopupShown=true;
+document.getElementById('welcomePopup').classList.remove('hidden');
+}
+document.getElementById('navHome').classList.toggle('active', id==='homePage');
+document.getElementById('navPost').classList.toggle('active', id==='postPage');
+document.getElementById('navProfile').classList.toggle('active', id==='profilePage'||id==='adminPage'||id==='subscribePage'||id==='myStoriesPage');
+updateSearchVisibility(id);
+window.scrollTo(0,0);
+}
+function setTab(t){
+currentTab=t;
+document.getElementById('tabShort').classList.toggle('active', t==='short');
+document.getElementById('tabPremium').classList.toggle('active', t==='premium');
+document.getElementById('tabRead').classList.toggle('active', t==='read');
+loadFeed();
+}
+function updateTabCounts(shortCount, premiumCount, readCount){
+document.getElementById('tabShort').textContent=`Short Stories (${fmt(shortCount)})`;
+document.getElementById('tabPremium').textContent=`Premium Stories (${fmt(premiumCount)})`;
+document.getElementById('tabRead').textContent=`Read Stories (${fmt(readCount)})`;
+}
+function setAdminTab(t){
+currentAdminTab=t;
+document.getElementById('adminTabManage').classList.toggle('active', t==='manage');
+document.getElementById('adminTabPendingStories').classList.toggle('active', t==='pendingStories');
+document.getElementById('adminTabActivePremium').classList.toggle('active', t==='activePremium');
+document.getElementById('adminTabPendingPremium').classList.toggle('active', t==='pendingPremium');
+document.getElementById('adminTabAd').classList.toggle('active', t==='ad');
+document.getElementById('adminSectionManage').classList.toggle('hidden', t!=='manage');
+document.getElementById('adminSectionPendingStories').classList.toggle('hidden', t!=='pendingStories');
+document.getElementById('adminSectionActivePremium').classList.toggle('hidden', t!=='activePremium');
+document.getElementById('adminSectionPendingPremium').classList.toggle('hidden', t!=='pendingPremium');
+document.getElementById('adminSectionAd').classList.toggle('hidden', t!=='ad');
+if(t==='ad') loadAdIntoAdmin();
+}
+function updateAdminTabCounts(manageCount, pendingStoriesCount, activePremiumCount, pendingPremiumCount){
+document.getElementById('adminTabManage').textContent=`Manage Stories (${fmt(manageCount)})`;
+document.getElementById('adminTabPendingStories').textContent=`Pending Stories (${fmt(pendingStoriesCount)})`;
+document.getElementById('adminTabActivePremium').textContent=`Active Premium Users (${fmt(activePremiumCount)})`;
+document.getElementById('adminTabPendingPremium').textContent=`Pending Premium Requests (${fmt(pendingPremiumCount)})`;
+}
+async function handleLogin(){
+const email=document.getElementById('email').value.trim();
+const password=document.getElementById('password').value;
+if(!document.getElementById('ageConfirmed').checked) return showPopup("Confirm that you are 18 years or older.");
+if(!email||!password) return showPopup("Enter your email and password to log in");
+const btn=document.querySelector('#authPage .btn');
+const oldText=btn.textContent; btn.textContent="Please wait..."; btn.disabled=true;
+try{
+let login=await supabaseClient.auth.signInWithPassword({email,password});
+if(login.data && login.data.user){
+currentUser=login.data.user;
+await supabaseClient.from('profiles').upsert({id:currentUser.id,email:currentUser.email});
+showPopup("Welcome back! Logged in successfully.");
+afterLogin(); return;
+}
+const errMsg=(login.error && login.error.message || "").toLowerCase();
+if(errMsg.includes("invalid login") || errMsg.includes("invalid email") || errMsg.includes("user not found") || errMsg.includes("credentials")){
+const signup=await supabaseClient.auth.signUp({email,password});
+if(signup.error && !String(signup.error.message).toLowerCase().includes("already")){ showPopup(signup.error.message); return; }
+let retry=await supabaseClient.auth.signInWithPassword({email,password});
+if(retry.data && retry.data.user){
+currentUser=retry.data.user;
+await supabaseClient.from('profiles').upsert({id:currentUser.id,email:currentUser.email});
+showPopup("Welcome! Your account was created and you are logged in.");
+afterLogin(); return;
+}
+if(retry.error) { showPopup(retry.error.message); return; }
+showPopup("Account created! Please tap Log In again."); return;
+}
+if(login.error) { showPopup(login.error.message); return; }
+} finally { btn.textContent=oldText; btn.disabled=false; }
+  }
+  async function afterLogin(){
+document.getElementById('authPage').classList.remove('active');
+  document.getElementById('appHeader').classList.remove('hidden');
+document.getElementById('bottomNav').classList.remove('hidden');
+document.getElementById('profileEmail').textContent=currentUser.email;
+if(currentUser.created_at) document.getElementById('memberSince').textContent=formatShortDate(currentUser.created_at);
+document.getElementById('adminBtn').classList.toggle('hidden', currentUser.email!==ADMIN_EMAIL);
+await refreshPremiumStatus();
+renderPremiumBanner();
+showPage('homePage'); loadFeed(); loadProfile();
+}
+async function logout(){ await supabaseClient.auth.signOut(); location.reload(); }
+async function loadMyReads(){
+const {data}=await supabaseClient.from('story_reads').select('story_id').eq('user_id',currentUser.id);
+myReads=new Set((data||[]).map(r=>r.story_id));
+}
+async function loadMyStories(){
+if(!currentUser) return;
+const {data:mine, error}=await supabaseClient.from('stories').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false});
+if(error) return showPopup(error.message);
+const all=mine||[];
+const published=all.filter(s=>s.is_published);
+const pending=all.filter(s=>!s.is_published);
+document.getElementById('myStoriesCount').textContent=fmt(all.length);
+document.getElementById('myPublishedCount').textContent=`(${fmt(published.length)})`;
+document.getElementById('myPendingCount').textContent=`(${fmt(pending.length)})`;
+const {data:adViews}=await supabaseClient.from('ad_views').select('story_id');
+const counts={}; (adViews||[]).forEach(r=>{ if(r.story_id) counts[r.story_id]=(counts[r.story_id]||0)+1; });
+let pubHtml=published.map(s=>`
+<div class="admin-item" onclick="openStory('${s.id}')" style="cursor:pointer"><img src="${s.image_url}">
+<div style="flex:1"><b style="font-size:13px">${escapeHtml(s.title)}</b><div style="font-size:11px;color:#888">${fmt(counts[s.id]||0)} reads • ${formatShortDate(s.created_at)}</div><span class="status-badge status-published">Published</span></div>
+<button class="small-btn red" onclick="event.stopPropagation();deleteMyStory('${s.id}')">Delete</button></div>`).join('');
+if(!published.length) pubHtml='<p style="color:#888">No published stories yet.</p>';
+document.getElementById('myPublishedList').innerHTML=pubHtml;
+let penHtml=pending.map(s=>`
+<div class="admin-item"><img src="${s.image_url}">
+<div style="flex:1"><b style="font-size:13px">${escapeHtml(s.title)}</b><div style="font-size:11px;color:#888">${formatShortDate(s.created_at)}</div><span class="status-badge status-pending">Pending Approval</span></div></div>`).join('');
+if(!pending.length) penHtml='<p style="color:#888">No pending stories.</p>';
+document.getElementById('myPendingList').innerHTML=penHtml;
+}
+async function deleteMyStory(id){
+if(!confirm("Delete your published story? This cannot be undone.")) return;
+const {data:story}=await supabaseClient.from('stories').select('is_published,user_id').eq('id',id).single();
+if(!story) return showPopup("Story not found.");
+if(story.user_id!==currentUser.id) return showPopup("You can only delete your own stories.");
+if(!story.is_published) return showPopup("You can only delete Published stories. Pending stories are managed by Admin.");
+const {error}=await supabaseClient.from('stories').delete().eq('id',id);
+if(error) return showPopup(error.message);
+showPopup("Your published story deleted.");
+loadMyStories(); loadFeed(); loadProfile();
+}
+async function loadFeed(){
+if(!currentUser) return;
+await loadMyReads();
+await refreshPremiumStatus();
+const {data:stories}=await supabaseClient.from('stories').select('*').eq('is_published',true).order('created_at',{ascending:false});
+const {data:adViews}=await supabaseClient.from('ad_views').select('story_id');
+const counts={}; (adViews||[]).forEach(r=>{ if(r.story_id) counts[r.story_id]=(counts[r.story_id]||0)+1; });
+const all=(stories||[]);
+const shortCount=all.filter(s=> !s.is_premium && !myReads.has(s.id)).length;
+const premiumCount=all.filter(s=> s.is_premium && !myReads.has(s.id)).length;
+const readCount=all.filter(s=> myReads.has(s.id)).length;
+updateTabCounts(shortCount, premiumCount, readCount);
+let filtered=[];
+if(currentTab==='short') filtered=all.filter(s=> !s.is_premium && !myReads.has(s.id));
+else if(currentTab==='premium') filtered=all.filter(s=> s.is_premium && !myReads.has(s.id));
+else filtered=all.filter(s=> myReads.has(s.id));
+if(searchQuery){
+filtered=filtered.filter(s=> (s.title||'').toLowerCase().includes(searchQuery) || (s.author_name||'').toLowerCase().includes(searchQuery));
+}
+if(currentSort==='highest'){
+filtered.sort((a,b)=> (counts[b.id]||0)-(counts[a.id]||0) || new Date(b.created_at)-new Date(a.created_at));
+} else if(currentSort==='oldest'){
+filtered.sort((a,b)=> new Date(a.created_at)-new Date(b.created_at));
+} else {
+filtered.sort((a,b)=> new Date(b.created_at)-new Date(a.created_at));
+}
+const feed=document.getElementById('feed');
+if(!filtered.length) feed.innerHTML=`<div class="center"><p style="color:#888">${searchQuery?'No stories found for "'+escapeHtml(searchQuery)+'"':currentTab==='short'?'No new free stories. You have read everything!':currentTab==='premium'?'No new Premium stories. Check Read Stories.':'No read stories yet. Go to Short or Premium Stories.'}</p></div>`;
+else feed.innerHTML=filtered.map(s=>{
+const locked = s.is_premium && !isPremiumUser;
+return `
+<div class="card" onclick="openStory('${s.id}')">
+<div class="card-img-wrap">
+${myReads.has(s.id)?'':'<span class="new-badge">NEW</span>'}
+${s.is_premium?'<span class="premium-lock-badge">🔒 PREMIUM</span>':''}
+<img class="card-blur" src="${s.image_url}" onerror="this.style.display='none'">
+<img class="card-main" src="${s.image_url}" onerror="this.src='https://via.placeholder.com/800x400/0a0a0a/3b9dff?text=Offer+Lab'">
+</div>
+<div class="card-body"><h3>${escapeHtml(s.title)}</h3>
+<div class="meta" style="margin-bottom:2px">By <span class="author-name">${escapeHtml(s.author_name)}</span>${verifiedBadge(s)}</div>
+<div class="card-date">${formatDate(s.created_at)}</div>
+<div class="readers">👁️ ${fmt(counts[s.id]||0)} reads • ${myReads.has(s.id)?'✅ Read':'New'}</div>
+<button class="${locked?'btn-gold':'btn'}" onclick="event.stopPropagation();openStory('${s.id}')">${locked?'🔒 Premium Only':'Read'}</button></div>
+</div>`;}).join('');
+}
+function escapeHtml(t){return (t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function openStory(id){
+const {data}=await supabaseClient.from('stories').select('*').eq('id',id).single();
+if(!data) return;
+await refreshPremiumStatus();
+if(data.is_premium && !isPremiumUser){ showPremiumLockPopup(); return; }
+currentStory=data;
+if(isPremiumUser){
+adCompleted=true;
+document.getElementById('adGate').classList.add('hidden');
+document.getElementById('unlockedArea').classList.remove('hidden');
+await supabaseClient.from('ad_views').insert({user_id:currentUser.id, story_id:currentStory.id});
+} else {
+adCompleted=false; adSecondsLeft=10;
+clearInterval(adTimer);
+document.getElementById('timerText').textContent="10";
+document.getElementById('adStatus').textContent="Not started";
+document.getElementById('adGate').classList.remove('hidden');
+document.getElementById('unlockedArea').classList.add('hidden');
+}
+const {data:adViews}=await supabaseClient.from('ad_views').select('id').eq('story_id',id);
+document.getElementById('storyContent').innerHTML=`<div class="story-img-wrap"><img class="story-blur" src="${data.image_url}"><img class="story-img" src="${data.image_url}"></div><h2>${escapeHtml(data.title)}</h2><div class="meta" style="margin:8px 0">By <span class="author-name">${escapeHtml(data.author_name)}</span>${verifiedBadge(data)} • ${formatDate(data.created_at)}</div><div class="readers">👁️ ${fmt(adViews?.length||0)} reads</div>`;
+document.getElementById('storyBody').innerHTML=`<div class="story-text">${escapeHtml(data.content)}</div>`;
+updateMarkBtn();
+showPage('storyPage');
+if(!isPremiumUser) showPopup("Tap Watch Ad to Read, wait 10 seconds, then close with ×.");
+else showPopup("Premium User — no ads, enjoy!");
+}
+async function unlockStory(){
+adCompleted=true;
+clearInterval(adTimer);
+document.getElementById('adStatus').textContent="Unlocked ✅";
+document.getElementById('adGate').classList.add('hidden');
+document.getElementById('unlockedArea').classList.remove('hidden');
+await supabaseClient.from('ad_views').insert({user_id:currentUser.id, story_id:currentStory.id});
+showPopup("Story unlocked! You can now read the full story.");
+}
+function updateMarkBtn(){
+document.getElementById('markBtn').textContent = myReads.has(currentStory.id) ? "Unmark as Read (Back to Short Stories)" : "Mark as Read";
+}
+async function toggleRead(){
+if(myReads.has(currentStory.id)){
+await supabaseClient.from('story_reads').delete().eq('user_id',currentUser.id).eq('story_id',currentStory.id);
+myReads.delete(currentStory.id);
+showPopup("Unmarked — moved back to Short / Premium Stories.");
+} else {
+await supabaseClient.from('story_reads').insert({user_id:currentUser.id, story_id:currentStory.id});
+myReads.add(currentStory.id);
+showPopup("Marked as Read — moved to Read Stories.");
+}
+updateMarkBtn(); loadFeed(); loadProfile();
+}
+async function loadProfile(){
+if(!currentUser) return;
+await loadMyReads();
+await refreshPremiumStatus();
+renderPremiumBanner();
+if(currentUser.created_at) document.getElementById('memberSince').textContent=formatShortDate(currentUser.created_at);
+const {data:mine}=await supabaseClient.from('stories').select('id').eq('user_id',currentUser.id);
+document.getElementById('myStoriesCount').textContent=fmt((mine||[]).length);
+}
+function seeMoreAdmin(){ adminVisibleCount+=5; loadAdmin(false); }
+function seeMoreActiveSubs(){ activeSubsVisibleCount+=5; loadAdmin(false); }
+async function loadAdmin(reset=true){
+if(currentUser.email!==ADMIN_EMAIL) return;
+if(reset){ adminVisibleCount=5; activeSubsVisibleCount=5; }
+const {data:profiles}=await supabaseClient.from('profiles').select('*');
+const {data:stories}=await supabaseClient.from('stories').select('*').order('created_at',{ascending:false});
+const {data:ads}=await supabaseClient.from('ad_views').select('*');
+const {data:subs}=await supabaseClient.from('subscriptions').select('*').order('created_at',{ascending:false});
+const now=new Date();
+let activeSubsAll=(subs||[]).filter(s=> s.status==='approved' && s.expires_at && new Date(s.expires_at) > now);
+document.getElementById('statUsers').textContent=fmt(profiles?.length||0);
+document.getElementById('statPremiumUsers').textContent=fmt(activeSubsAll.length);
+document.getElementById('statStories').textContent=fmt((stories||[]).filter(s=>s.is_published).length);
+document.getElementById('statReads').textContent=fmt(ads?.length||0);
+const counts={}; (ads||[]).forEach(r=>{ if(r.story_id) counts[r.story_id]=(counts[r.story_id]||0)+1; });
+const q=(document.getElementById('adminSearch').value||'').toLowerCase();
+let published=(stories||[]).filter(s=>s.is_published && s.title.toLowerCase().includes(q));
+published.sort((a,b)=> (counts[b.id]||0)-(counts[a.id]||0) || new Date(b.created_at)-new Date(a.created_at));
+const visible=published.slice(0, adminVisibleCount);
+let html=visible.map(s=>`
+<div class="admin-item"><img src="${s.image_url}">
+<div style="flex:1"><b style="font-size:13px">${escapeHtml(s.title)} ${s.is_premium?'🔒 Premium':''}</b><div style="font-size:11px;color:#888">${escapeHtml(s.author_name)} ${isAdminStory(s)?'✓ Verified':''} • ${fmt(counts[s.id]||0)} reads • Published</div></div>
+<button class="small-btn" onclick="editStory('${s.id}')">Edit</button>
+<button class="small-btn red" onclick="deleteStory('${s.id}')">Delete</button></div>`).join('');
+if(!published.length) html='<p style="color:#888">No stories yet</p>';
+else if(published.length>adminVisibleCount) html+=`<button class="btn btn-outline" onclick="seeMoreAdmin()">See More (${fmt(published.length-adminVisibleCount)} more)</button>`;
+document.getElementById('adminList').innerHTML=html;
+let pending=(stories||[]).filter(s=>!s.is_published);
+pending.sort((a,b)=> new Date(b.created_at)-new Date(a.created_at));
+let pHtml=pending.map(s=>`
+<div class="admin-item"><img src="${s.image_url}">
+<div style="flex:1"><b style="font-size:13px">${escapeHtml(s.title)}</b><div style="font-size:11px;color:#888">${escapeHtml(s.author_name)} • Pending • ${formatShortDate(s.created_at)}</div></div>
+<button class="small-btn green" onclick="approveStory('${s.id}')">Publish</button>
+<button class="small-btn red" onclick="deleteStory('${s.id}')">Delete</button></div>`).join('');
+if(!pending.length) pHtml='<p style="color:#888">No pending stories.</p>';
+document.getElementById('pendingList').innerHTML=pHtml;
+let pendingSubs=(subs||[]).filter(s=> s.status==='pending');
+pendingSubs.sort((a,b)=> new Date(b.created_at)-new Date(a.created_at));
+let psHtml=pendingSubs.map(s=>`
+<div class="admin-item" style="align-items:flex-start"><div style="flex:1"><b style="font-size:13px">${escapeHtml(s.email||'')}</b><div style="font-size:11px;color:#888;line-height:1.6">From: ${escapeHtml(s.sender_name||'')} • ${escapeHtml(s.sender_account_number||'')} • ${escapeHtml(s.sender_bank||'')}<br>Ref: ${escapeHtml(s.transaction_ref||'—')} • ${formatDate(s.created_at)}</div>${s.receipt_url?`<button class="small-btn" style="margin-top:6px" onclick="viewReceipt('${escapeHtml(s.receipt_url)}')">View Receipt</button>`:''}</div>
+<button class="small-btn gold" onclick="approveSubscription('${s.id}')">Approve 30 Days</button>
+<button class="small-btn red" onclick="rejectSubscription('${s.id}')">Reject</button></div>`).join('');
+if(!pendingSubs.length) psHtml='<p style="color:#888">No pending requests.</p>';
+document.getElementById('pendingSubsList').innerHTML=psHtml;
+let activeSubs=activeSubsAll;
+activeSubs.sort((a,b)=> new Date(a.expires_at)-new Date(b.expires_at));
+let visibleActive=activeSubs.slice(0, activeSubsVisibleCount);
+let asHtml=visibleActive.map(s=>{
+const daysLeft=Math.ceil((new Date(s.expires_at)-now)/(1000*60*60*24));
+return `<div class="admin-item"><div style="flex:1"><b style="font-size:13px">⭐ ${escapeHtml(s.email||'')}</b><div style="font-size:11px;color:#888">Expires: ${formatShortDate(s.expires_at)} • ${fmt(daysLeft)} days left</div></div></div>`;}).join('');
+if(!activeSubs.length) asHtml='<p style="color:#888">No active Premium Users yet.</p>';
+else if(activeSubs.length>activeSubsVisibleCount) asHtml+=`<button class="btn btn-outline" onclick="seeMoreActiveSubs()">See More (${fmt(activeSubs.length-activeSubsVisibleCount)} more)</button>`;
+document.getElementById('activeSubsList').innerHTML=asHtml;
+updateAdminTabCounts(published.length, pending.length, activeSubs.length, pendingSubs.length);
+setAdminTab(currentAdminTab);
+if(currentAdminTab==='ad') loadAdIntoAdmin();
+}
+async function approveSubscription(id){
+if(!confirm("Approve this Premium Subscription for 30 days?")) return;
+const {data:sub} = await supabaseClient.from('subscriptions').select('receipt_url').eq('id',id).single();
+const receiptPath = sub ? sub.receipt_url : null;
+const exp=new Date(); exp.setDate(exp.getDate()+30);
+const {error}=await supabaseClient.from('subscriptions').update({status:'approved',expires_at:exp.toISOString(),receipt_url:null}).eq('id',id);
+if(error) return showPopup(error.message);
+if(receiptPath && !String(receiptPath).startsWith('http')){ await supabaseClient.storage.from('receipts').remove([receiptPath]); }
+showPopup("Approved! Premium for 30 days. Receipt deleted.");
+loadAdmin();
+}
+async function rejectSubscription(id){
+if(!confirm("Reject this request? User can try again.")) return;
+const {data:sub} = await supabaseClient.from('subscriptions').select('receipt_url').eq('id',id).single();
+const receiptPath = sub ? sub.receipt_url : null;
+if(receiptPath && !String(receiptPath).startsWith('http')){ await supabaseClient.storage.from('receipts').remove([receiptPath]); }
+const {error}=await supabaseClient.from('subscriptions').delete().eq('id',id);
+if(error) return showPopup(error.message);
+showPopup("Request rejected. Receipt deleted.");
+loadAdmin();
+}
+async function approveStory(id){
+const {error}=await supabaseClient.from('stories').update({is_published:true}).eq('id',id);
+if(error) return showPopup(error.message);
+showPopup("Story published! Now live.");
+loadAdmin(); loadFeed();
+}
+async function publishStory(){
+const title=document.getElementById('fTitle').value.trim();
+const author=document.getElementById('fAuthor').value.trim();
+const image=document.getElementById('fImage').value.trim();
+const content=document.getElementById('fContent').value.trim();
+const isPremium=document.getElementById('fPremium').checked;
+if(!title||!author||!image||!content) return showPopup("Fill all fields to publish a story.");
+if(editingId){
+const {error}=await supabaseClient.from('stories').update({title,author_name:author,image_url:image,content,is_premium:isPremium}).eq('id',editingId);
+if(error) return showPopup(error.message);
+showPopup("Story updated successfully!");
+editingId=null; document.getElementById('publishBtn').textContent="Publish Story";
+} else {
+const {error}=await supabaseClient.from('stories').insert({title,author_name:author,image_url:image,content,is_published:true,is_premium:isPremium,user_id:null});
+if(error) return showPopup(error.message);
+showPopup("Story published successfully!");
+}
+document.getElementById('fTitle').value=''; document.getElementById('fAuthor').value=''; document.getElementById('fImage').value=''; document.getElementById('fContent').value=''; document.getElementById('fPremium').checked=false;
+loadAdmin(); loadFeed();
+}
+async function editStory(id){
+const {data}=await supabaseClient.from('stories').select('*').eq('id',id).single();
+if(!data) return;
+editingId=id;
+document.getElementById('fTitle').value=data.title;
+document.getElementById('fAuthor').value=data.author_name;
+document.getElementById('fImage').value=data.image_url;
+document.getElementById('fContent').value=data.content;
+document.getElementById('fPremium').checked=!!data.is_premium;
+document.getElementById('publishBtn').textContent="Update Story";
+showPopup("Editing story — change it and tap Update Story.");
+window.scrollTo(0,0);
+}
+async function deleteStory(id){ if(!confirm("Delete this story?")) return; await supabaseClient.from('stories').delete().eq('id',id); showPopup("Story deleted."); loadAdmin(); loadFeed(); }
+(async()=>{
+const {data}=await supabaseClient.auth.getSession();
+if(data.session){ currentUser=data.session.user; afterLogin(); }
+})();
+</script>
+</body>
+</html>
