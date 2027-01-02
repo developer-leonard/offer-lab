@@ -135,10 +135,13 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 .ad-popup-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px}
 .ad-popup-box{background:#0d0d0d;border:2px solid #0a6cff;border-radius:18px;overflow:hidden;width:100%;max-width:380px;position:relative}
 .ad-popup-box img{width:100%;max-height:220px;object-fit:cover;display:block;background:#000}
-.ad-popup-close{position:absolute;top:10px;right:10px;background:#000;color:#fff;border:1px solid #fff;width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1;z-index:2}
-.ad-popup-countdown{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 54px 12px 16px;background:#0a6cff;color:#fff;text-align:center}
+.ad-popup-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;background:#080808}
+.ad-popup-countdown{display:flex;align-items:center;gap:8px;color:#fff}
 .ad-popup-countdown-label{font-size:12px;font-weight:800;letter-spacing:1px}
-.ad-popup-countdown strong{font-size:32px;line-height:1;font-weight:900;min-width:52px}
+.ad-popup-timer{min-width:48px;height:42px;padding:0 10px;border-radius:9px;background:#0a6cff;color:#fff;font-size:20px;font-weight:900}
+.ad-popup-timer:disabled{opacity:1;cursor:default}
+.ad-popup-continue{width:auto;padding:10px 12px;border-radius:9px;background:#0a6cff;color:#fff;font-size:12px;font-weight:800;white-space:nowrap}
+.ad-popup-caption{white-space:pre-wrap;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -169,13 +172,14 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 </div>
 <div id="adPopupOverlay" class="ad-popup-overlay hidden">
 <div class="ad-popup-box">
-<button id="adPopupX" class="ad-popup-close hidden" onclick="closeAdPopup()">×</button>
-<div class="ad-popup-countdown"><span class="ad-popup-countdown-label">STORY UNLOCKS IN</span><strong><span id="adPopupTimer">10</span>s</strong></div>
+<div class="ad-popup-controls">
+<div class="ad-popup-countdown"><span class="ad-popup-countdown-label">STORY UNLOCKS IN</span><button id="adPopupTimer" class="ad-popup-timer" type="button" onclick="closeAdPopup()" disabled>10s</button></div>
+<button id="adPopupContinue" class="ad-popup-continue hidden" type="button" onclick="closeAdPopup()">Continue to Story →</button>
+</div>
 <img id="adPopupImg" src="" alt="Ad">
 <div style="padding:16px;text-align:center">
-<p id="adPopupCaption" style="color:#ddd;font-size:14px;line-height:1.6;margin-bottom:14px"></p>
+<p id="adPopupCaption" class="ad-popup-caption" style="color:#ddd;font-size:14px;line-height:1.6;margin-bottom:14px;text-align:left"></p>
 <a id="adPopupBtn" href="#" target="_blank" rel="noopener" style="display:block;background:#0a6cff;color:#fff;text-decoration:none;padding:13px;border-radius:12px;font-weight:800;font-size:15px">Learn More</a>
-<button id="adPopupContinue" class="btn hidden" style="margin-top:12px" onclick="closeAdPopup()">Continue to Story →</button>
 </div>
 </div>
 </div>
@@ -355,7 +359,25 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <label>Ad Image URL</label><input id="adImageUrl" placeholder="https://.../ad-image.jpg">
 <label>Caption Text</label><textarea id="adCaption" placeholder="E.g. Download our partner app..." style="min-height:90px"></textarea>
 <label>Button Text</label><input id="adButtonText" placeholder="e.g. Learn More">
-<label>Button Link (Redirect)</label><input id="adButtonLink" placeholder="https://...">
+<label>Button Redirect Type</label>
+<select id="adButtonDestinationType" class="sort-select" style="margin-bottom:12px" onchange="toggleAdDestinationFields()">
+<option value="link">External Link</option>
+<option value="page">Pictext Page</option>
+</select>
+<div id="adLinkDestinationField">
+<label>Button Link</label><input id="adButtonLink" type="url" placeholder="https://...">
+</div>
+<div id="adPageDestinationField" class="hidden">
+<label>Pictext Page</label>
+<select id="adButtonPage" class="sort-select" style="margin-bottom:12px">
+<option value="homePage">Home</option>
+<option value="postPage">Post a Story</option>
+<option value="subscribePage">Premium Subscription</option>
+<option value="profilePage">Profile</option>
+<option value="myStoriesPage">My Stories</option>
+<option value="contactPage">Contact</option>
+</select>
+</div>
 <label class="check-row"><input type="checkbox" id="adActive" checked><span>Ad Active (if off, no popup shows)</span></label>
 <button class="btn" onclick="saveSiteAd()">Save Ad</button>
 <button class="btn btn-outline" style="margin-top:10px" onclick="clearSiteAd()">Delete / Clear Ad</button>
@@ -556,16 +578,45 @@ if(!ad) return;
 if(document.getElementById('adImageUrl')) document.getElementById('adImageUrl').value=ad.image||'';
 if(document.getElementById('adCaption')) document.getElementById('adCaption').value=ad.caption||'';
 if(document.getElementById('adButtonText')) document.getElementById('adButtonText').value=ad.btn_text||ad.btnText||'';
-if(document.getElementById('adButtonLink')) document.getElementById('adButtonLink').value=ad.btn_link||ad.btnLink||'';
+const destination=ad.btn_link||ad.btnLink||'';
+const pageMatch=destination.match(/^pictext-page:(homePage|postPage|subscribePage|profilePage|myStoriesPage|contactPage)$/);
+document.getElementById('adButtonDestinationType').value=pageMatch?'page':'link';
+document.getElementById('adButtonLink').value=pageMatch?'':destination;
+if(pageMatch) document.getElementById('adButtonPage').value=pageMatch[1];
+toggleAdDestinationFields();
 if(document.getElementById('adActive')) document.getElementById('adActive').checked=ad.active!==false;
 const prevImg=document.getElementById('previewImg');
 if(prevImg && ad.image){ prevImg.src=ad.image; prevImg.style.display='block'; }
-if(document.getElementById('previewCaption')) document.getElementById('previewCaption').textContent=ad.caption||'No ad saved yet';
+if(document.getElementById('previewCaption')){
+document.getElementById('previewCaption').textContent=ad.caption||'No ad saved yet';
+document.getElementById('previewCaption').style.whiteSpace='pre-wrap';
+}
 if(document.getElementById('previewBtn')) document.getElementById('previewBtn').textContent=ad.btn_text||ad.btnText||'Button';
 }
+function toggleAdDestinationFields(){
+const isPage=document.getElementById('adButtonDestinationType').value==='page';
+document.getElementById('adLinkDestinationField').classList.toggle('hidden',isPage);
+document.getElementById('adPageDestinationField').classList.toggle('hidden',!isPage);
+}
   async function saveSiteAd(){
-const ad={id:1,image:document.getElementById('adImageUrl').value.trim(),caption:document.getElementById('adCaption').value.trim(),btn_text:document.getElementById('adButtonText').value.trim()||'Learn More',btn_link:document.getElementById('adButtonLink').value.trim(),active:document.getElementById('adActive').checked,updated_at:new Date().toISOString()};
-if(!ad.image||!ad.caption||!ad.btn_link) return showPopup("Fill Image, Caption and Button Link");
+const image=document.getElementById('adImageUrl').value.trim();
+const caption=document.getElementById('adCaption').value;
+const buttonText=document.getElementById('adButtonText').value.trim()||'Learn More';
+const isPage=document.getElementById('adButtonDestinationType').value==='page';
+let destination='';
+if(isPage){
+destination='pictext-page:'+document.getElementById('adButtonPage').value;
+}else{
+destination=document.getElementById('adButtonLink').value.trim();
+try{
+const url=new URL(destination);
+if(!['http:','https:'].includes(url.protocol)) throw new Error('invalid protocol');
+}catch(error){
+return showPopup("Enter a valid http or https redirect link.");
+}
+}
+const ad={id:1,image,caption,btn_text:buttonText,btn_link:destination,active:document.getElementById('adActive').checked,updated_at:new Date().toISOString()};
+if(!ad.image||!ad.caption.trim()) return showPopup("Fill Image and Caption");
 const {error}=await supabaseClient.from('site_ads').upsert(ad);
 if(error){ localStorage.setItem('siteAd',JSON.stringify(ad)); }
 siteAdCache=ad; loadAdIntoAdmin(); showPopup("Ad saved! It will show for Short Stories now.");
@@ -574,7 +625,7 @@ async function clearSiteAd(){
 if(!confirm("Delete this ad?")) return;
 await supabaseClient.from('site_ads').update({image:'',caption:'',btn_text:'Learn More',btn_link:'',active:false}).eq('id',1);
 localStorage.removeItem('siteAd'); siteAdCache=null;
-document.getElementById('adImageUrl').value=''; document.getElementById('adCaption').value=''; document.getElementById('adButtonText').value=''; document.getElementById('adButtonLink').value='';
+document.getElementById('adImageUrl').value=''; document.getElementById('adCaption').value=''; document.getElementById('adButtonText').value=''; document.getElementById('adButtonLink').value=''; document.getElementById('adButtonDestinationType').value='link'; document.getElementById('adButtonPage').value='homePage'; toggleAdDestinationFields();
 showPopup("Ad deleted.");
 }
 async function showAdPopup(){
@@ -582,21 +633,54 @@ if(isPremiumUser){ unlockStory(); return; }
 const ad=await getSiteAd();
 if(!ad || ad.active===false || !ad.image){ unlockStory(); return; }
 document.getElementById('adPopupImg').src=ad.image;
-document.getElementById('adPopupCaption').textContent=ad.caption||'';
+document.getElementById('adPopupCaption').textContent=ad.caption??'';
 const btn=document.getElementById('adPopupBtn');
 btn.textContent=ad.btn_text||ad.btnText||'Learn More';
-btn.href=ad.btn_link||ad.btnLink||'#';
+const destination=ad.btn_link||ad.btnLink||'';
+const pageMatch=destination.match(/^pictext-page:(homePage|postPage|subscribePage|profilePage|myStoriesPage|contactPage)$/);
+if(pageMatch){
+btn.href='#';
+btn.removeAttribute('target');
+btn.onclick=event=>{
+event.preventDefault();
+clearInterval(adTimer);
+document.getElementById('adPopupOverlay').classList.add('hidden');
+showPage(pageMatch[1]);
+if(pageMatch[1]==='profilePage') loadProfile();
+if(pageMatch[1]==='myStoriesPage') loadMyStories();
+};
+}else{
+btn.onclick=null;
+try{
+const target=new URL(destination);
+if(!['http:','https:'].includes(target.protocol)) throw new Error('Invalid ad link protocol');
+btn.href=target.href;
+btn.setAttribute('target','_blank');
+}catch(error){
+btn.href='#';
+btn.removeAttribute('target');
+}
+}
 document.getElementById('adPopupOverlay').classList.remove('hidden');
-document.getElementById('adPopupX').classList.add('hidden');
+const timerButton=document.getElementById('adPopupTimer');
+timerButton.disabled=true;
+timerButton.textContent='10s';
 document.getElementById('adPopupContinue').classList.add('hidden');
 let secs=10;
-document.getElementById('adPopupTimer').textContent=secs;
 document.getElementById('timerText').textContent=secs;
 document.getElementById('adStatus').textContent="Timer running — wait 10 secs";
 clearInterval(adTimer);
 adTimer=setInterval(()=>{
-secs--; document.getElementById('adPopupTimer').textContent=Math.max(secs,0); document.getElementById('timerText').textContent=Math.max(secs,0);
-if(secs<=0){ clearInterval(adTimer); document.getElementById('adPopupX').classList.remove('hidden'); document.getElementById('adPopupContinue').classList.remove('hidden'); document.getElementById('adStatus').textContent="You can close now with ×"; }
+secs--; document.getElementById('timerText').textContent=Math.max(secs,0);
+if(secs<=0){
+clearInterval(adTimer);
+timerButton.textContent='×';
+timerButton.disabled=false;
+document.getElementById('adPopupContinue').classList.remove('hidden');
+document.getElementById('adStatus').textContent="You can close now with × or continue to story.";
+}else{
+timerButton.textContent=`${secs}s`;
+}
 },1000);
 }
 function closeAdPopup(){
