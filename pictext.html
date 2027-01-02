@@ -97,6 +97,9 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 .hidden{display:none!important}
 .admin-item{background:#0d0d0d;border:1px solid #0a6cff;border-radius:12px;padding:12px;margin-bottom:10px;display:flex;gap:10px;align-items:center}
 .admin-item img{width:60px;height:60px;object-fit:contain;background:#000;border-radius:8px;border:1px solid #0a6cff}
+.pending-premium-item{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.pending-premium-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.pending-premium-actions .small-btn{width:100%;min-width:0;min-height:40px;margin:0;padding:7px 5px;line-height:1.2;white-space:normal}
 .small-btn{padding:8px 10px;border-radius:8px;background:#222;color:#fff;font-size:12px;margin-right:6px;border:1px solid #0a6cff}
 .small-btn.green{background:#0f3a1f;color:#7dff9a}
 .small-btn.red{background:#3a0f0f;color:#ff8a8a;border-color:#0a6cff}
@@ -964,10 +967,17 @@ function seeMoreActiveSubs(){ activeSubsVisibleCount+=5; loadAdmin(false); }
 async function loadAdmin(reset=true){
 if(currentUser.email!==ADMIN_EMAIL) return;
 if(reset){ adminVisibleCount=5; activeSubsVisibleCount=5; }
-const {data:profiles}=await supabaseClient.from('profiles').select('*');
-const {data:stories}=await supabaseClient.from('stories').select('*').order('created_at',{ascending:false});
-const {data:ads}=await supabaseClient.from('ad_views').select('*');
-const {data:subs}=await supabaseClient.from('subscriptions').select('*').order('created_at',{ascending:false});
+const [
+{data:profiles},
+{data:stories},
+{data:ads},
+{data:subs}
+]=await Promise.all([
+supabaseClient.from('profiles').select('*'),
+supabaseClient.from('stories').select('*').order('created_at',{ascending:false}),
+supabaseClient.from('ad_views').select('*'),
+supabaseClient.from('subscriptions').select('*').order('created_at',{ascending:false})
+]);
 const now=new Date();
 let activeSubsAll=(subs||[]).filter(s=> s.status==='approved' && s.expires_at && new Date(s.expires_at) > now);
 document.getElementById('statUsers').textContent=fmt(profiles?.length||0);
@@ -999,9 +1009,11 @@ document.getElementById('pendingList').innerHTML=pHtml;
 let pendingSubs=(subs||[]).filter(s=> s.status==='pending');
 pendingSubs.sort((a,b)=> new Date(b.created_at)-new Date(a.created_at));
 let psHtml=pendingSubs.map(s=>`
-<div class="admin-item" style="align-items:flex-start"><div style="flex:1"><b style="font-size:13px">${escapeHtml(s.email||'')}</b><div style="font-size:11px;color:#888;line-height:1.6">From: ${escapeHtml(s.sender_name||'')} • ${escapeHtml(s.sender_account_number||'')} • ${escapeHtml(s.sender_bank||'')}<br>Ref: ${escapeHtml(s.transaction_ref||'—')} • ${formatDate(s.created_at)}</div>${s.receipt_url?`<button class="small-btn" style="margin-top:6px" onclick="viewReceipt('${escapeHtml(s.receipt_url)}')">View Receipt</button>`:''}</div>
+<div class="admin-item pending-premium-item">
+<div class="pending-premium-details"><b style="font-size:13px">${escapeHtml(s.email||'')}</b><div style="font-size:11px;color:#888;line-height:1.6">From: ${escapeHtml(s.sender_name||'')} • ${escapeHtml(s.sender_account_number||'')} • ${escapeHtml(s.sender_bank||'')}<br>Ref: ${escapeHtml(s.transaction_ref||'—')} • ${formatDate(s.created_at)}</div></div>
+<div class="pending-premium-actions">${s.receipt_url?`<button class="small-btn" onclick="viewReceipt('${escapeHtml(s.receipt_url)}')">View Receipt</button>`:''}
 <button class="small-btn gold" onclick="approveSubscription('${s.id}')">Approve 30 Days</button>
-<button class="small-btn red" onclick="rejectSubscription('${s.id}')">Reject</button></div>`).join('');
+<button class="small-btn red" onclick="rejectSubscription('${s.id}')">Reject</button></div></div>`).join('');
 if(!pendingSubs.length) psHtml='<p style="color:#888">No pending requests.</p>';
 document.getElementById('pendingSubsList').innerHTML=psHtml;
 let activeSubs=activeSubsAll;
