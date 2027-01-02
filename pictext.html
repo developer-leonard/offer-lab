@@ -322,7 +322,16 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <div class="stat"><small>Total Stories</small><b id="statStories">0</b></div>
 <div class="stat"><small>Total Story Reads</small><b id="statReads">0</b></div>
 </div>
-<h3 style="margin-bottom:10px">Publish New Story</h3>
+<div class="tabs admin-tabs" id="adminTabsBar">
+<button class="tab active" id="adminTabPostStory" onclick="setAdminTab('postStory')">➕ Post Story</button>
+<button class="tab" id="adminTabManage" onclick="setAdminTab('manage')">Manage Stories (0)</button>
+<button class="tab" id="adminTabPendingStories" onclick="setAdminTab('pendingStories')">Pending Stories (0)</button>
+<button class="tab gold-tab" id="adminTabPendingPremium" onclick="setAdminTab('pendingPremium')">Pending Premium Requests (0)</button>
+<button class="tab" id="adminTabAd" onclick="setAdminTab('ad')">📢 Ad Popup</button>
+<button class="tab gold-tab" id="adminTabActivePremium" onclick="setAdminTab('activePremium')">Active Premium Users (0)</button>
+</div>
+<div id="adminSectionPostStory">
+<h3 style="margin:10px 0">Publish New Story</h3>
 <label>Title</label><input id="fTitle" placeholder="Story title">
 <label>Author Name</label><input id="fAuthor" placeholder="Author name">
 <label>Cover Image Link (paste URL)</label><input id="fImage" placeholder="https://.../image.jpg">
@@ -330,14 +339,8 @@ label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
 <label class="check-row"><input type="checkbox" id="fPremium"><span>⭐ Premium Story</span></label>
 <button class="btn" id="publishBtn" onclick="publishStory()">Publish Story</button>
 <p id="publishMsg" style="font-size:13px;margin-top:10px;color:#3b9dff"></p>
-<div class="tabs admin-tabs" id="adminTabsBar">
-<button class="tab active" id="adminTabManage" onclick="setAdminTab('manage')">Manage Stories (0)</button>
-<button class="tab" id="adminTabPendingStories" onclick="setAdminTab('pendingStories')">Pending Stories (0)</button>
-<button class="tab gold-tab" id="adminTabPendingPremium" onclick="setAdminTab('pendingPremium')">Pending Premium Requests (0)</button>
-<button class="tab" id="adminTabAd" onclick="setAdminTab('ad')">📢 Ad Popup</button>
-<button class="tab gold-tab" id="adminTabActivePremium" onclick="setAdminTab('activePremium')">Active Premium Users (0)</button>
 </div>
-<div id="adminSectionManage">
+<div id="adminSectionManage" class="hidden">
 <h3 style="margin:10px 0">Manage Stories</h3>
 <input id="adminSearch" placeholder="Search stories by title..." oninput="loadAdmin()">
 <div id="adminList"></div>
@@ -465,7 +468,7 @@ const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 const ADMIN_EMAIL = "obukohwoleonard@gmail.com";
 const VERIFIED_BADGE_URL = "https://i.postimg.cc/qBz53xnP/IMG-20250615-144026-286.jpg";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let currentUser=null, currentTab='short', currentAdminTab='manage', currentStory=null, myReads=new Set(), adTimer=null, adSecondsLeft=10, adStartedAt=0, adCompleted=false, editingId=null, popupTimer=null, searchQuery='', currentSort='newest', adminVisibleCount=5, activeSubsVisibleCount=5;
+let currentUser=null, currentTab='short', currentAdminTab='postStory', currentStory=null, myReads=new Set(), adTimer=null, adSecondsLeft=10, adStartedAt=0, adCompleted=false, editingId=null, popupTimer=null, searchQuery='', currentSort='newest', adminVisibleCount=5, activeSubsVisibleCount=5;
 let previousPage='authPage';
 let isPremiumUser=false, premiumExpiresAt=null, hasPendingSub=false;
 let welcomePopupShown=false;
@@ -755,11 +758,13 @@ document.getElementById('tabRead').textContent=`Read Stories (${fmt(readCount)})
 }
 function setAdminTab(t){
 currentAdminTab=t;
+document.getElementById('adminTabPostStory').classList.toggle('active', t==='postStory');
 document.getElementById('adminTabManage').classList.toggle('active', t==='manage');
 document.getElementById('adminTabPendingStories').classList.toggle('active', t==='pendingStories');
 document.getElementById('adminTabActivePremium').classList.toggle('active', t==='activePremium');
 document.getElementById('adminTabPendingPremium').classList.toggle('active', t==='pendingPremium');
 document.getElementById('adminTabAd').classList.toggle('active', t==='ad');
+document.getElementById('adminSectionPostStory').classList.toggle('hidden', t!=='postStory');
 document.getElementById('adminSectionManage').classList.toggle('hidden', t!=='manage');
 document.getElementById('adminSectionPendingStories').classList.toggle('hidden', t!=='pendingStories');
 document.getElementById('adminSectionActivePremium').classList.toggle('hidden', t!=='activePremium');
